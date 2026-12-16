@@ -4,7 +4,7 @@ import { Home, ShoppingBag } from 'lucide-react'
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-6">
-      <p className="font-sans text-xs tracking-[0.5em] uppercase text-gold/60 mb-6">
+      <p className="font-sans text-xs tracking-[0.12em] uppercase text-gold/60 mb-6">
         404 — Not Found
       </p>
       <h1 className="font-display text-[clamp(4rem,15vw,10rem)] leading-none text-gold/10 mb-6">

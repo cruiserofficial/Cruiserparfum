@@ -78,14 +78,14 @@ export function ProductInfo({ product }: Props) {
     <div className="flex flex-col gap-6">
       {/* Brand & badges */}
       <div className="flex items-center gap-3">
-        <p className="font-sans text-xs tracking-[0.4em] uppercase text-gold/60">CRUISER</p>
+        <p className="font-sans text-xs tracking-[0.12em] uppercase text-gold/60">CRUISER</p>
         {product.isBestseller && (
-          <span className="font-sans text-[9px] tracking-[0.2em] uppercase bg-gold text-ink px-3 py-1 font-bold">
+          <span className="font-sans text-[9px] tracking-[0.12em] uppercase bg-gold text-ink px-3 py-1 font-bold">
             Bestseller
           </span>
         )}
         {product.isNew && (
-          <span className="font-sans text-[9px] tracking-[0.2em] uppercase border border-gold/40 text-gold px-3 py-1">
+          <span className="font-sans text-[9px] tracking-[0.12em] uppercase border border-gold/40 text-gold px-3 py-1">
             New
           </span>
         )}
@@ -97,7 +97,7 @@ export function ProductInfo({ product }: Props) {
           {product.name.toUpperCase()}
         </h1>
         {product.tagline && (
-          <p className="font-serif italic text-xl text-cream/60">
+          <p className="font-serif text-xl text-cream/60">
             &ldquo;{product.tagline}&rdquo;
           </p>
         )}
@@ -108,7 +108,7 @@ export function ProductInfo({ product }: Props) {
         {product.dna?.map((d) => (
           <span
             key={d}
-            className="font-sans text-[10px] tracking-[0.25em] uppercase border border-cream/10 text-cream/50 px-3 py-1.5"
+            className="font-sans text-[10px] tracking-[0.12em] uppercase border border-cream/10 text-cream/50 px-3 py-1.5"
           >
             {d}
           </span>

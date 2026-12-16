@@ -61,7 +61,7 @@ export default function WishlistPage() {
           <div className="text-center py-24">
             <Heart size={48} className="text-cream/10 mx-auto mb-6" />
             <h2 className="font-display text-2xl text-cream/50 mb-2">Wishlist kamu masih kosong</h2>
-            <p className="font-serif italic text-cream/50 mb-8">Simpan wangi favoritmu di sini</p>
+            <p className="font-serif text-cream/50 mb-8">Simpan wangi favoritmu di sini</p>
             <Link href="/shop" className="btn-luxury">
               Jelajahi Koleksi
             </Link>
@@ -104,7 +104,7 @@ export default function WishlistPage() {
                       <h3 className="font-display text-lg text-cream group-hover:text-gold transition-colors mb-0.5">
                         {p.name.toUpperCase()}
                       </h3>
-                      <p className="font-serif italic text-xs text-cream/55 mb-3">
+                      <p className="font-serif text-xs text-cream/55 mb-3">
                         &ldquo;{p.tagline}&rdquo;
                       </p>
                     </Link>

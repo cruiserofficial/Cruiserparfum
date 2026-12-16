@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Cormorant_Garamond, Montserrat } from 'next/font/google'
+import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
 import { Toaster } from 'react-hot-toast'
 import Script from 'next/script'
@@ -11,24 +11,19 @@ import { Providers } from '@/components/Providers'
 import { SITE } from '@/lib/constants'
 import './globals.css'
 
+// Brand wordmark only (the CRUISER logo).
 const playfair = Playfair_Display({
   subsets: ['latin'],
   variable: '--font-playfair',
   display: 'swap',
 })
 
-const cormorant = Cormorant_Garamond({
+// Body, headings and UI: a clean, modern sans that reads naturally in Bahasa Indonesia.
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['300', '400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-})
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['200', '300', '400', '500', '600'],
-  variable: '--font-montserrat',
+  variable: '--font-jakarta',
   display: 'swap',
 })
 
@@ -106,9 +101,9 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${playfair.variable} ${cormorant.variable} ${montserrat.variable}`}
+      className={`${playfair.variable} ${jakarta.variable}`}
     >
-      <body className="min-h-screen bg-obsidian text-cream font-serif antialiased">
+      <body className="min-h-screen bg-obsidian text-cream font-sans antialiased">
         <Providers>
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light">
           <Navbar />
@@ -125,7 +120,7 @@ export default function RootLayout({
                 border: '1px solid rgba(201,168,76,0.35)',
                 borderRadius: '999px',
                 padding: '10px 18px',
-                fontFamily: 'var(--font-montserrat)',
+                fontFamily: 'var(--font-jakarta)',
                 fontSize: '13px',
               },
             }}

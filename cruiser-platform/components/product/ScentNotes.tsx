@@ -64,7 +64,7 @@ export function ScentNotes({ notes, accent }: Props) {
               >
                 <div className="mb-4 pb-4 border-b border-cream/[0.06]">
                   <p
-                    className="font-sans text-xs tracking-[0.3em] uppercase mb-1"
+                    className="font-sans text-xs tracking-[0.12em] uppercase mb-1"
                     style={{ color: accent ?? '#C9A84C' }}
                   >
                     {info.label}

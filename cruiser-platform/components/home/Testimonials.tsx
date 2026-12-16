@@ -106,7 +106,7 @@ export function Testimonials({ reviews, stats }: Props) {
                 className="glass p-7 flex flex-col gap-4 hover:border-gold/25 transition-colors duration-500"
               >
                 <Icon size={22} className="text-gold" strokeWidth={1.5} />
-                <p className="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-cream">{title}</p>
+                <p className="font-sans text-xs font-semibold tracking-[0.12em] uppercase text-cream">{title}</p>
                 <p className="font-serif text-cream/60 text-base leading-relaxed">{text}</p>
               </motion.div>
             ))}
@@ -174,11 +174,11 @@ export function Testimonials({ reviews, stats }: Props) {
           >
             <div className="flex-1 min-w-[140px] text-center py-8 px-6">
               <p className="font-display text-3xl text-gold mb-1">{stats.average.toFixed(1)}★</p>
-              <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/55">Rata-rata Rating</p>
+              <p className="font-sans text-[10px] tracking-[0.12em] uppercase text-cream/55">Rata-rata Rating</p>
             </div>
             <div className="flex-1 min-w-[140px] text-center py-8 px-6">
               <p className="font-display text-3xl text-gold mb-1">{stats.count}</p>
-              <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/55">Ulasan Pembeli</p>
+              <p className="font-sans text-[10px] tracking-[0.12em] uppercase text-cream/55">Ulasan Pembeli</p>
             </div>
           </motion.div>
         )}

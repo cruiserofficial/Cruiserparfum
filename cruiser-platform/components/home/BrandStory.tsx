@@ -122,9 +122,9 @@ export function BrandStory() {
 
             {/* Badge */}
             <div className="dark-section absolute -bottom-6 -left-6 w-28 h-28 rounded-2xl bg-ink shadow-card-hover flex flex-col items-center justify-center">
-              <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-gold/60">est.</span>
+              <span className="font-sans text-[10px] tracking-[0.12em] uppercase text-gold/60">est.</span>
               <span className="font-display text-3xl text-gold leading-none">2026</span>
-              <span className="font-sans text-[9px] tracking-[0.3em] uppercase text-gold/60">CRUISER</span>
+              <span className="font-sans text-[9px] tracking-[0.12em] uppercase text-gold/60">CRUISER</span>
             </div>
 
             {/* Decorative border */}

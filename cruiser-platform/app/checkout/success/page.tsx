@@ -128,7 +128,7 @@ function SuccessContent() {
 
         {/* CRUISER Logo */}
         <div className="text-center mb-8 pb-6 border-b border-cream/[0.06]">
-          <Link href="/" className="font-display text-2xl tracking-[0.3em] text-gold">CRUISER</Link>
+          <Link href="/" className="font-logo text-2xl tracking-[0.3em] text-gold">CRUISER</Link>
         </div>
 
         {/* Success Header */}

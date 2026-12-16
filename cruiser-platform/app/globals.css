@@ -87,14 +87,23 @@
 }
 
 @layer components {
+  /* Headings: one family, weight does the work (utilities can still override) */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .font-logo {
+    font-weight: 400;
+  }
+
   /* ── Gold label badge ─────────────────────────────────────────── */
   .label-gold {
-    @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold tracking-[0.4em] uppercase text-gold border border-gold/30 px-5 py-2 relative;
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-gold border border-gold/30 px-5 py-2 relative;
   }
 
   /* Section eyebrow without a box */
   .eyebrow {
-    @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold tracking-[0.35em] uppercase text-gold;
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-gold;
   }
 
   .eyebrow::before {
@@ -142,7 +151,7 @@
 
   /* ── Luxury button ───────────────────────────────────────────── */
   .btn-luxury {
-    @apply relative inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold tracking-[0.2em] uppercase
+    @apply relative inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold tracking-normal
            px-8 py-4 overflow-hidden rounded-full transition-all duration-500 active:scale-[0.98];
     background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 50%, #C9A84C 100%);
     background-size: 200% auto;
@@ -157,14 +166,14 @@
 
   /* Solid dark button (primary on light backgrounds) */
   .btn-ink {
-    @apply relative inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold tracking-[0.2em] uppercase
+    @apply relative inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold tracking-normal
            px-8 py-4 rounded-full bg-cream text-obsidian transition-all duration-300 hover:bg-gold hover:text-ink
            hover:-translate-y-px hover:shadow-[0_10px_30px_-8px_rgba(160,124,40,0.6)] active:scale-[0.98]
            disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
   }
 
   .btn-luxury-outline {
-    @apply relative inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold tracking-[0.2em] uppercase
+    @apply relative inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold tracking-normal
            px-8 py-4 rounded-full border border-cream/25 text-cream overflow-hidden transition-all duration-300 active:scale-[0.98];
   }
 

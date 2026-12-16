@@ -75,7 +75,7 @@ function SearchContent() {
       <div className="container max-w-5xl mx-auto px-6">
         {/* Header */}
         <div className="py-12 text-center border-b border-cream/[0.06] mb-10">
-          <p className="font-sans text-xs tracking-[0.4em] uppercase text-gold/60 mb-4">Pencarian</p>
+          <p className="font-sans text-xs tracking-[0.12em] uppercase text-gold/60 mb-4">Pencarian</p>
           <h1 className="font-display text-4xl text-cream mb-8">Cari Produk</h1>
 
           {/* Search input */}
@@ -144,12 +144,12 @@ function SearchContent() {
                         />
                       </div>
                       <div className="p-5">
-                        <p className="font-sans text-[9px] tracking-[0.4em] uppercase text-gold/50 mb-1">CRUISER</p>
+                        <p className="font-sans text-[9px] tracking-[0.12em] uppercase text-gold/50 mb-1">CRUISER</p>
                         <h2 className="font-display text-xl text-cream mb-1">{product.name.toUpperCase()}</h2>
-                        <p className="font-serif italic text-sm text-cream/55 mb-3">&ldquo;{product.tagline}&rdquo;</p>
+                        <p className="font-serif text-sm text-cream/55 mb-3">&ldquo;{product.tagline}&rdquo;</p>
                         <div className="flex gap-2 flex-wrap mb-4">
                           {product.dna.map((d) => (
-                            <span key={d} className="font-sans text-[9px] tracking-[0.2em] uppercase border border-cream/10 text-cream/55 px-2 py-1">
+                            <span key={d} className="font-sans text-[9px] tracking-[0.12em] uppercase border border-cream/10 text-cream/55 px-2 py-1">
                               {d}
                             </span>
                           ))}

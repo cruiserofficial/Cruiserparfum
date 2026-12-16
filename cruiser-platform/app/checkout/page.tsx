@@ -611,7 +611,7 @@ export default function CheckoutPage() {
                         <div key={type}>
                           <div className="flex items-center gap-2 mb-2 px-1">
                             {SHIPPING_TYPE_ICONS[type]}
-                            <span className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/35">{type}</span>
+                            <span className="font-sans text-[10px] tracking-[0.12em] uppercase text-cream/35">{type}</span>
                           </div>
                           <div className="space-y-2">
                             {rates.map((rate) => {

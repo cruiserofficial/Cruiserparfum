@@ -57,7 +57,7 @@ export function SectionHeader({
       {action && (
         <Link
           href={action.href}
-          className="group inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.2em] uppercase text-cream/70 hover:text-gold transition-colors"
+          className="group inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.12em] uppercase text-cream/70 hover:text-gold transition-colors"
         >
           {action.label}
           <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
@@ -118,9 +118,9 @@ function ScentSelector({ products }: { products: Product[] }) {
                       style={{ backgroundColor: art.accent }}
                     />
                     <h3 className="font-display text-3xl md:text-4xl text-cream tracking-wide">{p.name}</h3>
-                    <p className="font-serif italic text-lg text-cream/80 mt-1">{p.tagline}</p>
+                    <p className="font-serif text-lg text-cream/80 mt-1">{p.tagline}</p>
                     <div className="flex items-center justify-between mt-4">
-                      <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/70">{art.mood}</p>
+                      <p className="font-sans text-[10px] tracking-[0.12em] uppercase text-cream/70">{art.mood}</p>
                       <span className="w-10 h-10 rounded-full bg-cream text-ink flex items-center justify-center transition-transform duration-500 group-hover:rotate-45">
                         <ArrowUpRight size={18} />
                       </span>
@@ -180,7 +180,7 @@ function BundleBanner({ product }: { product: Product }) {
             </div>
 
             <div className="relative z-10 px-7 pb-9 -mt-6 md:mt-0 md:p-14 max-w-xl">
-              <span className="inline-flex items-center gap-2 font-sans text-[10px] font-semibold tracking-[0.25em] uppercase bg-gold-light text-ink px-3 py-1.5 rounded-full mb-6">
+              <span className="inline-flex items-center gap-2 font-sans text-[10px] font-semibold tracking-[0.12em] uppercase bg-gold-light text-ink px-3 py-1.5 rounded-full mb-6">
                 Paling Hemat
               </span>
               <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight text-cream mb-3">

@@ -80,9 +80,9 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="block mb-4">
-              <span className="font-display text-2xl tracking-[0.3em] text-gold">CRUISER</span>
+              <span className="font-logo text-2xl tracking-[0.3em] text-gold">CRUISER</span>
             </Link>
-            <p className="font-serif italic text-cream/50 text-sm mb-6">
+            <p className="font-serif text-cream/50 text-sm mb-6">
               &ldquo;Luxury in Every Note.&rdquo;
             </p>
             <p className="font-sans text-xs text-cream/55 leading-relaxed mb-6">
@@ -120,7 +120,7 @@ export function Footer() {
 
           {/* Shop */}
           <div>
-            <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-gold mb-6">
+            <h4 className="font-sans text-xs tracking-[0.12em] uppercase text-gold mb-6">
               Collection
             </h4>
             <ul className="space-y-3">
@@ -139,7 +139,7 @@ export function Footer() {
 
           {/* Help */}
           <div>
-            <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-gold mb-6">
+            <h4 className="font-sans text-xs tracking-[0.12em] uppercase text-gold mb-6">
               Support
             </h4>
             <ul className="space-y-3">
@@ -158,7 +158,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-gold mb-6">
+            <h4 className="font-sans text-xs tracking-[0.12em] uppercase text-gold mb-6">
               Contact
             </h4>
             <div className="space-y-4 font-sans text-xs text-cream/50">

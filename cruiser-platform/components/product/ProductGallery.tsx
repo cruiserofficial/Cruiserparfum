@@ -61,7 +61,7 @@ export function ProductGallery({ images, product }: Props) {
           {/* Product label */}
           <div className="absolute top-4 left-4">
             <div className="glass px-4 py-2">
-              <p className="font-sans text-[9px] tracking-[0.4em] uppercase text-cream/50">
+              <p className="font-sans text-[9px] tracking-[0.12em] uppercase text-cream/50">
                 CRUISER
               </p>
               <p className="font-display text-sm text-gold">

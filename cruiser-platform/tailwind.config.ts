@@ -81,9 +81,12 @@ const config: Config = {
         'card-hover': '0 2px 4px rgba(21,18,14,0.05), 0 24px 48px -20px rgba(21,18,14,0.25)',
       },
       fontFamily: {
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
-        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
-        sans: ['var(--font-montserrat)', 'system-ui', 'sans-serif'],
+        // Brand wordmark (CRUISER logo) keeps the classic serif
+        logo: ['var(--font-playfair)', 'Georgia', 'serif'],
+        // Everything else uses one natural, modern sans
+        display: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

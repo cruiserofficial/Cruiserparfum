@@ -54,9 +54,9 @@ function LoginForm() {
         <Image src="/images/hero-banner.png" alt="CRUISER" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian/20 to-obsidian/60" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-12">
-          <p className="font-sans text-xs tracking-[0.5em] uppercase text-gold/80 mb-4">est. 2026 · Extrait De Parfum</p>
-          <h1 className="font-display text-6xl text-gold-gradient mb-4">CRUISER</h1>
-          <p className="font-serif italic text-cream/70 text-xl">&ldquo;Luxury in Every Note.&rdquo;</p>
+          <p className="font-sans text-xs tracking-[0.12em] uppercase text-gold/80 mb-4">est. 2026 · Extrait De Parfum</p>
+          <h1 className="font-logo text-6xl text-gold-gradient mb-4">CRUISER</h1>
+          <p className="font-serif text-cream/70 text-xl">&ldquo;Luxury in Every Note.&rdquo;</p>
         </div>
       </div>
 
@@ -70,7 +70,7 @@ function LoginForm() {
         >
           {/* Logo */}
           <div className="text-center mb-10">
-            <Link href="/" className="font-display text-3xl tracking-[0.3em] text-gold">CRUISER</Link>
+            <Link href="/" className="font-logo text-3xl tracking-[0.3em] text-gold">CRUISER</Link>
             <p className="font-sans text-xs tracking-widest uppercase text-cream/50 mt-2">Masuk ke akun kamu</p>
           </div>
 

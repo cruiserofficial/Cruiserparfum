@@ -82,11 +82,11 @@ function SidebarContent({
     <div className="flex h-full flex-col">
       {/* Brand */}
       <div className="flex h-16 items-center gap-3 px-5 border-b border-cream/[0.06]">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold-gradient font-display text-lg text-ink">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold-gradient font-logo text-lg text-ink">
           C
         </span>
         <div className="leading-tight">
-          <Link href="/admin" onClick={onNavigate} className="font-display text-base tracking-[0.25em] text-cream">
+          <Link href="/admin" onClick={onNavigate} className="font-logo text-base tracking-[0.25em] text-cream">
             CRUISER
           </Link>
           <p className="font-sans text-[10px] text-cream/45">Admin Panel</p>

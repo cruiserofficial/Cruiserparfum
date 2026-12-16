@@ -45,7 +45,7 @@ function AnnouncementBar() {
         {items.map((text, i) => (
           <span
             key={i}
-            className="flex items-center gap-6 px-6 font-sans text-[10px] tracking-[0.25em] uppercase text-cream/80 whitespace-nowrap"
+            className="flex items-center gap-6 px-6 font-sans text-[10px] tracking-[0.12em] uppercase text-cream/80 whitespace-nowrap"
           >
             <span className="text-gold" aria-hidden>
               ◆
@@ -144,7 +144,7 @@ export function Navbar() {
 
             {/* Logo */}
             <Link href="/" className="group lg:mr-6 absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0">
-              <span className="font-display text-[22px] tracking-[0.32em] text-cream group-hover:text-gold transition-colors duration-300">
+              <span className="font-logo text-[22px] tracking-[0.32em] text-cream group-hover:text-gold transition-colors duration-300">
                 CRUISER
               </span>
             </Link>
@@ -298,7 +298,7 @@ export function Navbar() {
               className="fixed inset-y-0 left-0 z-[61] w-[86%] max-w-sm bg-obsidian flex flex-col lg:hidden"
             >
               <div className="flex items-center justify-between px-5 h-16 border-b border-cream/[0.08]">
-                <span className="font-display text-xl tracking-[0.3em]">CRUISER</span>
+                <span className="font-logo text-xl tracking-[0.3em]">CRUISER</span>
                 <button onClick={() => setMobileOpen(false)} className={iconBtn} aria-label="Tutup menu">
                   <X size={20} />
                 </button>
@@ -377,7 +377,7 @@ export function Navbar() {
                   href="https://www.instagram.com/cruiser.official"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-xs tracking-[0.25em] uppercase text-gold hover:text-cream transition-colors"
+                  className="font-sans text-xs tracking-[0.12em] uppercase text-gold hover:text-cream transition-colors"
                 >
                   @cruiser.official
                 </a>

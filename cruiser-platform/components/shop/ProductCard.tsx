@@ -124,7 +124,7 @@ export function ProductCard({ product, variant = 'default', index = 0 }: Props) 
 
           {soldOut && (
             <div className="absolute inset-0 bg-ivory/60 backdrop-blur-[2px] flex items-center justify-center z-10">
-              <span className="font-sans text-[11px] font-semibold tracking-[0.2em] uppercase bg-ink text-ivory px-4 py-2 rounded-full">
+              <span className="font-sans text-[11px] font-semibold tracking-[0.12em] uppercase bg-ink text-ivory px-4 py-2 rounded-full">
                 Stok Habis
               </span>
             </div>
@@ -134,7 +134,7 @@ export function ProductCard({ product, variant = 'default', index = 0 }: Props) 
         {/* Info */}
         <div className="flex flex-1 flex-col p-4 sm:p-5">
           {product.dna && product.dna.length > 0 && (
-            <p className="font-sans text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-gold mb-1.5 truncate">
+            <p className="font-sans text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-gold mb-1.5 truncate">
               {product.dna.join(' · ')}
             </p>
           )}
@@ -142,7 +142,7 @@ export function ProductCard({ product, variant = 'default', index = 0 }: Props) 
             {product.name}
           </h3>
           {variant === 'default' && product.tagline && (
-            <p className="hidden sm:block font-serif italic text-sm text-cream/55 mb-2 truncate">{product.tagline}</p>
+            <p className="hidden sm:block font-serif text-sm text-cream/55 mb-2 truncate">{product.tagline}</p>
           )}
 
           {product.avgRating != null && product.reviewCount != null && product.reviewCount > 0 && (

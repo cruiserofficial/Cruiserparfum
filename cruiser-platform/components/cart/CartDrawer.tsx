@@ -112,7 +112,7 @@ export function CartDrawer() {
 
                       {/* Info */}
                       <div className="flex-1 min-w-0">
-                        <p className="font-sans text-[9px] tracking-[0.3em] uppercase text-gold/60 mb-0.5">
+                        <p className="font-sans text-[9px] tracking-[0.12em] uppercase text-gold/60 mb-0.5">
                           CRUISER
                         </p>
                         <p className="font-display text-base text-cream truncate">

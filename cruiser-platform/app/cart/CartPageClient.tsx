@@ -76,7 +76,7 @@ export function CartPageClient() {
               </div>
 
               <div className="flex-1">
-                <p className="font-sans text-[9px] tracking-[0.4em] uppercase text-gold/60 mb-0.5">
+                <p className="font-sans text-[9px] tracking-[0.12em] uppercase text-gold/60 mb-0.5">
                   CRUISER
                 </p>
                 <h3 className="font-display text-xl text-cream mb-1">

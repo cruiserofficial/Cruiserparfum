@@ -10,7 +10,7 @@ export default function TermsPage() {
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-3xl mx-auto px-6">
         <div className="py-12 border-b border-cream/[0.06] mb-10">
-          <p className="font-sans text-xs tracking-[0.4em] uppercase text-gold/60 mb-3">Legal</p>
+          <p className="font-sans text-xs tracking-[0.12em] uppercase text-gold/60 mb-3">Legal</p>
           <h1 className="font-display text-4xl text-cream">Syarat &amp; Ketentuan</h1>
           <p className="font-sans text-xs text-cream/50 mt-3">Terakhir diperbarui: Juni 2026</p>
         </div>

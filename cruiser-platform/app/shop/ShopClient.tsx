@@ -125,7 +125,7 @@ export function ShopClient({ products: allProducts }: Props) {
           >
             <div className="glass p-6">
               <div className="flex items-center justify-between mb-4">
-                <p className="font-sans text-xs tracking-[0.2em] uppercase text-gold">
+                <p className="font-sans text-xs tracking-[0.12em] uppercase text-gold">
                   Filter by Character
                 </p>
                 {selectedDna.length > 0 && (
