@@ -102,10 +102,11 @@ function ScentSelector({ products }: { products: Product[] }) {
                     src={art.image}
                     alt={`${p.name} — kemasan dan botol`}
                     fill
-                    className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                    className="object-cover object-right md:object-center transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 via-45% to-transparent md:hidden" />
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-soft-light"
                     style={{ backgroundColor: art.accent }}
