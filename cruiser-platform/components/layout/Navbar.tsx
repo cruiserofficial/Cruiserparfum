@@ -21,18 +21,27 @@ import { useSession, signOut } from 'next-auth/react'
 import { useCartStore } from '@/features/cart/cartStore'
 import { cn } from '@/lib/utils'
 
-const NAV_LINKS = [
-  { href: '/shop', label: 'Semua Produk' },
-  { href: '/products/eternity', label: 'Eternity' },
-  { href: '/products/noctis', label: 'Noctis' },
-  { href: '/products/liberea', label: 'Liberea' },
-  { href: '/products/bundle-3-parfum', label: 'Bundle Hemat', highlight: true },
-] as const
+import type { ProductLink } from '@/lib/products'
+
+type NavLink = { href: string; label: string; highlight?: boolean }
+
+/** Max individual scents shown in the desktop bar; the rest live under "Semua Produk". */
+const MAX_SCENT_LINKS = 4
+
+function buildNavLinks(products: ProductLink[]): NavLink[] {
+  const scents = products.filter((p) => !p.isBundle)
+  const bundle = products.find((p) => p.isBundle)
+  return [
+    { href: '/shop', label: 'Semua Produk' },
+    ...scents.slice(0, MAX_SCENT_LINKS).map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
+    ...(bundle ? [{ href: `/products/${bundle.slug}`, label: 'Bundle Hemat', highlight: true }] : []),
+  ]
+}
 
 const ANNOUNCEMENTS = [
-  'Harga spesial — hemat hingga 51% untuk semua parfum',
+  'Harga spesial untuk semua parfum CRUISER',
   'Bayar mudah pakai QRIS atau transfer bank',
-  'Extrait De Parfum · wangi pekat & tahan lama',
+  'Extrait De Parfum · dirancang tahan 12–24 jam',
   'Kemasan premium, siap jadi hadiah',
   '100% original langsung dari CRUISER',
 ]
@@ -58,7 +67,8 @@ function AnnouncementBar() {
   )
 }
 
-export function Navbar() {
+export function Navbar({ products = [] }: { products?: ProductLink[] }) {
+  const NAV_LINKS = buildNavLinks(products)
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)

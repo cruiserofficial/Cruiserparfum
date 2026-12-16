@@ -6,13 +6,12 @@ import { usePathname } from 'next/navigation'
 import { Instagram, Mail, MessageCircle } from 'lucide-react'
 import { SITE } from '@/lib/constants'
 
-const SHOP_LINKS = [
-  { href: '/shop', label: 'All Products' },
-  { href: '/shop?filter=bestseller', label: 'Bestsellers' },
-  { href: '/shop?filter=new', label: 'New Arrivals' },
-  { href: '/products/eternity', label: 'Eternity' },
-  { href: '/products/noctis', label: 'Noctis' },
-  { href: '/products/liberea', label: 'Liberea' },
+import type { ProductLink } from '@/lib/products'
+
+const BASE_SHOP_LINKS = [
+  { href: '/shop', label: 'Semua Produk' },
+  { href: '/shop?filter=bestseller', label: 'Terlaris' },
+  { href: '/shop?filter=new', label: 'Produk Baru' },
 ]
 
 const HELP_LINKS = [
@@ -28,7 +27,11 @@ const LEGAL_LINKS = [
   { href: '/terms', label: 'Terms of Service' },
 ]
 
-export function Footer() {
+export function Footer({ products = [] }: { products?: ProductLink[] }) {
+  const SHOP_LINKS = [
+    ...BASE_SHOP_LINKS,
+    ...products.filter((p) => !p.isBundle).map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
+  ]
   const pathname = usePathname()
   const [shopeeUrl, setShopeeUrl] = useState<string>(SITE.shopee)
 

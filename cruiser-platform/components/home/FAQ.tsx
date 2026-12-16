@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: 'Apakah ada promo bundle atau diskon?',
-    a: 'Ya! Kami secara rutin mengadakan promo Mix Bundle — dapatkan ketiga varian sekaligus dengan harga spesial. Daftar newsletter kami untuk mendapatkan info promo terbaru lebih awal.',
+    a: 'Ya! Kami secara rutin mengadakan promo Mix Bundle — dapatkan beberapa varian sekaligus dengan harga jauh lebih hemat. Daftar newsletter kami untuk mendapatkan info promo terbaru lebih awal.',
   },
   {
     q: 'Berapa volume per botol dan berapa spray yang didapat?',

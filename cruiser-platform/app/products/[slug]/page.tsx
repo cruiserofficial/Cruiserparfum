@@ -8,6 +8,7 @@ import type { Product, ScentNote, ProductImage } from '@/types'
 import { getDb } from '@/lib/db/index'
 import { products } from '@/lib/db/schema'
 import { eq, asc, ne } from 'drizzle-orm'
+import { getActiveProducts, isBundle } from '@/lib/products'
 
 export const revalidate = 30
 
@@ -98,8 +99,9 @@ async function getRelatedProducts(currentSlug: string): Promise<Product[]> {
 }
 
 export async function generateStaticParams() {
-  // Return known slugs so the build doesn't fail without a DB
-  return ['eternity', 'noctis', 'liberea'].map((slug) => ({ slug }))
+  // Pre-render whatever is in the catalogue; new products render on first visit.
+  const list = await getActiveProducts()
+  return list.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -172,14 +174,15 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProductBySlug(slug)
   if (!product) notFound()
 
-  const related = await getRelatedProducts(slug)
+  const [related, catalog] = await Promise.all([getRelatedProducts(slug), getActiveProducts()])
+  const bundle = catalog.find(isBundle) ?? null
 
   return (
     <>
       <ProductSchema product={product} />
       <div className="min-h-screen pt-24">
         <div className="container max-w-7xl mx-auto px-6 py-12">
-          <ProductPageContent baseProduct={product} />
+          <ProductPageContent baseProduct={product} bundle={bundle} />
           <ProductReviews productId={product.id} />
           <RelatedProducts products={related} currentSlug={slug} />
         </div>

@@ -9,6 +9,7 @@ import { CartDrawer } from '@/components/cart/CartDrawer'
 import { PopupBanner } from '@/components/PopupBanner'
 import { Providers } from '@/components/Providers'
 import { SITE } from '@/lib/constants'
+import { getActiveProducts, toLinks } from '@/lib/products'
 import './globals.css'
 
 // Brand wordmark only (the CRUISER logo).
@@ -92,11 +93,15 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export const revalidate = 60
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const productLinks = toLinks(await getActiveProducts())
+
   return (
     <html
       lang="id"
@@ -106,9 +111,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-obsidian text-cream font-sans antialiased">
         <Providers>
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light">
-          <Navbar />
+          <Navbar products={productLinks} />
           <main>{children}</main>
-          <Footer />
+          <Footer products={productLinks} />
           <CartDrawer />
           <PopupBanner />
           <Toaster

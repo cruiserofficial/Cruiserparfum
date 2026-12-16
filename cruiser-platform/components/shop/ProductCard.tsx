@@ -10,6 +10,7 @@ import { useWishlistStore } from '@/features/wishlist/wishlistStore'
 import { formatPrice, calculateDiscount, cn } from '@/lib/utils'
 import type { Product } from '@/types'
 import toast from 'react-hot-toast'
+import { dnaLabel, scentTags } from '@/lib/scent'
 
 interface Props {
   product: Product
@@ -133,9 +134,9 @@ export function ProductCard({ product, variant = 'default', index = 0 }: Props) 
 
         {/* Info */}
         <div className="flex flex-1 flex-col p-4 sm:p-5">
-          {product.dna && product.dna.length > 0 && (
+          {scentTags(product).length > 0 && (
             <p className="font-sans text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-gold mb-1.5 truncate">
-              {product.dna.join(' · ')}
+              {scentTags(product).map(dnaLabel).join(' · ')}
             </p>
           )}
           <h3 className="font-display text-lg sm:text-xl text-cream leading-tight mb-1 group-hover:text-gold transition-colors">

@@ -16,7 +16,11 @@ interface ParticleData {
   xRange: number
 }
 
-export function HeroSection() {
+function formatRp(n: number) {
+  return 'Rp' + n.toLocaleString('id-ID')
+}
+
+export function HeroSection({ startingPrice, maxDiscount = 0 }: { startingPrice?: number; maxDiscount?: number }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
@@ -94,10 +98,29 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.3, duration: 0.8 }}
-          className="font-serif text-xl md:text-2xl text-cream/90 mb-12 tracking-widest drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+          className="font-sans text-base md:text-xl text-cream/90 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
         >
-          &ldquo;Luxury in Every Note.&rdquo;
+          Parfum Extrait De Parfum dengan konsentrasi tertinggi — wangi pekat yang dirancang tahan 12–24 jam.
         </motion.p>
+
+        {startingPrice ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.45, duration: 0.6 }}
+            className="mt-6 mb-10 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/30 bg-black/40 px-4 py-2 backdrop-blur-md"
+          >
+            <span className="font-sans text-sm text-cream/80">Mulai</span>
+            <span className="font-sans text-base font-bold text-gold-light">{formatRp(startingPrice)}</span>
+            {maxDiscount > 0 && (
+              <span className="rounded-full bg-red-600 px-2.5 py-0.5 font-sans text-xs font-bold text-white">
+                Hemat s.d. {maxDiscount}%
+              </span>
+            )}
+          </motion.div>
+        ) : (
+          <div className="mb-10" />
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -106,10 +129,10 @@ export function HeroSection() {
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <Link href="/shop" className="btn-luxury">
-            Explore Collection
+            Belanja Sekarang
           </Link>
-          <Link href="/#story" className="btn-luxury-outline backdrop-blur-sm bg-obsidian/30">
-            Our Story
+          <Link href="/#cari-aroma" className="btn-luxury-outline backdrop-blur-sm bg-obsidian/30">
+            Bantu Pilih Aroma
           </Link>
         </motion.div>
 

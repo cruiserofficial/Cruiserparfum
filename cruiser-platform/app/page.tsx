@@ -6,10 +6,11 @@ import { Testimonials, type HomeReview, type ReviewStats } from '@/components/ho
 import { TrustBar } from '@/components/home/TrustBar'
 import { FAQ } from '@/components/home/FAQ'
 import { SITE } from '@/lib/constants'
-import type { Product, ScentNote, ProductImage } from '@/types'
+import { getActiveProducts, isBundle } from '@/lib/products'
+import { discountPct } from '@/lib/scent'
 import { getDb } from '@/lib/db/index'
 import { products, reviews } from '@/lib/db/schema'
-import { and, asc, desc, eq, gte, sql } from 'drizzle-orm'
+import { and, desc, eq, gte, sql } from 'drizzle-orm'
 
 export const revalidate = 30
 
@@ -62,49 +63,6 @@ function WebsiteSchema() {
   )
 }
 
-async function getHomeProducts(): Promise<Product[]> {
-  try {
-    const db = await getDb()
-    const rows = await db
-      .select()
-      .from(products)
-      .where(eq(products.isActive, true))
-      .orderBy(asc(products.sortOrder))
-
-    return rows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      slug: row.slug,
-      tagline: row.tagline ?? null,
-      description: row.description ?? '',
-      story: row.story ?? null,
-      categoryId: null,
-      price: row.price,
-      comparePrice: row.comparePrice ?? null,
-      sku: row.sku,
-      stock: row.stock,
-      volumeMl: row.volumeMl,
-      concentration: row.concentration,
-      dna: JSON.parse(row.dna) as string[],
-      scentNotes: JSON.parse(row.scentNotes) as ScentNote[],
-      colorAccent: row.colorAccent,
-      isFeatured: row.isFeatured,
-      isBestseller: row.isBestseller,
-      isNew: row.isNew,
-      isActive: row.isActive,
-      sortOrder: row.sortOrder,
-      metaTitle: null,
-      metaDesc: null,
-      images: JSON.parse(row.imagesJson) as ProductImage[],
-      createdAt: row.createdAt,
-      updatedAt: row.updatedAt,
-    }))
-  } catch (e) {
-    console.error('Home page: failed to load products from DB:', e)
-    return []
-  }
-}
-
 async function getHomeReviews(): Promise<{ reviews: HomeReview[]; stats: ReviewStats }> {
   try {
     const db = await getDb()
@@ -141,13 +99,16 @@ async function getHomeReviews(): Promise<{ reviews: HomeReview[]; stats: ReviewS
 }
 
 export default async function HomePage() {
-  const [dbProducts, homeReviews] = await Promise.all([getHomeProducts(), getHomeReviews()])
+  const [dbProducts, homeReviews] = await Promise.all([getActiveProducts(), getHomeReviews()])
+  const singles = dbProducts.filter((p) => !isBundle(p))
+  const startingPrice = singles.length ? Math.min(...singles.map((p) => p.price)) : undefined
+  const maxDiscount = Math.max(0, ...dbProducts.map(discountPct))
 
   return (
     <>
       <OrganizationSchema />
       <WebsiteSchema />
-      <HeroSection />
+      <HeroSection startingPrice={startingPrice} maxDiscount={maxDiscount} />
       <TrustBar />
       <ProductsShowcase products={dbProducts} />
       <BrandStory />

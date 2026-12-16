@@ -10,9 +10,9 @@ interface Props {
 }
 
 const TYPE_LABELS: Record<ScentNote['type'], { label: string; desc: string }> = {
-  top: { label: 'Top Notes', desc: 'First impression' },
-  heart: { label: 'Heart Notes', desc: 'The soul' },
-  base: { label: 'Base Notes', desc: 'The lasting trail' },
+  top: { label: 'Top Notes', desc: 'Kesan pertama, langsung tercium' },
+  heart: { label: 'Heart Notes', desc: 'Karakter utama setelah beberapa menit' },
+  base: { label: 'Base Notes', desc: 'Jejak wangi yang bertahan lama' },
 }
 
 export function ScentNotes({ notes, accent }: Props) {
@@ -34,9 +34,9 @@ export function ScentNotes({ notes, accent }: Props) {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            className="label-gold mx-auto w-fit mb-6"
+            className="eyebrow justify-center mb-4"
           >
-            Scent Notes
+            Komposisi Aroma
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -44,7 +44,7 @@ export function ScentNotes({ notes, accent }: Props) {
             transition={{ delay: 0.1 }}
             className="font-display text-3xl text-cream"
           >
-            Fragrance Pyramid
+            Perjalanan Wanginya
           </motion.h2>
         </div>
 

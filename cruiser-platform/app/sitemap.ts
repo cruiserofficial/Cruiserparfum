@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/constants'
+import { getActiveProducts } from '@/lib/products'
 
-const PRODUCT_SLUGS = ['eternity', 'noctis', 'liberea']
+export const revalidate = 3600
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const productList = await getActiveProducts()
   const now = new Date().toISOString()
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -18,9 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
   ]
 
-  const productPages: MetadataRoute.Sitemap = PRODUCT_SLUGS.map((slug) => ({
-    url: `${SITE.url}/products/${slug}`,
-    lastModified: now,
+  const productPages: MetadataRoute.Sitemap = productList.map((p) => ({
+    url: `${SITE.url}/products/${p.slug}`,
+    lastModified: p.updatedAt || now,
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }))

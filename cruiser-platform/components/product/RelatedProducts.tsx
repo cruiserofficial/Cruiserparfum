@@ -22,9 +22,9 @@ export function RelatedProducts({ products, currentSlug: _ }: Props) {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="label-gold mx-auto w-fit mb-6"
+          className="eyebrow justify-center mb-4"
         >
-          Also From CRUISER
+          Masih dari CRUISER
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -32,7 +32,7 @@ export function RelatedProducts({ products, currentSlug: _ }: Props) {
           transition={{ delay: 0.1 }}
           className="font-display text-3xl text-cream"
         >
-          Complete the Collection
+          Lengkapi Koleksimu
         </motion.h2>
       </div>
 

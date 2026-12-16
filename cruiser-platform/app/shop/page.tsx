@@ -65,12 +65,12 @@ export default async function ShopPage() {
       <div className="container max-w-7xl mx-auto px-6 py-12">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="label-gold mx-auto w-fit mb-6">Collection</p>
+          <p className="eyebrow justify-center mb-4">Koleksi</p>
           <h1 className="font-display text-[clamp(2.5rem,6vw,4rem)] text-cream mb-4">
-            Find Your Signature Scent
+            Temukan Wangi Khasmu
           </h1>
-          <p className="font-serif text-cream/50 text-lg max-w-xl mx-auto">
-            Three signature fragrances, one extraordinary brand. Each crafted to tell your story.
+          <p className="font-sans text-cream/60 text-base max-w-xl mx-auto">
+            Extrait De Parfum dengan karakter berbeda-beda — semuanya pekat, tahan lama, dan siap jadi ciri khasmu.
           </p>
         </div>
 

@@ -1,187 +1,195 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Save, AlertTriangle } from 'lucide-react'
+import Link from 'next/link'
+import { AlertTriangle, Loader2, Minus, Plus, Save } from 'lucide-react'
 import toast from 'react-hot-toast'
 
-const PRODUCTS_INITIAL = [
-  {
-    id: 'prod-eternity',
-    name: 'Eternity',
-    slug: 'eternity',
-    sku: 'CRS-ETR-50',
-    stock: 50,
-    lowStockThreshold: 10,
-    price: 299_000,
-    image: '/images/eternity-splash.png',
-    color: '#8B9E6A',
-  },
-  {
-    id: 'prod-noctis',
-    name: 'Noctis',
-    slug: 'noctis',
-    sku: 'CRS-NCT-50',
-    stock: 30,
-    lowStockThreshold: 10,
-    price: 299_000,
-    image: '/images/noctis-splash.png',
-    color: '#7A1A45',
-  },
-  {
-    id: 'prod-liberea',
-    name: 'Liberea',
-    slug: 'liberea',
-    sku: 'CRS-LBR-50',
-    stock: 45,
-    lowStockThreshold: 10,
-    price: 299_000,
-    image: '/images/liberea-splash.png',
-    color: '#1A5F8A',
-  },
-]
+/** Same threshold the dashboard uses for "Stok menipis". */
+const LOW_STOCK = 10
+
+interface InventoryProduct {
+  id: string
+  name: string
+  slug: string
+  sku: string
+  stock: number
+  isActive: boolean
+  colorAccent: string | null
+  images: Array<{ url: string }>
+}
 
 export default function InventoryPage() {
-  const [products, setProducts] = useState(PRODUCTS_INITIAL)
-  const [edited, setEdited] = useState<Record<string, { stock?: number; threshold?: number }>>({})
+  const [products, setProducts] = useState<InventoryProduct[] | null>(null)
+  const [draft, setDraft] = useState<Record<string, number>>({})
+  const [saving, setSaving] = useState<string | null>(null)
 
-  function updateField(id: string, field: 'stock' | 'threshold', value: number) {
-    setEdited((prev) => ({ ...prev, [id]: { ...prev[id], [field]: value } }))
+  useEffect(() => {
+    fetch('/api/admin/products')
+      .then(async (r) => {
+        if (!r.ok) throw new Error()
+        return (await r.json()) as { products: InventoryProduct[] }
+      })
+      .then((d) => setProducts(d.products))
+      .catch(() => {
+        toast.error('Gagal memuat data stok')
+        setProducts([])
+      })
+  }, [])
+
+  async function save(p: InventoryProduct) {
+    const stock = draft[p.id]
+    if (stock === undefined || stock === p.stock) return
+    setSaving(p.id)
+    try {
+      const res = await fetch(`/api/admin/products/${p.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stock }),
+      })
+      if (!res.ok) throw new Error()
+      setProducts((prev) => prev?.map((x) => (x.id === p.id ? { ...x, stock } : x)) ?? prev)
+      setDraft((prev) => {
+        const next = { ...prev }
+        delete next[p.id]
+        return next
+      })
+      toast.success(`Stok ${p.name} disimpan: ${stock} unit`)
+    } catch {
+      toast.error(`Gagal menyimpan stok ${p.name}`)
+    } finally {
+      setSaving(null)
+    }
   }
 
-  function save(id: string) {
-    const e = edited[id]
-    if (!e) return
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === id
-          ? {
-              ...p,
-              ...(e.stock !== undefined ? { stock: e.stock } : {}),
-              ...(e.threshold !== undefined ? { lowStockThreshold: e.threshold } : {}),
-            }
-          : p,
-      ),
+  if (products === null) {
+    return (
+      <div className="flex items-center gap-2 font-sans text-sm text-cream/55">
+        <Loader2 size={16} className="animate-spin" /> Memuat stok…
+      </div>
     )
-    setEdited((prev) => { const next = { ...prev }; delete next[id]; return next })
-    toast.success('Stok disimpan')
   }
 
-  const totalStock = products.reduce((s, p) => s + p.stock, 0)
-  const lowStock = products.filter((p) => p.stock <= p.lowStockThreshold)
+  const active = products.filter((p) => p.isActive)
+  const totalStock = active.reduce((s, p) => s + p.stock, 0)
+  const lowStock = active.filter((p) => p.stock <= LOW_STOCK)
+  const maxStock = Math.max(100, ...active.map((p) => p.stock))
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl text-cream">Stok</h1>
-        <p className="font-sans text-xs text-cream/55 mt-1">Total {totalStock} unit tersedia</p>
+        <p className="font-sans text-xs text-cream/55 mt-1">
+          {totalStock.toLocaleString('id-ID')} unit tersedia dari {active.length} produk aktif
+        </p>
       </div>
 
-      {/* Low stock alert */}
       {lowStock.length > 0 && (
-        <div className="flex items-center gap-3 p-4 border border-amber-400/20 bg-amber-400/5">
+        <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
           <AlertTriangle size={16} className="text-amber-600 flex-shrink-0" />
-          <p className="font-sans text-xs text-amber-600">
-            <strong>{lowStock.map((p) => p.name).join(', ')}</strong> stok menipis — segera restock
+          <p className="font-sans text-sm text-amber-800">
+            <strong>{lowStock.map((p) => p.name).join(', ')}</strong> stoknya tinggal {LOW_STOCK} atau kurang — segera restock.
           </p>
         </div>
       )}
 
-      {/* Stock overview */}
-      <div className="grid grid-cols-3 gap-4">
-        {products.map((p) => {
-          const isLow = p.stock <= p.lowStockThreshold
-          const pct = Math.min((p.stock / 100) * 100, 100)
-          return (
-            <div key={p.id} className="glass p-5">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="relative w-10 h-12 flex-shrink-0">
-                  <Image src={p.image} alt={p.name} fill className="object-cover" sizes="40px" />
-                </div>
-                <div>
-                  <p className="font-display text-sm text-cream">{p.name}</p>
-                  <p className="font-sans text-[10px] text-cream/50">{p.sku}</p>
-                </div>
-              </div>
-              <div className="h-1.5 bg-cream/5 overflow-hidden mb-2">
-                <div
-                  className="h-full transition-all duration-700"
-                  style={{
-                    width: `${pct}%`,
-                    backgroundColor: isLow ? '#f59e0b' : p.color,
-                  }}
-                />
-              </div>
-              <div className="flex justify-between items-center">
-                <span className={`font-display text-2xl ${isLow ? 'text-amber-600' : 'text-cream'}`}>
-                  {p.stock}
-                </span>
-                <span className="font-sans text-[10px] text-cream/50">/ 100 unit</span>
-              </div>
-              {isLow && (
-                <p className="font-sans text-[10px] text-amber-600 mt-1 flex items-center gap-1">
-                  <AlertTriangle size={10} /> Stok rendah
-                </p>
-              )}
-            </div>
-          )
-        })}
-      </div>
-
-      {/* Edit table */}
-      <div className="glass p-6">
-        <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70 mb-6">Update Stok</h2>
-        <div className="space-y-4">
-          {products.map((p) => {
-            const e = edited[p.id] ?? {}
-            const currentStock = e.stock !== undefined ? e.stock : p.stock
-            const currentThreshold = e.threshold !== undefined ? e.threshold : p.lowStockThreshold
-            const isDirty = edited[p.id] !== undefined
-
-            return (
-              <div key={p.id} className="flex items-center gap-6 py-4 border-b border-cream/[0.04] last:border-0">
-                <div className="flex items-center gap-3 w-40">
-                  <div className="w-2 h-6 flex-shrink-0" style={{ backgroundColor: p.color }} />
-                  <div>
-                    <p className="font-sans text-sm text-cream">{p.name}</p>
-                    <p className="font-sans text-[10px] text-cream/50">{p.sku}</p>
-                  </div>
-                </div>
-
-                <div className="flex-1 grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1.5">Stok Sekarang</label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={currentStock}
-                      onChange={(e) => updateField(p.id, 'stock', Number(e.target.value))}
-                      className="input-luxury w-full text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1.5">Low Stock Alert</label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={currentThreshold}
-                      onChange={(e) => updateField(p.id, 'threshold', Number(e.target.value))}
-                      className="input-luxury w-full text-sm"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => save(p.id)}
-                  disabled={!isDirty}
-                  className="flex items-center gap-2 px-4 py-2.5 btn-luxury text-xs disabled:opacity-30"
-                >
-                  <Save size={13} />
-                  Simpan
-                </button>
-              </div>
-            )
-          })}
+      <div className="card overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px]">
+            <thead>
+              <tr>
+                {['Produk', 'Stok', 'Ubah stok', ''].map((h) => (
+                  <th key={h} className="px-5 py-3 text-left font-sans uppercase tracking-wider">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-cream/[0.06]">
+              {products.map((p) => {
+                const value = draft[p.id] ?? p.stock
+                const dirty = draft[p.id] !== undefined && draft[p.id] !== p.stock
+                const low = p.stock <= LOW_STOCK
+                return (
+                  <tr key={p.id} className={p.isActive ? '' : 'opacity-50'}>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-obsidian-2">
+                          {p.images[0]?.url && (
+                            <Image src={p.images[0].url} alt={p.name} fill className="object-cover" sizes="48px" />
+                          )}
+                        </div>
+                        <div>
+                          <Link href={`/admin/products/${p.id}/edit`} className="font-sans text-sm font-medium text-cream hover:text-gold">
+                            {p.name}
+                          </Link>
+                          <p className="font-sans text-[11px] text-cream/50">
+                            {p.sku}
+                            {!p.isActive && ' · nonaktif'}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-5 py-4 w-56">
+                      <div className="flex items-center justify-between font-sans text-xs mb-1.5">
+                        <span className={`font-semibold tabular-nums ${p.stock === 0 ? 'text-red-600' : low ? 'text-amber-700' : 'text-cream'}`}>
+                          {p.stock} unit
+                        </span>
+                        {p.stock === 0 ? (
+                          <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-medium text-red-700">Habis</span>
+                        ) : low ? (
+                          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">Menipis</span>
+                        ) : null}
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-obsidian-4/70">
+                        <div
+                          className={`h-full rounded-full ${p.stock === 0 ? 'bg-red-500' : low ? 'bg-amber-500' : 'bg-emerald-500'}`}
+                          style={{ width: `${Math.min((p.stock / maxStock) * 100, 100)}%` }}
+                        />
+                      </div>
+                    </td>
+                    <td className="px-5 py-4">
+                      <div className="inline-flex items-center rounded-lg border border-cream/15 bg-obsidian-3">
+                        <button
+                          type="button"
+                          onClick={() => setDraft((d) => ({ ...d, [p.id]: Math.max(0, value - 1) }))}
+                          className="p-2.5 text-cream/60 hover:text-cream"
+                          aria-label="Kurangi"
+                        >
+                          <Minus size={14} />
+                        </button>
+                        <input
+                          type="number"
+                          min={0}
+                          value={value}
+                          onChange={(e) => setDraft((d) => ({ ...d, [p.id]: Math.max(0, Number(e.target.value) || 0) }))}
+                          onKeyDown={(e) => e.key === 'Enter' && save(p)}
+                          className="!w-20 !rounded-none !border-0 !bg-transparent text-center font-sans text-sm text-cream tabular-nums focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setDraft((d) => ({ ...d, [p.id]: value + 1 }))}
+                          className="p-2.5 text-cream/60 hover:text-cream"
+                          aria-label="Tambah"
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
+                    </td>
+                    <td className="px-5 py-4 text-right">
+                      <button
+                        onClick={() => save(p)}
+                        disabled={!dirty || saving === p.id}
+                        className="btn-ink !px-4 !py-2 inline-flex items-center gap-1.5 disabled:opacity-30"
+                      >
+                        {saving === p.id ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
+                        Simpan
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

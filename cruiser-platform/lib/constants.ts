@@ -2,7 +2,7 @@ export const SITE = {
   name: 'CRUISER',
   tagline: 'Luxury in Every Note.',
   description:
-    'CRUISER Extrait De Parfum — Three signature scents: Eternity, Noctis, Liberea. Premium luxury fragrances crafted with the finest ingredients.',
+    'CRUISER Extrait De Parfum — parfum premium Indonesia dengan konsentrasi tertinggi, wangi pekat yang dirancang tahan 12–24 jam.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://cruiserparfum.com',
   instagram: 'https://www.instagram.com/cruiser.official',
   shopee: 'https://id.shp.ee/1ftBwTk6',
