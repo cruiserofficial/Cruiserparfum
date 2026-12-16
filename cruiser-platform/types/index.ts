@@ -71,6 +71,8 @@ export interface Product {
   reviews?: Review[]
   avgRating?: number
   reviewCount?: number
+  /** Units sold in confirmed, non-cancelled orders. */
+  soldCount?: number
   createdAt: string
   updatedAt: string
 }

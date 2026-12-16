@@ -1,6 +1,6 @@
-import { asc, eq } from 'drizzle-orm'
+import { and, asc, eq, isNotNull, ne, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db/index'
-import { products } from '@/lib/db/schema'
+import { orderItems, orders, products, reviews } from '@/lib/db/schema'
 import type { Product, ProductImage, ScentNote } from '@/types'
 
 type ProductRow = typeof products.$inferSelect
@@ -50,6 +50,46 @@ const CACHE_MS = 30_000
 let cached: { at: number; list: Product[] } | null = null
 let inflight: Promise<Product[]> | null = null
 
+type ProductStats = Pick<Product, 'avgRating' | 'reviewCount' | 'soldCount'>
+
+/**
+ * Real numbers only: units from orders whose payment the admin confirmed
+ * (and that weren't cancelled), and the rating of visible customer reviews.
+ */
+async function getProductStats(db: Awaited<ReturnType<typeof getDb>>): Promise<Map<string, ProductStats>> {
+  const out = new Map<string, ProductStats>()
+  try {
+    const [sold, rated] = await Promise.all([
+      db
+        .select({ productId: orderItems.productId, units: sql<number>`sum(${orderItems.quantity})` })
+        .from(orderItems)
+        .innerJoin(orders, eq(orders.id, orderItems.orderId))
+        .where(and(isNotNull(orders.paymentConfirmedAt), ne(orders.status, 'cancelled')))
+        .groupBy(orderItems.productId),
+      db
+        .select({
+          productId: reviews.productId,
+          avg: sql<number>`avg(${reviews.rating})`,
+          n: sql<number>`count(*)`,
+        })
+        .from(reviews)
+        .where(eq(reviews.isVisible, true))
+        .groupBy(reviews.productId),
+    ])
+    for (const s of sold) out.set(s.productId, { soldCount: Number(s.units) || 0 })
+    for (const r of rated) {
+      out.set(r.productId, {
+        ...out.get(r.productId),
+        avgRating: Math.round(Number(r.avg) * 10) / 10,
+        reviewCount: Number(r.n) || 0,
+      })
+    }
+  } catch (e) {
+    console.error('getProductStats failed:', e)
+  }
+  return out
+}
+
 /** All active products, in the admin's sort order. Empty list if the DB is unreachable. */
 export async function getActiveProducts(): Promise<Product[]> {
   if (cached && Date.now() - cached.at < CACHE_MS) return cached.list
@@ -58,7 +98,12 @@ export async function getActiveProducts(): Promise<Product[]> {
     try {
       const db = await getDb()
       const rows = await db.select().from(products).where(eq(products.isActive, true)).orderBy(asc(products.sortOrder))
-      const list = rows.map(rowToProduct)
+      const stats = await getProductStats(db)
+      const list = rows.map((r) => {
+        const p = rowToProduct(r)
+        const st = stats.get(p.id)
+        return st ? { ...p, ...st } : p
+      })
       cached = { at: Date.now(), list }
       return list
     } catch (e) {

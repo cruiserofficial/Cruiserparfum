@@ -53,7 +53,7 @@ export function ProductReviews({ productId }: Props) {
 
   if (loaded && reviews.length === 0) {
     return (
-      <section ref={ref} className="py-16 border-t border-cream/[0.06]">
+      <section id="ulasan" ref={ref} className="py-16 border-t border-cream/[0.06] scroll-mt-28">
         <div className="max-w-4xl mx-auto text-center">
           <p className="label-gold mx-auto w-fit mb-6">Reviews</p>
           <p className="font-serif text-cream/55 text-sm">
@@ -68,7 +68,7 @@ export function ProductReviews({ productId }: Props) {
   if (reviews.length === 0) return null
 
   return (
-    <section ref={ref} className="py-16 border-t border-cream/[0.06]">
+    <section id="ulasan" ref={ref} className="py-16 border-t border-cream/[0.06] scroll-mt-28">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-start justify-between mb-12 flex-wrap gap-6">
           <div>

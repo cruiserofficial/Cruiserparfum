@@ -4,11 +4,11 @@ import { ProductPageContent } from '@/components/product/ProductPageContent'
 import { ProductReviews } from '@/components/product/ProductReviews'
 import { RelatedProducts } from '@/components/product/RelatedProducts'
 import { SITE } from '@/lib/constants'
-import type { Product, ScentNote, ProductImage } from '@/types'
+import type { Product } from '@/types'
 import { getDb } from '@/lib/db/index'
 import { products } from '@/lib/db/schema'
-import { eq, asc, ne } from 'drizzle-orm'
-import { getActiveProducts, isBundle } from '@/lib/products'
+import { eq } from 'drizzle-orm'
+import { getActiveProducts, isBundle, rowToProduct } from '@/lib/products'
 
 export const revalidate = 30
 
@@ -17,84 +17,16 @@ interface Props {
 }
 
 async function getProductBySlug(slug: string): Promise<Product | null> {
+  const active = (await getActiveProducts()).find((p) => p.slug === slug)
+  if (active) return active
+  // Hidden products stay reachable by direct link, without stats.
   try {
     const db = await getDb()
     const rows = await db.select().from(products).where(eq(products.slug, slug)).limit(1)
-    if (!rows[0]) return null
-    const row = rows[0]
-    return {
-      id: row.id,
-      name: row.name,
-      slug: row.slug,
-      tagline: row.tagline ?? null,
-      description: row.description ?? '',
-      story: row.story ?? null,
-      categoryId: null,
-      price: row.price,
-      comparePrice: row.comparePrice ?? null,
-      sku: row.sku,
-      stock: row.stock,
-      volumeMl: row.volumeMl,
-      concentration: row.concentration,
-      dna: JSON.parse(row.dna) as string[],
-      scentNotes: JSON.parse(row.scentNotes) as ScentNote[],
-      colorAccent: row.colorAccent,
-      isFeatured: row.isFeatured,
-      isBestseller: row.isBestseller,
-      isNew: row.isNew,
-      isActive: row.isActive,
-      sortOrder: row.sortOrder,
-      metaTitle: null,
-      metaDesc: null,
-      images: JSON.parse(row.imagesJson) as ProductImage[],
-      createdAt: row.createdAt,
-      updatedAt: row.updatedAt,
-    }
+    return rows[0] ? rowToProduct(rows[0]) : null
   } catch (e) {
     console.error('getProductBySlug error:', e)
     return null
-  }
-}
-
-async function getRelatedProducts(currentSlug: string): Promise<Product[]> {
-  try {
-    const db = await getDb()
-    const rows = await db
-      .select()
-      .from(products)
-      .where(ne(products.slug, currentSlug))
-      .orderBy(asc(products.sortOrder))
-      .limit(3)
-    return rows.map((row: typeof products.$inferSelect) => ({
-      id: row.id,
-      name: row.name,
-      slug: row.slug,
-      tagline: row.tagline ?? null,
-      description: row.description ?? '',
-      story: row.story ?? null,
-      categoryId: null,
-      price: row.price,
-      comparePrice: row.comparePrice ?? null,
-      sku: row.sku,
-      stock: row.stock,
-      volumeMl: row.volumeMl,
-      concentration: row.concentration,
-      dna: JSON.parse(row.dna) as string[],
-      scentNotes: JSON.parse(row.scentNotes) as ScentNote[],
-      colorAccent: row.colorAccent,
-      isFeatured: row.isFeatured,
-      isBestseller: row.isBestseller,
-      isNew: row.isNew,
-      isActive: row.isActive,
-      sortOrder: row.sortOrder,
-      metaTitle: null,
-      metaDesc: null,
-      images: JSON.parse(row.imagesJson) as ProductImage[],
-      createdAt: row.createdAt,
-      updatedAt: row.updatedAt,
-    }))
-  } catch {
-    return []
   }
 }
 
@@ -174,7 +106,8 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProductBySlug(slug)
   if (!product) notFound()
 
-  const [related, catalog] = await Promise.all([getRelatedProducts(slug), getActiveProducts()])
+  const catalog = await getActiveProducts()
+  const related = catalog.filter((p) => p.slug !== slug).slice(0, 3)
   const bundle = catalog.find(isBundle) ?? null
 
   return (

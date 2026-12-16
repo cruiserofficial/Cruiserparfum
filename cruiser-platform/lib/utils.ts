@@ -68,3 +68,10 @@ export function parseJsonSafe<T>(json: string | null | undefined, fallback: T): 
     return fallback
   }
 }
+
+/** "12", "1,2rb", "15rb" — the way Indonesian shops show sold counts. */
+export function formatSold(n: number): string {
+  if (n < 1000) return String(n)
+  const k = n / 1000
+  return `${k < 10 ? k.toFixed(1).replace('.', ',').replace(',0', '') : Math.floor(k)}rb`
+}

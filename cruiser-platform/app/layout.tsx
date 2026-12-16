@@ -5,6 +5,7 @@ import Script from 'next/script'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { CartDrawer } from '@/components/cart/CartDrawer'
+import { ChatTeaser } from '@/components/ChatTeaser'
 import { PopupBanner } from '@/components/PopupBanner'
 import { Providers } from '@/components/Providers'
 import { SITE } from '@/lib/constants'
@@ -114,6 +115,7 @@ export default async function RootLayout({
           <Footer products={productLinks} />
           <CartDrawer />
           <PopupBanner />
+          <ChatTeaser />
           <Toaster
             position="bottom-right"
             toastOptions={{

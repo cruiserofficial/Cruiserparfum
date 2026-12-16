@@ -8,7 +8,7 @@ import { ShoppingBag, Heart, Share2, Star, Minus, Plus, Zap, ShieldCheck, Gift, 
 import { dnaLabel, scentTags } from '@/lib/scent'
 import { useCartStore } from '@/features/cart/cartStore'
 import { useWishlistStore } from '@/features/wishlist/wishlistStore'
-import { formatPrice, calculateDiscount } from '@/lib/utils'
+import { formatPrice, calculateDiscount, formatSold } from '@/lib/utils'
 import type { Product } from '@/types'
 import toast from 'react-hot-toast'
 
@@ -45,6 +45,8 @@ export function ProductInfo({ product, bundle }: Props) {
   const { addItem } = useCartStore()
   const { toggle, has } = useWishlistStore()
   const isWished = has(product.id)
+  const hasRating = (product.reviewCount ?? 0) > 0 && product.avgRating != null
+  const sold = product.soldCount ?? 0
   const isExtrait = /extrait/i.test(product.concentration)
   const discount = product.comparePrice
     ? calculateDiscount(product.price, product.comparePrice)
@@ -113,25 +115,27 @@ export function ProductInfo({ product, bundle }: Props) {
         </div>
       )}
 
-      {/* Rating */}
-      {product.avgRating != null && product.reviewCount != null && product.reviewCount > 0 && (
-        <div className="flex items-center gap-3">
-          <div className="flex gap-0.5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                size={14}
-                className={
-                  i < Math.round(product.avgRating!)
-                    ? 'text-gold fill-gold'
-                    : 'text-gold/20'
-                }
-              />
-            ))}
-          </div>
-          <span className="font-sans text-sm text-cream/50">
-            {product.avgRating} ({product.reviewCount} ulasan)
-          </span>
+      {/* Rating & sold — real numbers only */}
+      {(hasRating || sold > 0) && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {hasRating && (
+            <a href="#ulasan" className="flex items-center gap-2 group">
+              <div className="flex gap-0.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    size={14}
+                    className={i < Math.round(product.avgRating!) ? 'text-gold fill-gold' : 'text-gold/20'}
+                  />
+                ))}
+              </div>
+              <span className="font-sans text-sm text-cream/70 group-hover:text-cream">
+                {product.avgRating!.toFixed(1)} <span className="text-cream/50">({product.reviewCount} ulasan)</span>
+              </span>
+            </a>
+          )}
+          {hasRating && sold > 0 && <span className="h-4 w-px bg-cream/15" />}
+          {sold > 0 && <span className="font-sans text-sm text-cream/60">{formatSold(sold)} terjual</span>}
         </div>
       )}
 

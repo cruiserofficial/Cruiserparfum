@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Heart, ShoppingBag, Star, Check } from 'lucide-react'
 import { useCartStore } from '@/features/cart/cartStore'
 import { useWishlistStore } from '@/features/wishlist/wishlistStore'
-import { formatPrice, calculateDiscount, cn } from '@/lib/utils'
+import { formatPrice, calculateDiscount, cn, formatSold } from '@/lib/utils'
 import type { Product } from '@/types'
 import toast from 'react-hot-toast'
 import { dnaLabel, scentTags } from '@/lib/scent'
@@ -28,6 +28,8 @@ export function ProductCard({ product, variant = 'default', index = 0 }: Props) 
   const hoverImage = images[1]?.url
   const discount = product.comparePrice ? calculateDiscount(product.price, product.comparePrice) : 0
   const soldOut = product.stock <= 0
+  const hasRating = (product.reviewCount ?? 0) > 0 && product.avgRating != null
+  const sold = product.soldCount ?? 0
   const lowStock = !soldOut && product.stock <= 5
 
   function handleAddToCart(e: React.MouseEvent) {
@@ -146,12 +148,18 @@ export function ProductCard({ product, variant = 'default', index = 0 }: Props) 
             <p className="hidden sm:block font-serif text-sm text-cream/55 mb-2 truncate">{product.tagline}</p>
           )}
 
-          {product.avgRating != null && product.reviewCount != null && product.reviewCount > 0 && (
-            <div className="flex items-center gap-1.5 mb-2">
-              <Star size={12} className="text-gold fill-gold" />
-              <span className="font-sans text-xs text-cream/70">
-                {product.avgRating.toFixed(1)} <span className="text-cream/45">({product.reviewCount})</span>
-              </span>
+          {(hasRating || sold > 0) && (
+            <div className="flex items-center gap-1.5 mb-2 font-sans text-xs text-cream/70">
+              {hasRating && (
+                <>
+                  <Star size={12} className="text-gold fill-gold" />
+                  <span>
+                    {product.avgRating!.toFixed(1)} <span className="text-cream/45">({product.reviewCount})</span>
+                  </span>
+                </>
+              )}
+              {hasRating && sold > 0 && <span className="text-cream/30">·</span>}
+              {sold > 0 && <span className="text-cream/55">{formatSold(sold)} terjual</span>}
             </div>
           )}
 

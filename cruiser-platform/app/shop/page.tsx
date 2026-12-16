@@ -2,10 +2,7 @@
 import { Suspense } from 'react'
 import { ShopClient } from './ShopClient'
 import { SITE } from '@/lib/constants'
-import type { Product, ScentNote, ProductImage } from '@/types'
-import { getDb } from '@/lib/db/index'
-import { products } from '@/lib/db/schema'
-import { eq, asc } from 'drizzle-orm'
+import { getActiveProducts } from '@/lib/products'
 
 export const revalidate = 30
 
@@ -15,50 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE.url}/shop` },
 }
 
-async function getShopProducts(): Promise<Product[]> {
-  try {
-    const db = await getDb()
-    const rows = await db
-      .select()
-      .from(products)
-      .where(eq(products.isActive, true))
-      .orderBy(asc(products.sortOrder))
-    return rows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      slug: row.slug,
-      tagline: row.tagline ?? null,
-      description: row.description ?? '',
-      story: row.story ?? null,
-      categoryId: null,
-      price: row.price,
-      comparePrice: row.comparePrice ?? null,
-      sku: row.sku,
-      stock: row.stock,
-      volumeMl: row.volumeMl,
-      concentration: row.concentration,
-      dna: JSON.parse(row.dna) as string[],
-      scentNotes: JSON.parse(row.scentNotes) as ScentNote[],
-      colorAccent: row.colorAccent,
-      isFeatured: row.isFeatured,
-      isBestseller: row.isBestseller,
-      isNew: row.isNew,
-      isActive: row.isActive,
-      sortOrder: row.sortOrder,
-      metaTitle: null,
-      metaDesc: null,
-      images: JSON.parse(row.imagesJson) as ProductImage[],
-      createdAt: row.createdAt,
-      updatedAt: row.updatedAt,
-    }))
-  } catch (e) {
-    console.error('Shop page: failed to load products from DB:', e)
-    return []
-  }
-}
-
 export default async function ShopPage() {
-  const shopProducts = await getShopProducts()
+  const shopProducts = await getActiveProducts()
 
   return (
     <div className="min-h-screen pt-24">

@@ -292,3 +292,83 @@ body[data-admin='true'] .chaport-container {
 .admin-scope main .text-\[10px\] {
   font-size: 11.5px;
 }
+
+/* ── Live chat launcher (Chaport renders it in our DOM, so we can restyle it) ── */
+@keyframes chat-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes chat-nudge {
+  0%, 86%, 100% { transform: rotate(0) scale(1); }
+  89% { transform: rotate(-12deg) scale(1.06); }
+  92% { transform: rotate(10deg) scale(1.06); }
+  95% { transform: rotate(-6deg) scale(1.03); }
+}
+@keyframes chat-sheen {
+  0%, 70% { transform: translateX(-120%) rotate(25deg); }
+  100% { transform: translateX(220%) rotate(25deg); }
+}
+.chaport-container .chaport-launcher .chaport-launcher-button {
+  overflow: visible !important;
+  background: radial-gradient(circle at 30% 25%, #3a3226 0%, #1c1813 60%) !important;
+  border: 1.5px solid rgba(201, 168, 76, 0.85) !important;
+  box-shadow: 0 10px 28px -6px rgba(28, 24, 19, 0.55), 0 0 0 4px rgba(201, 168, 76, 0.12) !important;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease !important;
+}
+.chaport-container.chaport-collapsed .chaport-launcher .chaport-launcher-button {
+  animation: chat-nudge 7s ease-in-out 3s infinite;
+}
+.chaport-container .chaport-launcher .chaport-launcher-button:hover {
+  transform: translateY(-3px) scale(1.07) !important;
+  box-shadow: 0 16px 34px -8px rgba(28, 24, 19, 0.6), 0 0 0 6px rgba(201, 168, 76, 0.2) !important;
+  animation-play-state: paused;
+}
+/* Two soft gold rings pulsing outward while the chat is closed. */
+.chaport-container.chaport-collapsed .chaport-launcher .chaport-launcher-button::before,
+.chaport-container.chaport-collapsed .chaport-launcher .chaport-launcher-button::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid rgba(201, 168, 76, 0.7);
+  animation: chat-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  pointer-events: none;
+}
+.chaport-container.chaport-collapsed .chaport-launcher .chaport-launcher-button::after {
+  animation-delay: 1.2s;
+}
+.chaport-container .chaport-launcher .chaport-launcher-chat-icon {
+  filter: sepia(1) saturate(2.6) hue-rotate(5deg) brightness(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chaport-container .chaport-launcher .chaport-launcher-button,
+  .chaport-container .chaport-launcher .chaport-launcher-button::before,
+  .chaport-container .chaport-launcher .chaport-launcher-button::after {
+    animation: none !important;
+  }
+}
+
+/* ── Announcement bar: a slow gold sheen sweeping across ── */
+@keyframes bar-sheen {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+.announce-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(201, 168, 76, 0.28) 50%, transparent 70%);
+  animation: bar-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes diamond-spin {
+  0%, 100% { transform: rotate(0) scale(1); opacity: 0.9; }
+  50% { transform: rotate(180deg) scale(1.35); opacity: 1; }
+}
+.announce-diamond {
+  display: inline-block;
+  animation: diamond-spin 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce-sheen::after, .announce-diamond { animation: none; }
+}

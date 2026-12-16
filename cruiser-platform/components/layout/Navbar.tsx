@@ -49,14 +49,14 @@ const ANNOUNCEMENTS = [
 function AnnouncementBar() {
   const items = [...ANNOUNCEMENTS, ...ANNOUNCEMENTS]
   return (
-    <div className="dark-section bg-ink h-8 overflow-hidden border-b border-gold/20">
+    <div className="dark-section announce-sheen relative bg-ink h-8 overflow-hidden border-b border-gold/20">
       <div className="flex w-max animate-marquee hover:[animation-play-state:paused] h-full items-center">
         {items.map((text, i) => (
           <span
             key={i}
             className="flex items-center gap-6 px-6 font-sans text-[10px] tracking-[0.12em] uppercase text-cream/80 whitespace-nowrap"
           >
-            <span className="text-gold" aria-hidden>
+            <span className="announce-diamond text-gold" aria-hidden>
               ◆
             </span>
             {text}
