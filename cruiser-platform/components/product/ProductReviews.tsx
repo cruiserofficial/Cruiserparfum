@@ -33,6 +33,12 @@ interface Props {
   productId: string
 }
 
+/** "Sinta Maharani" → "Sinta M." so buyers' full names aren't published. */
+function shortName(full: string) {
+  const parts = full.trim().split(/\s+/)
+  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0]
+}
+
 export function ProductReviews({ productId }: Props) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
@@ -84,7 +90,7 @@ export function ProductReviews({ productId }: Props) {
               <div>
                 <StarRating rating={Math.round(avgRating)} size={18} />
                 <p className="font-sans text-xs text-cream/55 mt-1">
-                  {reviews.length} verified review{reviews.length > 1 ? 's' : ''}
+                  {reviews.length} ulasan dari pembeli
                 </p>
               </div>
             </div>
@@ -108,9 +114,9 @@ export function ProductReviews({ productId }: Props) {
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div>
                   <div className="flex items-center gap-3 mb-1">
-                    <p className="font-sans text-sm font-semibold text-cream">{review.customerName}</p>
+                    <p className="font-sans text-sm font-semibold text-cream">{shortName(review.customerName)}</p>
                     <span className="font-sans text-[9px] tracking-widest uppercase text-gold/60 border border-gold/20 px-2 py-0.5">
-                      Verified
+                      Pembeli
                     </span>
                   </div>
                   <StarRating rating={review.rating} />

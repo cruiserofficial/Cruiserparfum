@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { Package, MessageCircle, Truck, X, CheckCircle2, ExternalLink, Plus, ChevronDown } from 'lucide-react'
-import { getTrackingUrl, buildTrackingWhatsApp } from '@/lib/tracking'
+import { Package, MessageCircle, Truck, X, CheckCircle2, ExternalLink, Plus, ChevronDown, Star } from 'lucide-react'
+import { getTrackingUrl, buildTrackingWhatsApp, buildReviewRequestWhatsApp } from '@/lib/tracking'
 import { formatPrice, formatDate } from '@/lib/utils'
 import toast from 'react-hot-toast'
 
@@ -189,6 +189,26 @@ export default function AdminOrdersPage() {
     window.open(url, '_blank')
   }
 
+  async function handleAskReview(order: Order) {
+    // Open the tab now: browsers block window.open after an await.
+    const win = window.open('', '_blank')
+    try {
+      const res = await fetch('/api/admin/review-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: order.id }),
+      })
+      const data = (await res.json()) as { url?: string; error?: string }
+      if (!res.ok || !data.url) throw new Error(data.error ?? 'Gagal membuat link ulasan')
+      const wa = buildReviewRequestWhatsApp(order.phone, order.recipient, order.number, data.url)
+      if (win) win.location.href = wa
+      else window.location.href = wa
+    } catch (e) {
+      win?.close()
+      toast.error(e instanceof Error ? e.message : 'Gagal membuat link ulasan')
+    }
+  }
+
   async function handleAddOrder(e: React.FormEvent) {
     e.preventDefault()
     const date = new Date().toISOString().split('T')[0]
@@ -359,6 +379,17 @@ export default function AdminOrdersPage() {
                     >
                       <CheckCircle2 size={12} />
                       Selesai
+                    </button>
+                  )}
+
+                  {order.paymentConfirmedAt && (order.status === 'shipped' || order.status === 'delivered') && (
+                    <button
+                      onClick={() => handleAskReview(order)}
+                      title="Kirim link ulasan ke pembeli lewat WhatsApp"
+                      className="flex items-center gap-1.5 font-sans text-[10px] tracking-widest uppercase text-emerald-700/80 hover:text-emerald-700 border border-emerald-500/30 hover:border-emerald-500/60 px-3 py-2 transition-all"
+                    >
+                      <Star size={12} />
+                      Minta Ulasan
                     </button>
                   )}
 

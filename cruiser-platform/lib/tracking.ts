@@ -38,3 +38,20 @@ Terima kasih sudah belanja di *CRUISER Parfum* ✨
 Semoga suka dengan wanginya!`
   return buildWhatsAppUrl(phone, message)
 }
+
+export function buildReviewRequestWhatsApp(
+  phone: string,
+  recipientName: string,
+  orderNumber: string,
+  reviewUrl: string,
+): string {
+  const message = `Halo ${recipientName} 👋
+
+Terima kasih sudah belanja di *CRUISER Parfum* (pesanan *${orderNumber}*) ✨
+
+Gimana wanginya? Kami pengen banget dengar pendapat kamu. Boleh minta waktunya 1 menit buat kasih ulasan di sini? 🙏
+${reviewUrl}
+
+Ulasan kamu sangat membantu kami dan pembeli lain. Terima kasih! 🤍`
+  return buildWhatsAppUrl(phone, message)
+}
