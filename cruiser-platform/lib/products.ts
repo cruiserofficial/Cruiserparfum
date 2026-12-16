@@ -2,6 +2,7 @@ import { and, asc, eq, isNotNull, ne, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db/index'
 import { orderItems, orders, products, reviews } from '@/lib/db/schema'
 import type { Product, ProductImage, ScentNote } from '@/types'
+import { getOfflineSoldTotal } from '@/lib/offline'
 
 type ProductRow = typeof products.$inferSelect
 
@@ -47,7 +48,7 @@ export function rowToProduct(row: ProductRow): Product {
 // Kept per Worker isolate so the layout and page don't each hit the
 // database on every request. Admin changes show up within CACHE_MS.
 const CACHE_MS = 30_000
-let cached: { at: number; list: Product[] } | null = null
+let cached: { at: number; list: Product[]; offlineSold: number } | null = null
 let inflight: Promise<Product[]> | null = null
 
 type ProductStats = Pick<Product, 'avgRating' | 'reviewCount' | 'soldCount'>
@@ -98,13 +99,13 @@ export async function getActiveProducts(): Promise<Product[]> {
     try {
       const db = await getDb()
       const rows = await db.select().from(products).where(eq(products.isActive, true)).orderBy(asc(products.sortOrder))
-      const stats = await getProductStats(db)
+      const [stats, offlineSold] = await Promise.all([getProductStats(db), getOfflineSoldTotal(db)])
       const list = rows.map((r) => {
         const p = rowToProduct(r)
         const st = stats.get(p.id)
         return st ? { ...p, ...st } : p
       })
-      cached = { at: Date.now(), list }
+      cached = { at: Date.now(), list, offlineSold }
       return list
     } catch (e) {
       console.error('getActiveProducts failed:', e)
@@ -114,6 +115,15 @@ export async function getActiveProducts(): Promise<Product[]> {
     }
   })()
   return inflight
+}
+
+/**
+ * Units sold across the store: website sales of every active product plus the
+ * offline sales the admin recorded in Pengaturan.
+ */
+export async function getStoreSoldTotal(): Promise<number> {
+  const list = await getActiveProducts()
+  return list.reduce((n, p) => n + (p.soldCount ?? 0), 0) + (cached?.offlineSold ?? 0)
 }
 
 export function isBundle(p: Pick<Product, 'slug' | 'name'>) {

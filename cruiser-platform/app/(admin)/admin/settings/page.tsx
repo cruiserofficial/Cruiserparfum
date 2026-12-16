@@ -38,6 +38,7 @@ export default function SettingsPage() {
   const [newBank, setNewBank] = useState({ bankName: '', accountNumber: '', accountName: '' })
   const [showKey, setShowKey] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const [offlineSold, setOfflineSold] = useState(0)
 
   const [shippingOrigin, setShippingOrigin] = useState({
     contactName: '',
@@ -64,6 +65,9 @@ export default function SettingsPage() {
           instagram: info.instagram ? `https://instagram.com/${info.instagram}` : prev.instagram,
           shopee: info.shopee ?? '',
         }))
+      }
+      if (settings.offline_sold_total != null) {
+        setOfflineSold(Math.max(0, Math.floor(Number(settings.offline_sold_total)) || 0))
       }
       if (settings.maintenance_mode) {
         const maint = settings.maintenance_mode as { enabled?: boolean }
@@ -138,6 +142,11 @@ export default function SettingsPage() {
     })
     await saveToDb('maintenance_mode', { enabled: general.maintenanceMode })
     toast.success('Pengaturan umum disimpan')
+  }
+
+  async function saveOfflineSold() {
+    await saveToDb('offline_sold_total', String(Math.max(0, Math.floor(offlineSold) || 0)))
+    toast.success('Penjualan di luar website disimpan')
   }
 
   async function savePayment() {
@@ -283,6 +292,31 @@ export default function SettingsPage() {
         </div>
         <button onClick={saveGeneral} className="btn-luxury flex items-center gap-2 px-5 py-2.5 text-xs">
           <Save size={13} /> Simpan Pengaturan Umum
+        </button>
+      </div>
+
+      {/* Penjualan di luar website */}
+      <div className="glass p-6 space-y-4">
+        <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70">Penjualan di Luar Website</h2>
+        <p className="font-sans text-xs text-cream/50">
+          Jumlah botol yang sudah terjual di luar website (offline, bazar, marketplace), sesuai catatan penjualan
+          toko. Angka ini ditambah penjualan dari website, lalu tampil di beranda sebagai &ldquo;… botol terjual&rdquo;.
+          Isi 0 untuk menyembunyikan.
+        </p>
+        <div className="max-w-xs">
+          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">
+            Botol terjual di luar website
+          </label>
+          <input
+            type="number"
+            min={0}
+            value={offlineSold}
+            onChange={(e) => setOfflineSold(Number(e.target.value))}
+            className="input-luxury w-full text-sm"
+          />
+        </div>
+        <button onClick={saveOfflineSold} className="btn-luxury flex items-center gap-2 px-5 py-2.5 text-xs">
+          <Save size={13} /> Simpan
         </button>
       </div>
 

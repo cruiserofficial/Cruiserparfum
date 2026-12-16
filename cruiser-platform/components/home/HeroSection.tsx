@@ -20,7 +20,16 @@ function formatRp(n: number) {
   return 'Rp' + n.toLocaleString('id-ID')
 }
 
-export function HeroSection({ startingPrice, maxDiscount = 0 }: { startingPrice?: number; maxDiscount?: number }) {
+export function HeroSection({
+  startingPrice,
+  maxDiscount = 0,
+  totalSold = 0,
+}: {
+  startingPrice?: number
+  maxDiscount?: number
+  /** Real units sold (website + recorded offline sales). */
+  totalSold?: number
+}) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
@@ -116,6 +125,14 @@ export function HeroSection({ startingPrice, maxDiscount = 0 }: { startingPrice?
               <span className="rounded-full bg-red-600 px-2.5 py-0.5 font-sans text-xs font-bold text-white">
                 Hemat s.d. {maxDiscount}%
               </span>
+            )}
+            {totalSold > 0 && (
+              <>
+                <span className="hidden sm:block h-4 w-px bg-cream/25" aria-hidden />
+                <span className="font-sans text-sm text-cream/90">
+                  <span className="font-bold text-gold-light">{totalSold.toLocaleString('id-ID')}+</span> botol terjual
+                </span>
+              </>
             )}
           </motion.div>
         ) : (

@@ -6,7 +6,7 @@ import { Testimonials, type HomeReview, type ReviewStats } from '@/components/ho
 import { TrustBar } from '@/components/home/TrustBar'
 import { FAQ } from '@/components/home/FAQ'
 import { SITE } from '@/lib/constants'
-import { getActiveProducts, isBundle } from '@/lib/products'
+import { getActiveProducts, getStoreSoldTotal, isBundle } from '@/lib/products'
 import { discountPct } from '@/lib/scent'
 import { getDb } from '@/lib/db/index'
 import { products, reviews } from '@/lib/db/schema'
@@ -103,12 +103,13 @@ export default async function HomePage() {
   const singles = dbProducts.filter((p) => !isBundle(p))
   const startingPrice = singles.length ? Math.min(...singles.map((p) => p.price)) : undefined
   const maxDiscount = Math.max(0, ...dbProducts.map(discountPct))
+  const totalSold = await getStoreSoldTotal()
 
   return (
     <>
       <OrganizationSchema />
       <WebsiteSchema />
-      <HeroSection startingPrice={startingPrice} maxDiscount={maxDiscount} />
+      <HeroSection startingPrice={startingPrice} maxDiscount={maxDiscount} totalSold={totalSold} />
       <TrustBar />
       <ProductsShowcase products={dbProducts} />
       <BrandStory />
