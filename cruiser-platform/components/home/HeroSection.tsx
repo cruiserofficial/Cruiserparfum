@@ -34,7 +34,15 @@ export function HeroSection() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/60 via-obsidian/40 to-obsidian" />
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/45 to-obsidian" />
+        {/* Soft dark halo behind the wordmark keeps the text readable over the bottles */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 55% 45% at 50% 48%, rgba(8,8,8,0.78) 0%, rgba(8,8,8,0.45) 55%, transparent 100%)',
+          }}
+        />
       </motion.div>
 
       {/* Gold particles */}
@@ -66,7 +74,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 60 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 + i * 0.06, duration: 0.8 }}
-              className="inline-block text-gold-gradient"
+              className="inline-block text-gold-gradient drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]"
             >
               {letter}
             </motion.span>
@@ -86,7 +94,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.3, duration: 0.8 }}
-          className="font-serif italic text-xl md:text-2xl text-cream/80 mb-12 tracking-widest"
+          className="font-serif italic text-xl md:text-2xl text-cream/90 mb-12 tracking-widest drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
         >
           &ldquo;Luxury in Every Note.&rdquo;
         </motion.p>
@@ -100,10 +108,24 @@ export function HeroSection() {
           <Link href="/shop" className="btn-luxury">
             Explore Collection
           </Link>
-          <Link href="/#story" className="btn-luxury-outline">
+          <Link href="/#story" className="btn-luxury-outline backdrop-blur-sm bg-obsidian/30">
             Our Story
           </Link>
         </motion.div>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.8, duration: 0.8 }}
+          className="mt-10 grid grid-cols-2 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 font-sans text-[10px] tracking-[0.3em] uppercase text-cream/70"
+        >
+          {['Extrait De Parfum', '50 ML', 'COD Tersedia', '100% Original'].map((item, i) => (
+            <li key={item} className="flex items-center justify-center gap-6">
+              {i > 0 && <span className="hidden sm:inline text-gold/50" aria-hidden>◆</span>}
+              {item}
+            </li>
+          ))}
+        </motion.ul>
       </motion.div>
 
       {/* Scroll indicator */}

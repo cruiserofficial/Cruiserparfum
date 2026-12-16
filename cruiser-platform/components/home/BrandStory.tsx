@@ -112,8 +112,8 @@ export function BrandStory() {
           >
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src="/images/all-bundle.png"
-                alt="CRUISER Collection"
+                src="/images/eternity-packaging.png"
+                alt="Botol dan kemasan CRUISER Eternity"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"

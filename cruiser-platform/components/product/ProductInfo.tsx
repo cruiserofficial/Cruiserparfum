@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ShoppingBag, Heart, Share2, Star, Minus, Plus, Zap } from 'lucide-react'
+import { ShoppingBag, Heart, Share2, Star, Minus, Plus, Zap, ShieldCheck, Gift, Truck } from 'lucide-react'
 import { useCartStore } from '@/features/cart/cartStore'
 import { useWishlistStore } from '@/features/wishlist/wishlistStore'
 import { formatPrice, calculateDiscount } from '@/lib/utils'
@@ -16,6 +16,29 @@ interface Props {
 
 export function ProductInfo({ product }: Props) {
   const [qty, setQty] = useState(1)
+  const ctaRef = useRef<HTMLDivElement>(null)
+  const [showStickyBar, setShowStickyBar] = useState(false)
+
+  // On phones, keep a buy bar on screen once the main buttons scroll away.
+  useEffect(() => {
+    const el = ctaRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  // Lift the live-chat bubble so it doesn't cover the buy bar.
+  useEffect(() => {
+    if (showStickyBar) document.body.dataset.stickyBuy = 'on'
+    else delete document.body.dataset.stickyBuy
+    return () => {
+      delete document.body.dataset.stickyBuy
+    }
+  }, [showStickyBar])
   const { addItem } = useCartStore()
   const { toggle, has } = useWishlistStore()
   const isWished = has(product.id)
@@ -188,7 +211,7 @@ export function ProductInfo({ product }: Props) {
       </div>
 
       {/* CTAs */}
-      <div className="flex flex-col gap-3">
+      <div ref={ctaRef} className="flex flex-col gap-3">
         <button
           onClick={handleAddToCart}
           disabled={product.stock === 0}
@@ -230,15 +253,39 @@ export function ProductInfo({ product }: Props) {
       {/* Trust signals */}
       <div className="grid grid-cols-3 gap-4 pt-2">
         {[
-          { icon: '🛡️', label: '100% Original' },
-          { icon: '📦', label: 'Free Box' },
-          { icon: '🚚', label: 'Fast Shipping' },
-        ].map((item) => (
-          <div key={item.label} className="text-center">
-            <p className="text-lg mb-1">{item.icon}</p>
-            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/40">{item.label}</p>
+          { icon: ShieldCheck, label: '100% Original' },
+          { icon: Gift, label: 'Free Box' },
+          { icon: Truck, label: 'Fast Shipping' },
+        ].map(({ icon: Icon, label }) => (
+          <div key={label} className="flex flex-col items-center text-center gap-2 py-3 border border-white/[0.06]">
+            <Icon size={18} className="text-gold" strokeWidth={1.5} />
+            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/50">{label}</p>
           </div>
         ))}
+      </div>
+
+      {/* Sticky buy bar (mobile) */}
+      <div
+        className={`lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-gold/20 bg-obsidian/95 backdrop-blur-md px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${
+          showStickyBar ? 'translate-y-0' : 'translate-y-full'
+        }`}
+        aria-hidden={!showStickyBar}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-base text-cream truncate">{product.name.toUpperCase()}</p>
+            <p className="font-sans text-sm text-gold">{formatPrice(product.price)}</p>
+          </div>
+          <button
+            onClick={handleAddToCart}
+            disabled={product.stock === 0}
+            tabIndex={showStickyBar ? 0 : -1}
+            className="btn-luxury px-5 py-3 text-[10px] disabled:opacity-50"
+          >
+            <ShoppingBag size={14} />
+            {product.stock === 0 ? 'Habis' : 'Keranjang'}
+          </button>
+        </div>
       </div>
     </div>
   )

@@ -2,13 +2,14 @@
 import { HeroSection } from '@/components/home/HeroSection'
 import { ProductsShowcase } from '@/components/home/ProductsShowcase'
 import { BrandStory } from '@/components/home/BrandStory'
-import { Testimonials } from '@/components/home/Testimonials'
+import { Testimonials, type HomeReview, type ReviewStats } from '@/components/home/Testimonials'
+import { TrustBar } from '@/components/home/TrustBar'
 import { FAQ } from '@/components/home/FAQ'
 import { SITE } from '@/lib/constants'
 import type { Product, ScentNote, ProductImage } from '@/types'
 import { getDb } from '@/lib/db/index'
-import { products } from '@/lib/db/schema'
-import { eq, asc } from 'drizzle-orm'
+import { products, reviews } from '@/lib/db/schema'
+import { and, asc, desc, eq, gte, sql } from 'drizzle-orm'
 
 export const revalidate = 30
 
@@ -104,17 +105,53 @@ async function getHomeProducts(): Promise<Product[]> {
   }
 }
 
+async function getHomeReviews(): Promise<{ reviews: HomeReview[]; stats: ReviewStats }> {
+  try {
+    const db = await getDb()
+    const rows = await db
+      .select({
+        id: reviews.id,
+        customerName: reviews.customerName,
+        rating: reviews.rating,
+        title: reviews.title,
+        body: reviews.body,
+        createdAt: reviews.createdAt,
+        productName: products.name,
+        productSlug: products.slug,
+      })
+      .from(reviews)
+      .innerJoin(products, eq(reviews.productId, products.id))
+      .where(and(eq(reviews.isVisible, true), gte(reviews.rating, 4)))
+      .orderBy(desc(reviews.createdAt))
+      .limit(6)
+
+    const [agg] = await db
+      .select({ count: sql<number>`count(*)`, average: sql<number>`coalesce(avg(${reviews.rating}), 0)` })
+      .from(reviews)
+      .where(eq(reviews.isVisible, true))
+
+    return {
+      reviews: rows,
+      stats: { count: Number(agg?.count ?? 0), average: Number(agg?.average ?? 0) },
+    }
+  } catch (e) {
+    console.error('Home page: failed to load reviews:', e)
+    return { reviews: [], stats: { count: 0, average: 0 } }
+  }
+}
+
 export default async function HomePage() {
-  const dbProducts = await getHomeProducts()
+  const [dbProducts, homeReviews] = await Promise.all([getHomeProducts(), getHomeReviews()])
 
   return (
     <>
       <OrganizationSchema />
       <WebsiteSchema />
       <HeroSection />
+      <TrustBar />
       <ProductsShowcase products={dbProducts} />
       <BrandStory />
-      <Testimonials />
+      <Testimonials reviews={homeReviews.reviews} stats={homeReviews.stats} />
       <FAQ />
     </>
   )

@@ -162,6 +162,15 @@
   }
 }
 
+/* ── Live chat bubble: move up while the mobile buy bar is shown ── */
+.chaport-container {
+  transition: transform 0.3s ease;
+}
+
+body[data-sticky-buy='on'] .chaport-container {
+  transform: translateY(-76px) !important;
+}
+
 /* ── Framer Motion reduced motion ─────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   * {
