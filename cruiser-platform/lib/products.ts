@@ -2,7 +2,6 @@ import { and, asc, eq, isNotNull, ne, sql } from 'drizzle-orm'
 import { getDb } from '@/lib/db/index'
 import { orderItems, orders, products, reviews } from '@/lib/db/schema'
 import type { Product, ProductImage, ScentNote } from '@/types'
-import { getOfflineData } from '@/lib/offline'
 
 type ProductRow = typeof products.$inferSelect
 
@@ -55,13 +54,12 @@ type ProductStats = Pick<Product, 'avgRating' | 'reviewCount' | 'soldCount'>
 
 /**
  * Real numbers only: units from orders whose payment the admin confirmed
- * (and that weren't cancelled) plus recorded offline sales, and the rating
- * of visible website and offline customer reviews.
+ * (and that weren't cancelled), and the rating of visible customer reviews.
  */
 async function getProductStats(db: Awaited<ReturnType<typeof getDb>>): Promise<Map<string, ProductStats>> {
   const out = new Map<string, ProductStats>()
   try {
-    const [sold, rated, offline] = await Promise.all([
+    const [sold, rated] = await Promise.all([
       db
         .select({ productId: orderItems.productId, units: sql<number>`sum(${orderItems.quantity})` })
         .from(orderItems)
@@ -71,33 +69,20 @@ async function getProductStats(db: Awaited<ReturnType<typeof getDb>>): Promise<M
       db
         .select({
           productId: reviews.productId,
-          sum: sql<number>`sum(${reviews.rating})`,
+          avg: sql<number>`avg(${reviews.rating})`,
           n: sql<number>`count(*)`,
         })
         .from(reviews)
         .where(eq(reviews.isVisible, true))
         .groupBy(reviews.productId),
-      getOfflineData(db),
     ])
-
-    const units = new Map<string, number>()
-    for (const s of sold) units.set(s.productId, Number(s.units) || 0)
-    for (const [id, n] of Object.entries(offline.sales)) {
-      if (Number(n) > 0) units.set(id, (units.get(id) ?? 0) + Math.floor(Number(n)))
-    }
-
-    const ratings = new Map<string, { sum: number; n: number }>()
-    for (const r of rated) ratings.set(r.productId, { sum: Number(r.sum) || 0, n: Number(r.n) || 0 })
-    for (const r of offline.reviews) {
-      if (!r.isVisible) continue
-      const cur = ratings.get(r.productId) ?? { sum: 0, n: 0 }
-      ratings.set(r.productId, { sum: cur.sum + r.rating, n: cur.n + 1 })
-    }
-
-    for (const [id, n] of units) out.set(id, { soldCount: n })
-    for (const [id, { sum, n }] of ratings) {
-      if (!n) continue
-      out.set(id, { ...out.get(id), avgRating: Math.round((sum / n) * 10) / 10, reviewCount: n })
+    for (const s of sold) out.set(s.productId, { soldCount: Number(s.units) || 0 })
+    for (const r of rated) {
+      out.set(r.productId, {
+        ...out.get(r.productId),
+        avgRating: Math.round(Number(r.avg) * 10) / 10,
+        reviewCount: Number(r.n) || 0,
+      })
     }
   } catch (e) {
     console.error('getProductStats failed:', e)
