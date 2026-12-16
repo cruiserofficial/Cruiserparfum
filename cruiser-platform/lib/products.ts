@@ -44,16 +44,31 @@ export function rowToProduct(row: ProductRow): Product {
   }
 }
 
+// Kept per Worker isolate so the layout and page don't each hit the
+// database on every request. Admin changes show up within CACHE_MS.
+const CACHE_MS = 30_000
+let cached: { at: number; list: Product[] } | null = null
+let inflight: Promise<Product[]> | null = null
+
 /** All active products, in the admin's sort order. Empty list if the DB is unreachable. */
 export async function getActiveProducts(): Promise<Product[]> {
-  try {
-    const db = await getDb()
-    const rows = await db.select().from(products).where(eq(products.isActive, true)).orderBy(asc(products.sortOrder))
-    return rows.map(rowToProduct)
-  } catch (e) {
-    console.error('getActiveProducts failed:', e)
-    return []
-  }
+  if (cached && Date.now() - cached.at < CACHE_MS) return cached.list
+  if (inflight) return inflight
+  inflight = (async () => {
+    try {
+      const db = await getDb()
+      const rows = await db.select().from(products).where(eq(products.isActive, true)).orderBy(asc(products.sortOrder))
+      const list = rows.map(rowToProduct)
+      cached = { at: Date.now(), list }
+      return list
+    } catch (e) {
+      console.error('getActiveProducts failed:', e)
+      return cached?.list ?? []
+    } finally {
+      inflight = null
+    }
+  })()
+  return inflight
 }
 
 export function isBundle(p: Pick<Product, 'slug' | 'name'>) {

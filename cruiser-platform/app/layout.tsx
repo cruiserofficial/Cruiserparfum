@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google'
-import { ThemeProvider } from 'next-themes'
 import { Toaster } from 'react-hot-toast'
 import Script from 'next/script'
 import { Navbar } from '@/components/layout/Navbar'
@@ -110,7 +109,6 @@ export default async function RootLayout({
     >
       <body className="min-h-screen bg-obsidian text-cream font-sans antialiased">
         <Providers>
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light">
           <Navbar products={productLinks} />
           <main>{children}</main>
           <Footer products={productLinks} />
@@ -130,7 +128,6 @@ export default async function RootLayout({
               },
             }}
           />
-        </ThemeProvider>
         </Providers>
         <Script id="chaport-live-chat" strategy="afterInteractive">
           {`
