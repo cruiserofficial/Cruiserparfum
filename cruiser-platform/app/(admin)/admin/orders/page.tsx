@@ -51,11 +51,11 @@ interface Order {
 }
 
 const STATUS_OPTIONS: { value: OrderStatus; label: string; cls: string }[] = [
-  { value: 'pending', label: 'Pending', cls: 'text-cream/40 border-white/10' },
-  { value: 'processing', label: 'Diproses', cls: 'text-blue-400 border-blue-400/30 bg-blue-400/5' },
-  { value: 'shipped', label: 'Dikirim', cls: 'text-purple-400 border-purple-400/30 bg-purple-400/5' },
+  { value: 'pending', label: 'Pending', cls: 'text-cream/55 border-cream/10' },
+  { value: 'processing', label: 'Diproses', cls: 'text-blue-600 border-blue-400/30 bg-blue-400/5' },
+  { value: 'shipped', label: 'Dikirim', cls: 'text-purple-600 border-purple-400/30 bg-purple-400/5' },
   { value: 'delivered', label: 'Diterima', cls: 'text-gold border-gold/30 bg-gold/5' },
-  { value: 'cancelled', label: 'Dibatalkan', cls: 'text-red-400 border-red-400/30 bg-red-400/5' },
+  { value: 'cancelled', label: 'Dibatalkan', cls: 'text-red-600 border-red-400/30 bg-red-400/5' },
 ]
 
 export default function AdminOrdersPage() {
@@ -239,8 +239,8 @@ export default function AdminOrdersPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display text-3xl text-cream">Orders</h1>
-          <p className="font-sans text-xs text-cream/40 mt-1">{orders.length} total pesanan</p>
+          <h1 className="font-display text-3xl text-cream">Pesanan</h1>
+          <p className="font-sans text-xs text-cream/55 mt-1">{orders.length} total pesanan</p>
         </div>
         <button
           onClick={() => setShowAddOrder(true)}
@@ -259,12 +259,12 @@ export default function AdminOrdersPage() {
             className={`font-sans text-[10px] tracking-widest uppercase px-3 py-1.5 border transition-all ${
               filterStatus === s.value
                 ? 'border-gold/50 bg-gold/10 text-gold'
-                : 'border-white/10 text-cream/40 hover:border-white/20'
+                : 'border-cream/10 text-cream/55 hover:border-cream/20'
             }`}
           >
             {s.label}
             {s.value !== 'all' && (
-              <span className="ml-1.5 text-cream/20">
+              <span className="ml-1.5 text-cream/55">
                 {orders.filter((o) => o.status === s.value).length}
               </span>
             )}
@@ -277,14 +277,14 @@ export default function AdminOrdersPage() {
         {filtered.length === 0 && (
           <div className="glass text-center py-12">
             <Package size={32} className="text-cream/10 mx-auto mb-3" />
-            <p className="font-sans text-sm text-cream/30">Tidak ada pesanan</p>
+            <p className="font-sans text-sm text-cream/50">Tidak ada pesanan</p>
           </div>
         )}
 
         {filtered.map((order) => {
           const s = STATUS_OPTIONS.find((x) => x.value === order.status) ?? STATUS_OPTIONS[0]
           return (
-            <div key={order.id} className="glass p-4 hover:border-white/10 transition-colors relative hover:z-10">
+            <div key={order.id} className="glass p-4 hover:border-cream/10 transition-colors relative hover:z-10">
               <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div className="min-w-0">
                   <div className="flex items-center gap-3 flex-wrap mb-1">
@@ -293,19 +293,19 @@ export default function AdminOrdersPage() {
                       {s.label}
                     </span>
                     {order.isGuest && (
-                      <span className="font-sans text-[9px] tracking-widest uppercase text-cream/20 border border-white/[0.06] px-2 py-0.5">
+                      <span className="font-sans text-[9px] tracking-widest uppercase text-cream/55 border border-cream/[0.06] px-2 py-0.5">
                         Guest
                       </span>
                     )}
                   </div>
                   <p className="font-sans text-xs text-cream/60">{order.recipient} · {order.phone}</p>
-                  <p className="font-sans text-[10px] text-cream/30">{order.city}, {order.province} · {formatDate(order.createdAt)}</p>
-                  <p className="font-sans text-[10px] text-cream/30 mt-0.5">
+                  <p className="font-sans text-[10px] text-cream/50">{order.city}, {order.province} · {formatDate(order.createdAt)}</p>
+                  <p className="font-sans text-[10px] text-cream/50 mt-0.5">
                     {order.items.map((i) => `${i.name} ×${i.quantity}`).join(', ')} · {formatPrice(order.total)}
                   </p>
                   {order.trackingNumber && (
                     <div className="flex items-center gap-2 mt-1.5">
-                      <span className="font-sans text-[10px] text-cream/30">Resi:</span>
+                      <span className="font-sans text-[10px] text-cream/50">Resi:</span>
                       <a
                         href={getTrackingUrl(order.trackingNumber, order.courier ?? undefined)}
                         target="_blank"
@@ -314,7 +314,7 @@ export default function AdminOrdersPage() {
                       >
                         {order.trackingNumber} <ExternalLink size={9} />
                       </a>
-                      <span className="font-sans text-[10px] text-cream/20">({order.courier})</span>
+                      <span className="font-sans text-[10px] text-cream/55">({order.courier})</span>
                     </div>
                   )}
                   {order.paymentMethod === 'bank_transfer' && order.paymentProofUrl && (
@@ -322,22 +322,22 @@ export default function AdminOrdersPage() {
                       href={order.paymentProofUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 mt-1.5 font-sans text-[10px] text-blue-400/80 hover:text-blue-400"
+                      className="inline-flex items-center gap-1.5 mt-1.5 font-sans text-[10px] text-blue-600/80 hover:text-blue-600"
                     >
                       <ExternalLink size={9} /> Lihat bukti transfer
                     </a>
                   )}
                   {order.paymentMethod === 'bank_transfer' && !order.paymentProofUrl && !order.paymentConfirmedAt && (
-                    <p className="font-sans text-[10px] text-amber-400/70 mt-1.5">Menunggu bukti transfer dari pelanggan</p>
+                    <p className="font-sans text-[10px] text-amber-600/70 mt-1.5">Menunggu bukti transfer dari pelanggan</p>
                   )}
                   {order.customerConfirmedAt && (
-                    <p className="font-sans text-[10px] text-emerald-400/70 mt-1.5">✓ Pelanggan sudah konfirmasi pesanan diterima</p>
+                    <p className="font-sans text-[10px] text-emerald-600/70 mt-1.5">✓ Pelanggan sudah konfirmasi pesanan diterima</p>
                   )}
                   {order.biteshipOrderId && (
-                    <p className="font-sans text-[10px] text-emerald-400/70 mt-1.5">✓ Pengiriman Biteship dibuat otomatis</p>
+                    <p className="font-sans text-[10px] text-emerald-600/70 mt-1.5">✓ Pengiriman Biteship dibuat otomatis</p>
                   )}
                   {order.biteshipError && !order.biteshipOrderId && (
-                    <p className="font-sans text-[10px] text-amber-400/70 mt-1.5">⚠ Biteship gagal: {order.biteshipError}</p>
+                    <p className="font-sans text-[10px] text-amber-600/70 mt-1.5">⚠ Biteship gagal: {order.biteshipError}</p>
                   )}
                 </div>
 
@@ -345,7 +345,7 @@ export default function AdminOrdersPage() {
                   {!order.paymentConfirmedAt && (
                     <button
                       onClick={() => handleConfirmPayment(order)}
-                      className="flex items-center gap-1.5 font-sans text-[10px] tracking-widest uppercase text-emerald-400/80 hover:text-emerald-400 border border-emerald-400/30 hover:border-emerald-400/60 px-3 py-2 transition-all"
+                      className="flex items-center gap-1.5 font-sans text-[10px] tracking-widest uppercase text-emerald-600/80 hover:text-emerald-600 border border-emerald-400/30 hover:border-emerald-400/60 px-3 py-2 transition-all"
                     >
                       <CheckCircle2 size={12} />
                       Proses
@@ -364,15 +364,15 @@ export default function AdminOrdersPage() {
 
                   {/* Status dropdown */}
                   <div className="relative group">
-                    <button className="flex items-center gap-1.5 font-sans text-[10px] text-cream/40 hover:text-cream border border-white/10 hover:border-white/20 px-3 py-2 transition-all">
+                    <button className="flex items-center gap-1.5 font-sans text-[10px] text-cream/55 hover:text-cream border border-cream/10 hover:border-cream/20 px-3 py-2 transition-all">
                       Status <ChevronDown size={11} />
                     </button>
-                    <div className="absolute right-0 top-full mt-1 w-40 bg-[#111] border border-white/10 z-20 hidden group-hover:block">
+                    <div className="absolute right-0 top-full mt-1 w-40 bg-[#111] border border-cream/10 z-20 hidden group-hover:block">
                       {STATUS_OPTIONS.map((opt) => (
                         <button
                           key={opt.value}
                           onClick={() => handleUpdateStatus(order.number, opt.value)}
-                          className={`w-full text-left px-3 py-2 font-sans text-[10px] tracking-widest uppercase hover:bg-white/5 transition-colors ${opt.cls} border-0 bg-transparent`}
+                          className={`w-full text-left px-3 py-2 font-sans text-[10px] tracking-widest uppercase hover:bg-cream/5 transition-colors ${opt.cls} border-0 bg-transparent`}
                         >
                           {order.status === opt.value && <span className="mr-1">✓</span>}
                           {opt.label}
@@ -393,8 +393,8 @@ export default function AdminOrdersPage() {
                     onClick={() => handleSendWA(order)}
                     className={`flex items-center gap-1.5 font-sans text-[10px] tracking-widest uppercase px-3 py-2 border transition-all ${
                       order.trackingNumber
-                        ? 'text-emerald-400 border-emerald-400/30 hover:border-emerald-400/60 bg-emerald-400/5'
-                        : 'text-cream/20 border-white/[0.06] cursor-not-allowed'
+                        ? 'text-emerald-600 border-emerald-400/30 hover:border-emerald-400/60 bg-emerald-400/5'
+                        : 'text-cream/55 border-cream/[0.06] cursor-not-allowed'
                     }`}
                   >
                     <MessageCircle size={12} />
@@ -412,33 +412,33 @@ export default function AdminOrdersPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={() => setSelectedOrder(null)}>
           <div className="absolute inset-0 bg-obsidian/80 backdrop-blur-md" />
           <div
-            className="relative w-full max-w-md bg-[#111] border border-white/10 p-6"
+            className="relative w-full max-w-md bg-[#111] border border-cream/10 p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-display text-xl text-cream">Input Resi Pengiriman</h2>
-              <button onClick={() => setSelectedOrder(null)} className="text-cream/30 hover:text-cream">
+              <button onClick={() => setSelectedOrder(null)} className="text-cream/50 hover:text-cream">
                 <X size={18} />
               </button>
             </div>
 
-            <div className="bg-white/[0.03] border border-white/[0.06] p-3 mb-5 space-y-1">
+            <div className="bg-cream/[0.03] border border-cream/[0.06] p-3 mb-5 space-y-1">
               <p className="font-sans text-xs text-cream">{selectedOrder.number}</p>
-              <p className="font-sans text-[10px] text-cream/40">{selectedOrder.recipient} · {selectedOrder.phone}</p>
-              <p className="font-sans text-[10px] text-cream/40">{selectedOrder.address}, {selectedOrder.city}</p>
-              <p className="font-sans text-[10px] text-cream/40">
+              <p className="font-sans text-[10px] text-cream/55">{selectedOrder.recipient} · {selectedOrder.phone}</p>
+              <p className="font-sans text-[10px] text-cream/55">{selectedOrder.address}, {selectedOrder.city}</p>
+              <p className="font-sans text-[10px] text-cream/55">
                 {selectedOrder.items.map((i) => `${i.name} ×${i.quantity}`).join(', ')} · {formatPrice(selectedOrder.total)}
               </p>
-              <p className="font-sans text-[10px] text-cream/30">Metode: {selectedOrder.shippingMethod}</p>
+              <p className="font-sans text-[10px] text-cream/50">Metode: {selectedOrder.shippingMethod}</p>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Nama Kurir *</label>
+                <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Nama Kurir *</label>
                 <select
                   value={courierInput}
                   onChange={(e) => setCourierInput(e.target.value)}
-                  className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-3 py-2.5 font-sans text-sm text-cream"
+                  className="w-full bg-cream/[0.04] border border-cream/10 focus:border-gold/50 outline-none px-3 py-2.5 font-sans text-sm text-cream"
                 >
                   <option value="" className="bg-obsidian-3">-- Pilih Kurir --</option>
                   {['JNE REG', 'JNE YES', 'J&T EZ', 'SiCepat BEST', 'SiCepat Same Day', 'AnterAja REG', 'Pos Indonesia', 'TIKI REG'].map((k) => (
@@ -451,24 +451,24 @@ export default function AdminOrdersPage() {
                     value={courierInput}
                     onChange={(e) => setCourierInput(e.target.value)}
                     placeholder="Atau ketik nama kurir..."
-                    className="mt-2 w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-3 py-2.5 font-sans text-sm text-cream placeholder:text-cream/20"
+                    className="mt-2 w-full bg-cream/[0.04] border border-cream/10 focus:border-gold/50 outline-none px-3 py-2.5 font-sans text-sm text-cream placeholder:text-cream/55"
                   />
                 )}
               </div>
               <div>
-                <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Nomor Resi *</label>
+                <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Nomor Resi *</label>
                 <input
                   type="text"
                   value={resiInput}
                   onChange={(e) => setResiInput(e.target.value.toUpperCase())}
                   placeholder="Contoh: JNE123456789"
-                  className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-3 py-2.5 font-mono text-sm text-cream placeholder:text-cream/20"
+                  className="w-full bg-cream/[0.04] border border-cream/10 focus:border-gold/50 outline-none px-3 py-2.5 font-mono text-sm text-cream placeholder:text-cream/55"
                 />
               </div>
 
               {resiInput && courierInput && (
                 <div className="bg-gold/5 border border-gold/10 p-3">
-                  <p className="font-sans text-[10px] text-cream/40 mb-1">Preview link lacak:</p>
+                  <p className="font-sans text-[10px] text-cream/55 mb-1">Preview link lacak:</p>
                   <a
                     href={getTrackingUrl(resiInput, courierInput)}
                     target="_blank"
@@ -485,7 +485,7 @@ export default function AdminOrdersPage() {
             <div className="flex gap-3 mt-6">
               <button
                 onClick={() => setSelectedOrder(null)}
-                className="flex-1 py-2.5 border border-white/10 text-cream/40 hover:text-cream font-sans text-xs transition-all"
+                className="flex-1 py-2.5 border border-cream/10 text-cream/55 hover:text-cream font-sans text-xs transition-all"
               >
                 Batal
               </button>
@@ -499,9 +499,9 @@ export default function AdminOrdersPage() {
             </div>
 
             {resiInput && courierInput && (
-              <div className="mt-4 border-t border-white/[0.06] pt-4">
-                <p className="font-sans text-[10px] text-cream/30 mb-2">Preview pesan WhatsApp:</p>
-                <div className="bg-white/[0.02] p-3 border border-white/[0.06]">
+              <div className="mt-4 border-t border-cream/[0.06] pt-4">
+                <p className="font-sans text-[10px] text-cream/50 mb-2">Preview pesan WhatsApp:</p>
+                <div className="bg-cream/[0.02] p-3 border border-cream/[0.06]">
                   <p className="font-sans text-[11px] text-cream/50 whitespace-pre-line leading-relaxed">
                     {`Halo ${selectedOrder.recipient} 👋\n\nPesanan kamu *${selectedOrder.number}* sudah kami kirim! 🎁\n\n📦 Kurir: *${courierInput.toUpperCase()}*\n🔢 No. Resi: *${resiInput}*\n\nLacak paket kamu di:\n${getTrackingUrl(resiInput, courierInput)}`}
                   </p>
@@ -513,7 +513,7 @@ export default function AdminOrdersPage() {
                       window.open(url, '_blank')
                     })
                   }}
-                  className="mt-3 w-full flex items-center justify-center gap-2 py-2.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 font-sans text-xs tracking-widest uppercase transition-all"
+                  className="mt-3 w-full flex items-center justify-center gap-2 py-2.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/20 font-sans text-xs tracking-widest uppercase transition-all"
                 >
                   <MessageCircle size={13} />
                   Simpan & Kirim WA Sekarang
@@ -529,17 +529,17 @@ export default function AdminOrdersPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" onClick={() => setShowAddOrder(false)}>
           <div className="absolute inset-0 bg-obsidian/80 backdrop-blur-md" />
           <form
-            className="relative w-full max-w-lg bg-[#111] border border-white/10 p-6 my-8"
+            className="relative w-full max-w-lg bg-[#111] border border-cream/10 p-6 my-8"
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleAddOrder}
           >
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-display text-xl text-cream">Tambah Order Manual</h2>
-              <button type="button" onClick={() => setShowAddOrder(false)} className="text-cream/30 hover:text-cream">
+              <button type="button" onClick={() => setShowAddOrder(false)} className="text-cream/50 hover:text-cream">
                 <X size={18} />
               </button>
             </div>
-            <p className="font-sans text-xs text-cream/30 mb-5">
+            <p className="font-sans text-xs text-cream/50 mb-5">
               Untuk order yang masuk via WA, DM Instagram, atau cara lain selain website.
             </p>
 
@@ -559,20 +559,20 @@ export default function AdminOrdersPage() {
                 { label: 'Catatan', key: 'notes', type: 'text', col: 1 },
               ].map(({ label, key, type, col, placeholder }) => (
                 <div key={key} className={col === 2 ? 'col-span-2' : 'col-span-1'}>
-                  <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1">{label}</label>
+                  <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1">{label}</label>
                   <input
                     type={type}
                     placeholder={placeholder}
                     value={(newOrder as Record<string, unknown>)[key] as string}
                     onChange={(e) => setNewOrder((p) => ({ ...p, [key]: type === 'number' ? Number(e.target.value) : e.target.value }))}
-                    className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 font-sans text-xs text-cream placeholder:text-cream/15"
+                    className="w-full bg-cream/[0.04] border border-cream/10 focus:border-gold/50 outline-none px-3 py-2 font-sans text-xs text-cream placeholder:text-cream/15"
                   />
                 </div>
               ))}
             </div>
 
             <div className="flex gap-3 mt-5">
-              <button type="button" onClick={() => setShowAddOrder(false)} className="flex-1 py-2.5 border border-white/10 text-cream/40 font-sans text-xs">
+              <button type="button" onClick={() => setShowAddOrder(false)} className="flex-1 py-2.5 border border-cream/10 text-cream/55 font-sans text-xs">
                 Batal
               </button>
               <button type="submit" className="flex-1 btn-luxury py-2.5 font-sans text-xs">

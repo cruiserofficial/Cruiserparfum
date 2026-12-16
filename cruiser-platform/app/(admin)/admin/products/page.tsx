@@ -26,12 +26,12 @@ export default async function AdminProductsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display text-3xl text-cream">Products</h1>
-          <p className="font-sans text-xs text-cream/40 mt-1">{productList.length} products</p>
+          <h1 className="font-display text-3xl text-cream">Produk</h1>
+          <p className="font-sans text-xs text-cream/55 mt-1">{productList.length} produk</p>
         </div>
         <Link href="/admin/products/new" className="btn-luxury flex items-center gap-2">
           <Plus size={15} />
-          Add Product
+          Tambah Produk
         </Link>
       </div>
 
@@ -39,9 +39,9 @@ export default async function AdminProductsPage() {
       <div className="glass overflow-hidden">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-white/[0.06]">
+            <tr className="border-b border-cream/[0.06]">
               {['Product', 'SKU', 'Price', 'Stock', 'Status', 'Actions'].map((h) => (
-                <th key={h} className="text-left py-3 px-4 font-sans text-[9px] tracking-widest uppercase text-cream/30">
+                <th key={h} className="text-left py-3 px-4 font-sans text-[9px] tracking-widest uppercase text-cream/50">
                   {h}
                 </th>
               ))}
@@ -52,7 +52,7 @@ export default async function AdminProductsPage() {
               const images = (() => { try { return JSON.parse(product.imagesJson) } catch { return [] } })()
               const primaryImage = images[0]?.url ?? `/images/${product.slug}-bottles.png`
               return (
-                <tr key={product.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors">
+                <tr key={product.id} className="border-b border-cream/[0.04] hover:bg-cream/[0.02] transition-colors">
                   <td className="py-4 px-4">
                     <div className="flex items-center gap-3">
                       <div className="relative w-12 h-14 bg-obsidian-3 flex-shrink-0">
@@ -77,12 +77,12 @@ export default async function AdminProductsPage() {
                   <td className="py-4 px-4 font-sans text-xs text-cream/50">{product.sku}</td>
                   <td className="py-4 px-4 font-sans text-sm text-cream">{formatPrice(product.price)}</td>
                   <td className="py-4 px-4">
-                    <span className={`font-sans text-xs ${product.stock < 20 ? 'text-amber-400' : 'text-cream/60'}`}>
+                    <span className={`font-sans text-xs ${product.stock < 20 ? 'text-amber-600' : 'text-cream/60'}`}>
                       {product.stock} units
                     </span>
                   </td>
                   <td className="py-4 px-4">
-                    <span className={`font-sans text-[9px] tracking-widest uppercase px-2.5 py-1 border ${product.isActive ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' : 'text-cream/30 border-white/10'}`}>
+                    <span className={`font-sans text-[9px] tracking-widest uppercase px-2.5 py-1 border ${product.isActive ? 'text-emerald-600 bg-emerald-400/10 border-emerald-400/20' : 'text-cream/50 border-cream/10'}`}>
                       {product.isActive ? 'active' : 'inactive'}
                     </span>
                   </td>
@@ -91,13 +91,13 @@ export default async function AdminProductsPage() {
                       <Link
                         href={`/products/${product.slug}`}
                         target="_blank"
-                        className="w-8 h-8 flex items-center justify-center text-cream/30 hover:text-cream transition-colors border border-white/10 hover:border-white/20"
+                        className="w-8 h-8 flex items-center justify-center text-cream/50 hover:text-cream transition-colors border border-cream/10 hover:border-cream/20"
                       >
                         <Eye size={13} />
                       </Link>
                       <Link
                         href={`/admin/products/${product.id}/edit`}
-                        className="w-8 h-8 flex items-center justify-center text-cream/30 hover:text-gold transition-colors border border-white/10 hover:border-gold/30"
+                        className="w-8 h-8 flex items-center justify-center text-cream/50 hover:text-gold transition-colors border border-cream/10 hover:border-gold/30"
                       >
                         <Edit2 size={13} />
                       </Link>
@@ -108,7 +108,7 @@ export default async function AdminProductsPage() {
             })}
             {productList.length === 0 && (
               <tr>
-                <td colSpan={6} className="py-12 text-center font-sans text-sm text-cream/30">
+                <td colSpan={6} className="py-12 text-center font-sans text-sm text-cream/50">
                   Belum ada produk
                 </td>
               </tr>

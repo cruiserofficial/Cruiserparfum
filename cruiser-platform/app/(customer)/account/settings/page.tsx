@@ -42,7 +42,7 @@ export default function AccountSettingsPage() {
   if (status === 'loading') {
     return (
       <div className="min-h-screen pt-24 flex items-center justify-center">
-        <div className="font-display text-cream/20">Memuat...</div>
+        <div className="font-display text-cream/55">Memuat...</div>
       </div>
     )
   }
@@ -54,7 +54,7 @@ export default function AccountSettingsPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-2xl mx-auto px-6">
-        <Link href="/account" className="flex items-center gap-2 font-sans text-xs text-cream/40 hover:text-cream transition-colors mb-8">
+        <Link href="/account" className="flex items-center gap-2 font-sans text-xs text-cream/55 hover:text-cream transition-colors mb-8">
           <ArrowLeft size={13} /> Kembali ke akun
         </Link>
 
@@ -62,7 +62,7 @@ export default function AccountSettingsPage() {
 
         {/* Profile */}
         <div className="glass p-6 mb-4">
-          <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-white/[0.06]">
+          <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-cream/[0.06]">
             <User size={14} className="text-gold/60" />
             <h2 className="font-sans text-[10px] tracking-widest uppercase text-cream/50">Profil</h2>
           </div>
@@ -73,7 +73,7 @@ export default function AccountSettingsPage() {
             </div>
             <div>
               <p className="font-sans text-sm text-cream">{session.user.name ?? 'Cruiser Member'}</p>
-              <p className="font-sans text-xs text-cream/40">{session.user.email}</p>
+              <p className="font-sans text-xs text-cream/55">{session.user.email}</p>
               {session.user.image && (
                 <p className="font-sans text-[10px] text-gold/40 mt-0.5">Masuk via Google</p>
               )}
@@ -82,7 +82,7 @@ export default function AccountSettingsPage() {
 
           <div className="space-y-4">
             <div>
-              <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">
+              <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">
                 Nama Tampilan
               </label>
               <input
@@ -96,13 +96,13 @@ export default function AccountSettingsPage() {
             </div>
 
             <div>
-              <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">
+              <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">
                 Email
               </label>
-              <div className="flex items-center gap-2 bg-white/[0.02] border border-white/[0.06] px-4 py-3">
-                <Mail size={13} className="text-cream/20 flex-shrink-0" />
+              <div className="flex items-center gap-2 bg-cream/[0.02] border border-cream/[0.06] px-4 py-3">
+                <Mail size={13} className="text-cream/55 flex-shrink-0" />
                 <p className="font-sans text-sm text-cream/50">{session.user.email}</p>
-                <span className="ml-auto font-sans text-[9px] tracking-widest uppercase text-cream/20">Tidak dapat diubah</span>
+                <span className="ml-auto font-sans text-[9px] tracking-widest uppercase text-cream/55">Tidak dapat diubah</span>
               </div>
             </div>
 
@@ -118,20 +118,20 @@ export default function AccountSettingsPage() {
 
         {/* Notifications */}
         <div className="glass p-6 mb-4">
-          <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-white/[0.06]">
+          <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-cream/[0.06]">
             <Bell size={14} className="text-gold/60" />
             <h2 className="font-sans text-[10px] tracking-widest uppercase text-cream/50">Notifikasi</h2>
           </div>
-          <p className="font-sans text-sm text-cream/30 italic">Pengaturan notifikasi akan tersedia segera.</p>
+          <p className="font-sans text-sm text-cream/50 italic">Pengaturan notifikasi akan tersedia segera.</p>
         </div>
 
         {/* Security */}
         <div className="glass p-6 mb-6">
-          <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-white/[0.06]">
+          <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-cream/[0.06]">
             <Shield size={14} className="text-gold/60" />
             <h2 className="font-sans text-[10px] tracking-widest uppercase text-cream/50">Keamanan</h2>
           </div>
-          <p className="font-sans text-xs text-cream/30 mb-4">
+          <p className="font-sans text-xs text-cream/50 mb-4">
             {session.user.image
               ? 'Akun ini masuk menggunakan Google. Password dikelola oleh Google.'
               : 'Untuk mengubah password, silakan hubungi kami melalui WhatsApp atau email.'}
@@ -147,7 +147,7 @@ export default function AccountSettingsPage() {
         {/* Sign Out */}
         <button
           onClick={handleSignOut}
-          className="w-full flex items-center justify-center gap-2 border border-red-400/20 text-red-400/60 hover:border-red-400/40 hover:text-red-400 transition-all py-3 font-sans text-sm"
+          className="w-full flex items-center justify-center gap-2 border border-red-400/20 text-red-600/60 hover:border-red-400/40 hover:text-red-600 transition-all py-3 font-sans text-sm"
         >
           <LogOut size={14} />
           Keluar dari Akun

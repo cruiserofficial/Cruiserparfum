@@ -37,22 +37,22 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 32, stiffness: 320 }}
-            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-obsidian-2 border-l border-white/[0.06] flex flex-col"
+            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-obsidian-2 border-l border-cream/[0.06] flex flex-col"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/[0.06]">
+            <div className="flex items-center justify-between p-6 border-b border-cream/[0.06]">
               <div className="flex items-center gap-3">
                 <ShoppingBag size={18} className="text-gold" />
                 <h2 className="font-display text-xl text-cream">Your Cart</h2>
                 {items.length > 0 && (
-                  <span className="font-sans text-xs bg-gold text-obsidian font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                  <span className="font-sans text-xs bg-gold text-ink font-bold w-5 h-5 flex items-center justify-center rounded-full">
                     {items.reduce((n, i) => n + i.quantity, 0)}
                   </span>
                 )}
               </div>
               <button
                 onClick={closeCart}
-                className="w-8 h-8 flex items-center justify-center text-cream/40 hover:text-cream border border-white/10 hover:border-white/20 transition-all"
+                className="w-8 h-8 flex items-center justify-center text-cream/55 hover:text-cream border border-cream/10 hover:border-cream/20 transition-all"
               >
                 <X size={16} />
               </button>
@@ -60,7 +60,7 @@ export function CartDrawer() {
 
             {/* Free shipping progress */}
             {subtotal > 0 && (
-              <div className="px-6 py-4 border-b border-white/[0.06]">
+              <div className="px-6 py-4 border-b border-cream/[0.06]">
                 <div className="flex items-center justify-between mb-2">
                   <p className="font-sans text-xs text-cream/50">
                     {freeShippingLeft > 0
@@ -68,7 +68,7 @@ export function CartDrawer() {
                       : '🎉 Kamu dapat gratis ongkir!'}
                   </p>
                 </div>
-                <div className="h-1 bg-white/10 overflow-hidden">
+                <div className="h-1 bg-cream/10 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${freeShippingProgress}%` }}
@@ -84,8 +84,8 @@ export function CartDrawer() {
               {items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full gap-4 p-6">
                   <ShoppingBag size={48} className="text-cream/10" />
-                  <p className="font-display text-xl text-cream/30">Your cart is empty</p>
-                  <p className="font-serif text-sm text-cream/20">
+                  <p className="font-display text-xl text-cream/50">Your cart is empty</p>
+                  <p className="font-serif text-sm text-cream/55">
                     Discover your signature scent
                   </p>
                   <button onClick={closeCart} className="btn-luxury mt-4">
@@ -97,7 +97,7 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <div
                       key={item.id}
-                      className="flex gap-4 p-4 hover:bg-white/[0.02] transition-colors"
+                      className="flex gap-4 p-4 hover:bg-cream/[0.02] transition-colors"
                     >
                       {/* Image */}
                       <div className="relative w-20 h-24 flex-shrink-0 bg-obsidian-3">
@@ -118,16 +118,16 @@ export function CartDrawer() {
                         <p className="font-display text-base text-cream truncate">
                           {item.name.toUpperCase()}
                         </p>
-                        <p className="font-sans text-xs text-cream/40 mb-3">
+                        <p className="font-sans text-xs text-cream/55 mb-3">
                           50ml Extrait De Parfum
                         </p>
 
                         <div className="flex items-center justify-between">
                           {/* Qty control */}
-                          <div className="flex items-center border border-white/10">
+                          <div className="flex items-center border border-cream/10">
                             <button
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                              className="w-7 h-7 flex items-center justify-center text-cream/40 hover:text-cream transition-colors"
+                              className="w-7 h-7 flex items-center justify-center text-cream/55 hover:text-cream transition-colors"
                             >
                               <Minus size={11} />
                             </button>
@@ -136,7 +136,7 @@ export function CartDrawer() {
                             </span>
                             <button
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                              className="w-7 h-7 flex items-center justify-center text-cream/40 hover:text-cream transition-colors"
+                              className="w-7 h-7 flex items-center justify-center text-cream/55 hover:text-cream transition-colors"
                             >
                               <Plus size={11} />
                             </button>
@@ -151,7 +151,7 @@ export function CartDrawer() {
                       {/* Remove */}
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="flex-shrink-0 text-cream/20 hover:text-red-400 transition-colors self-start mt-1"
+                        className="flex-shrink-0 text-cream/55 hover:text-red-600 transition-colors self-start mt-1"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -163,14 +163,14 @@ export function CartDrawer() {
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="border-t border-white/[0.06] p-6 space-y-4">
+              <div className="border-t border-cream/[0.06] p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="font-sans text-sm text-cream/60">Subtotal</span>
                   <span className="font-display text-xl text-cream">
                     {formatPrice(subtotal)}
                   </span>
                 </div>
-                <p className="font-serif text-xs text-cream/40">
+                <p className="font-serif text-xs text-cream/55">
                   Shipping & taxes calculated at checkout
                 </p>
                 <Link href="/checkout" onClick={closeCart} className="btn-luxury w-full block text-center py-4">

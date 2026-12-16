@@ -27,18 +27,20 @@ const ITEMS = [
 
 export function TrustBar() {
   return (
-    <section aria-label="Keunggulan CRUISER" className="relative border-y border-gold/10 bg-obsidian-2">
-      <div className="container max-w-7xl mx-auto px-6">
-        <ul className="grid grid-cols-2 lg:grid-cols-4 divide-gold/10 lg:divide-x">
+    <section aria-label="Keunggulan CRUISER" className="relative border-b border-cream/[0.08] bg-obsidian-3">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-cream/[0.08]">
           {ITEMS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex flex-col items-center text-center gap-3 px-4 py-8 lg:py-10">
-              <span className="w-11 h-11 rounded-full border border-gold/25 bg-gold/[0.06] flex items-center justify-center">
-                <Icon size={18} className="text-gold" strokeWidth={1.5} />
+            <li key={title} className="flex items-center gap-3 sm:gap-4 px-2 sm:px-6 py-5 lg:py-6">
+              <span className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gold/10 flex items-center justify-center">
+                <Icon size={18} className="text-gold" strokeWidth={1.6} />
               </span>
-              <p className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase text-cream">
-                {title}
-              </p>
-              <p className="font-serif text-sm text-cream/55 leading-snug max-w-[220px]">{text}</p>
+              <span className="min-w-0">
+                <span className="block font-sans text-[11px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-cream">
+                  {title}
+                </span>
+                <span className="hidden sm:block font-sans text-xs text-cream/55 leading-snug mt-0.5">{text}</span>
+              </span>
             </li>
           ))}
         </ul>

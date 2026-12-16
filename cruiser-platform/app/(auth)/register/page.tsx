@@ -142,7 +142,7 @@ function RegisterForm() {
   return (
     <div className="min-h-screen flex">
       {/* Left visual */}
-      <div className="hidden lg:block flex-1 relative overflow-hidden">
+      <div className="dark-section hidden lg:block flex-1 relative overflow-hidden">
         <Image src="/images/noctis-splash.png" alt="CRUISER" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian/30 to-obsidian/70" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-12">
@@ -163,7 +163,7 @@ function RegisterForm() {
           {/* Logo */}
           <div className="text-center mb-8">
             <Link href="/" className="font-display text-3xl tracking-[0.3em] text-gold">CRUISER</Link>
-            <p className="font-sans text-xs tracking-widest uppercase text-cream/30 mt-2">Buat Akun Baru</p>
+            <p className="font-sans text-xs tracking-widest uppercase text-cream/50 mt-2">Buat Akun Baru</p>
           </div>
 
           {/* Step indicator */}
@@ -171,14 +171,14 @@ function RegisterForm() {
             {[1, 2].map((s) => (
               <div key={s} className="flex items-center gap-3">
                 <div className={`w-6 h-6 flex items-center justify-center text-[10px] font-sans font-medium transition-all ${
-                  s < step ? 'bg-gold text-obsidian' : s === step ? 'border border-gold text-gold' : 'border border-white/20 text-cream/20'
+                  s < step ? 'bg-gold text-ink' : s === step ? 'border border-gold text-gold' : 'border border-cream/20 text-cream/55'
                 }`}>
                   {s < step ? '✓' : s}
                 </div>
-                <span className={`font-sans text-[10px] tracking-widest uppercase ${s === step ? 'text-cream/60' : 'text-cream/20'}`}>
+                <span className={`font-sans text-[10px] tracking-widest uppercase ${s === step ? 'text-cream/60' : 'text-cream/55'}`}>
                   {s === 1 ? 'Akun' : 'Alamat'}
                 </span>
-                {s < 2 && <div className={`w-8 h-px ${step > 1 ? 'bg-gold/40' : 'bg-white/10'}`} />}
+                {s < 2 && <div className={`w-8 h-px ${step > 1 ? 'bg-gold/40' : 'bg-cream/10'}`} />}
               </div>
             ))}
           </div>
@@ -192,22 +192,22 @@ function RegisterForm() {
                 <button
                   type="button"
                   onClick={handleGoogleSignIn}
-                  className="w-full flex items-center justify-center gap-3 py-3.5 border border-white/10 text-cream/70 hover:text-cream hover:border-white/20 transition-all font-sans text-sm mb-5"
+                  className="w-full flex items-center justify-center gap-3 py-3.5 rounded-full bg-obsidian-3 border border-cream/15 shadow-card text-cream/80 hover:text-cream hover:border-cream/20 transition-all font-sans text-sm mb-5"
                 >
                   <Chrome size={17} />
                   Daftar dengan Google
                 </button>
 
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="flex-1 h-px bg-white/10" />
-                  <span className="font-sans text-xs text-cream/20">atau isi manual</span>
-                  <div className="flex-1 h-px bg-white/10" />
+                  <div className="flex-1 h-px bg-cream/10" />
+                  <span className="font-sans text-xs text-cream/55">atau isi manual</span>
+                  <div className="flex-1 h-px bg-cream/10" />
                 </div>
 
                 <form onSubmit={handleStep1} className="space-y-3">
                   {/* Nama */}
                   <div>
-                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Nama Lengkap</label>
+                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Nama Lengkap</label>
                     <div className="relative">
                       <User size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/25 pointer-events-none" />
                       <input
@@ -215,7 +215,7 @@ function RegisterForm() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Nama lengkap kamu"
-                        className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                        className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                         required
                       />
                     </div>
@@ -223,7 +223,7 @@ function RegisterForm() {
 
                   {/* Email */}
                   <div>
-                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Email</label>
+                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Email</label>
                     <div className="relative">
                       <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/25 pointer-events-none" />
                       <input
@@ -231,7 +231,7 @@ function RegisterForm() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="contoh@email.com"
-                        className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                        className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                         required
                       />
                     </div>
@@ -239,7 +239,7 @@ function RegisterForm() {
 
                   {/* Password */}
                   <div>
-                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Password</label>
+                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Password</label>
                     <div className="relative">
                       <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/25 pointer-events-none" />
                       <input
@@ -247,7 +247,7 @@ function RegisterForm() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Min. 6 karakter"
-                        className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-10 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                        className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-10 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                         required
                       />
                       <button type="button" onClick={() => setShowPass((v) => !v)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cream/25 hover:text-cream/60">
@@ -258,7 +258,7 @@ function RegisterForm() {
 
                   {/* Konfirmasi */}
                   <div>
-                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Konfirmasi Password</label>
+                    <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Konfirmasi Password</label>
                     <div className="relative">
                       <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/25 pointer-events-none" />
                       <input
@@ -266,8 +266,8 @@ function RegisterForm() {
                         value={confirm}
                         onChange={(e) => setConfirm(e.target.value)}
                         placeholder="Ulangi password"
-                        className={`w-full bg-white/[0.04] border focus:border-gold/50 outline-none pl-9 pr-10 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors ${
-                          confirm && confirm !== password ? 'border-red-400/40' : 'border-white/10'
+                        className={`w-full bg-cream/[0.04] border focus:border-gold/50 outline-none pl-9 pr-10 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors ${
+                          confirm && confirm !== password ? 'border-red-400/40' : 'border-cream/10'
                         }`}
                         required
                       />
@@ -276,7 +276,7 @@ function RegisterForm() {
                       </button>
                     </div>
                     {confirm && confirm !== password && (
-                      <p className="font-sans text-[11px] text-red-400 mt-1">Password tidak cocok</p>
+                      <p className="font-sans text-[11px] text-red-600 mt-1">Password tidak cocok</p>
                     )}
                   </div>
 
@@ -286,7 +286,7 @@ function RegisterForm() {
                   </button>
                 </form>
 
-                <p className="text-center font-sans text-xs text-cream/30 mt-5">
+                <p className="text-center font-sans text-xs text-cream/50 mt-5">
                   Sudah punya akun?{' '}
                   <Link href="/login" className="text-gold/70 hover:text-gold transition-colors">Masuk di sini</Link>
                 </p>
@@ -297,13 +297,13 @@ function RegisterForm() {
             {step === 2 && (
               <motion.div key="s2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
                 <div className="text-center mb-2">
-                  <p className="font-sans text-xs text-cream/40">Halo, <span className="text-cream">{name}</span>! 👋</p>
-                  <p className="font-sans text-xs text-cream/30 mt-1">Isi alamat pengiriman utama kamu (opsional)</p>
+                  <p className="font-sans text-xs text-cream/55">Halo, <span className="text-cream">{name}</span>! 👋</p>
+                  <p className="font-sans text-xs text-cream/50 mt-1">Isi alamat pengiriman utama kamu (opsional)</p>
                 </div>
 
                 {/* Nomor HP */}
                 <div>
-                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Nomor HP</label>
+                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Nomor HP</label>
                   <div className="relative">
                     <Phone size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/25 pointer-events-none" />
                     <input
@@ -311,26 +311,26 @@ function RegisterForm() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="08xxxxxxxxxx"
-                      className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                      className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Detail jalan */}
                 <div>
-                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Alamat Lengkap</label>
+                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Alamat Lengkap</label>
                   <textarea
                     value={street}
                     onChange={(e) => setStreet(e.target.value)}
                     rows={2}
                     placeholder="Nama jalan, nomor rumah, RT/RW..."
-                    className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors resize-none"
+                    className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors resize-none"
                   />
                 </div>
 
                 {/* Area search */}
                 <div>
-                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Kota / Kecamatan</label>
+                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Kota / Kecamatan</label>
                   {selectedArea ? (
                     <div className="border border-gold/30 bg-gold/5 px-3 py-2.5 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
@@ -340,7 +340,7 @@ function RegisterForm() {
                           <p className="font-sans text-xs text-cream/35">{selectedArea.administrative_division_level_1_name} · {selectedArea.postal_code}</p>
                         </div>
                       </div>
-                      <button type="button" onClick={() => { setSelectedArea(null); setAreaQuery('') }} className="text-cream/30 hover:text-cream flex-shrink-0">
+                      <button type="button" onClick={() => { setSelectedArea(null); setAreaQuery('') }} className="text-cream/50 hover:text-cream flex-shrink-0">
                         <X size={13} />
                       </button>
                     </div>
@@ -352,15 +352,15 @@ function RegisterForm() {
                         value={areaQuery}
                         onChange={(e) => handleAreaSearch(e.target.value)}
                         placeholder="Cari kecamatan atau kode pos..."
-                        className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                        className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                       />
                       {searchingArea && <Loader2 size={13} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cream/25 animate-spin" />}
                       {areaResults.length > 0 && (
-                        <div className="absolute top-full left-0 right-0 z-50 border border-white/10 border-t-0 bg-[#111] max-h-44 overflow-y-auto">
+                        <div className="absolute top-full left-0 right-0 z-50 border border-cream/10 border-t-0 bg-[#111] max-h-44 overflow-y-auto">
                           {areaResults.map((area) => (
                             <button key={area.id} type="button" onClick={() => selectArea(area)}
-                              className="w-full text-left px-3 py-2.5 hover:bg-white/5 border-b border-white/[0.04] last:border-0 flex items-start gap-2">
-                              <MapPin size={12} className="text-cream/20 mt-0.5 flex-shrink-0" />
+                              className="w-full text-left px-3 py-2.5 hover:bg-cream/5 border-b border-cream/[0.04] last:border-0 flex items-start gap-2">
+                              <MapPin size={12} className="text-cream/55 mt-0.5 flex-shrink-0" />
                               <div>
                                 <p className="font-sans text-sm text-cream">{area.administrative_division_level_3_name}</p>
                                 <p className="font-sans text-xs text-cream/35">{area.administrative_division_level_2_name} · {area.postal_code}</p>
@@ -377,18 +377,18 @@ function RegisterForm() {
                 {selectedArea && (
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Kota</label>
-                      <div className="bg-white/[0.02] border border-white/[0.06] px-3 py-2.5 font-sans text-sm text-cream/50">{selectedArea.administrative_division_level_2_name}</div>
+                      <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Kota</label>
+                      <div className="bg-cream/[0.02] border border-cream/[0.06] px-3 py-2.5 font-sans text-sm text-cream/50">{selectedArea.administrative_division_level_2_name}</div>
                     </div>
                     <div>
-                      <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Kode Pos</label>
-                      <div className="bg-white/[0.02] border border-white/[0.06] px-3 py-2.5 font-sans text-sm text-cream/50">{selectedArea.postal_code}</div>
+                      <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Kode Pos</label>
+                      <div className="bg-cream/[0.02] border border-cream/[0.06] px-3 py-2.5 font-sans text-sm text-cream/50">{selectedArea.postal_code}</div>
                     </div>
                   </div>
                 )}
 
                 <div className="flex gap-3 pt-2">
-                  <button type="button" onClick={() => setStep(1)} className="flex-1 py-3 border border-white/10 text-cream/40 hover:text-cream hover:border-white/20 transition-all font-sans text-sm">
+                  <button type="button" onClick={() => setStep(1)} className="flex-1 py-3 border border-cream/10 text-cream/55 hover:text-cream hover:border-cream/20 transition-all font-sans text-sm">
                     ← Kembali
                   </button>
                   <button type="button" onClick={handleFinish} disabled={loading} className="flex-2 flex-grow btn-luxury py-3 flex items-center justify-center gap-2 font-sans text-sm tracking-widest disabled:opacity-60">

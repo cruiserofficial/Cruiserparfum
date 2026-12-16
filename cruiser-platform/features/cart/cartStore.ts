@@ -13,9 +13,6 @@ interface CartStore {
   openCart: () => void
   closeCart: () => void
   toggleCart: () => void
-
-  get subtotal(): number
-  get itemCount(): number
 }
 
 export const useCartStore = create<CartStore>()(
@@ -72,14 +69,6 @@ export const useCartStore = create<CartStore>()(
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
       toggleCart: () => set((state) => ({ isOpen: !state.isOpen })),
-
-      get subtotal() {
-        return get().items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-      },
-
-      get itemCount() {
-        return get().items.reduce((sum, item) => sum + item.quantity, 0)
-      },
     }),
     {
       name: 'cruiser-cart',

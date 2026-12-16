@@ -58,7 +58,7 @@ export default function TrackOrderPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-xl mx-auto px-6">
-        <div className="py-12 border-b border-white/[0.06] mb-10 text-center">
+        <div className="py-12 border-b border-cream/[0.06] mb-10 text-center">
           <p className="label-gold mx-auto w-fit mb-3">Lacak Pesanan</p>
           <h1 className="font-display text-4xl text-cream mb-3">Cek Status Pesanan</h1>
           <p className="font-serif text-cream/50">
@@ -74,7 +74,7 @@ export default function TrackOrderPage() {
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               placeholder="CRS-260620-1234"
-              className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+              className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
             />
           </div>
           <button type="submit" disabled={loading} className="btn-luxury px-6 flex items-center gap-2 disabled:opacity-60">
@@ -85,17 +85,17 @@ export default function TrackOrderPage() {
         {notFound && (
           <div className="glass text-center py-12">
             <Package size={32} className="text-cream/15 mx-auto mb-3" />
-            <p className="font-display text-lg text-cream/40">Pesanan tidak ditemukan</p>
+            <p className="font-display text-lg text-cream/55">Pesanan tidak ditemukan</p>
             <p className="font-sans text-xs text-cream/25 mt-1">Periksa kembali nomor pesanan kamu</p>
           </div>
         )}
 
         {result && (
           <div className="glass p-6 space-y-4">
-            <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
+            <div className="flex items-center justify-between pb-4 border-b border-cream/[0.06]">
               <div>
                 <p className="font-sans text-sm text-cream">{result.number}</p>
-                {result.createdAt && <p className="font-sans text-xs text-cream/40">{formatDate(result.createdAt)}</p>}
+                {result.createdAt && <p className="font-sans text-xs text-cream/55">{formatDate(result.createdAt)}</p>}
               </div>
               <span className="font-sans text-[9px] tracking-widest uppercase px-2.5 py-1 border border-gold/30 text-gold bg-gold/5">
                 {STATUS_LABELS[result.status] ?? result.status}
@@ -104,11 +104,11 @@ export default function TrackOrderPage() {
 
             {result.recipient && (
               <div className="space-y-1">
-                <p className="font-sans text-xs text-cream/30">
+                <p className="font-sans text-xs text-cream/50">
                   Penerima: <span className="text-cream/60">{result.recipient}</span>
                 </p>
                 {(result.city || result.province) && (
-                  <p className="font-sans text-xs text-cream/30">
+                  <p className="font-sans text-xs text-cream/50">
                     Tujuan: <span className="text-cream/60">{result.city}{result.city && result.province ? ', ' : ''}{result.province}</span>
                   </p>
                 )}
@@ -120,12 +120,12 @@ export default function TrackOrderPage() {
             )}
 
             {result.trackingNumber ? (
-              <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
+              <div className="pt-3 border-t border-cream/[0.06] flex items-center justify-between">
                 <div>
-                  <p className="font-sans text-xs text-cream/40">
+                  <p className="font-sans text-xs text-cream/55">
                     Kurir: <span className="text-cream/60">{result.courier}</span>
                   </p>
-                  <p className="font-sans text-xs text-cream/40 mt-0.5">
+                  <p className="font-sans text-xs text-cream/55 mt-0.5">
                     Resi: <span className="font-mono text-cream/70">{result.trackingNumber}</span>
                   </p>
                 </div>
@@ -139,7 +139,7 @@ export default function TrackOrderPage() {
                 </a>
               </div>
             ) : (
-              <p className="font-sans text-[11px] text-cream/25 italic pt-3 border-t border-white/[0.06]">
+              <p className="font-sans text-[11px] text-cream/25 italic pt-3 border-t border-cream/[0.06]">
                 Nomor resi belum tersedia — akan diupdate setelah pesanan dikirim
               </p>
             )}

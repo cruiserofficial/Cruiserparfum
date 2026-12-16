@@ -31,7 +31,7 @@ export function CartPageClient() {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-6">
         <ShoppingBag size={64} className="text-cream/10" />
-        <h2 className="font-display text-3xl text-cream/30">Your cart is empty</h2>
+        <h2 className="font-display text-3xl text-cream/50">Your cart is empty</h2>
         <Link href="/shop" className="btn-luxury">
           Discover Collection
         </Link>
@@ -44,12 +44,12 @@ export function CartPageClient() {
       {/* Items */}
       <div className="lg:col-span-2 space-y-4">
         <div className="flex items-center justify-between mb-6">
-          <p className="font-sans text-xs text-cream/40">
+          <p className="font-sans text-xs text-cream/55">
             {items.length} {items.length === 1 ? 'item' : 'items'}
           </p>
           <button
             onClick={clearCart}
-            className="font-sans text-xs text-cream/30 hover:text-red-400 transition-colors"
+            className="font-sans text-xs text-cream/50 hover:text-red-600 transition-colors"
           >
             Clear all
           </button>
@@ -82,15 +82,15 @@ export function CartPageClient() {
                 <h3 className="font-display text-xl text-cream mb-1">
                   {item.name.toUpperCase()}
                 </h3>
-                <p className="font-sans text-xs text-cream/40 mb-4">
+                <p className="font-sans text-xs text-cream/55 mb-4">
                   50ml · Extrait De Parfum
                 </p>
 
                 <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center border border-white/10">
+                  <div className="flex items-center border border-cream/10">
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="w-9 h-9 flex items-center justify-center text-cream/40 hover:text-cream transition-colors"
+                      className="w-9 h-9 flex items-center justify-center text-cream/55 hover:text-cream transition-colors"
                     >
                       <Minus size={13} />
                     </button>
@@ -99,7 +99,7 @@ export function CartPageClient() {
                     </span>
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="w-9 h-9 flex items-center justify-center text-cream/40 hover:text-cream transition-colors"
+                      className="w-9 h-9 flex items-center justify-center text-cream/55 hover:text-cream transition-colors"
                     >
                       <Plus size={13} />
                     </button>
@@ -113,7 +113,7 @@ export function CartPageClient() {
 
               <button
                 onClick={() => removeItem(item.id)}
-                className="text-cream/20 hover:text-red-400 transition-colors self-start"
+                className="text-cream/55 hover:text-red-600 transition-colors self-start"
               >
                 <Trash2 size={16} />
               </button>
@@ -131,7 +131,7 @@ export function CartPageClient() {
           </p>
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Tag size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-cream/30" />
+              <Tag size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-cream/50" />
               <input
                 type="text"
                 value={coupon}
@@ -150,7 +150,7 @@ export function CartPageClient() {
             </button>
           </div>
           {couponApplied && (
-            <p className="font-sans text-xs text-emerald-400 mt-2">
+            <p className="font-sans text-xs text-emerald-600 mt-2">
               ✓ CRUISER10 — 10% discount applied!
             </p>
           )}
@@ -177,13 +177,13 @@ export function CartPageClient() {
                   className={`w-full text-left p-3 border transition-all ${
                     shippingCost === opt.cost
                       ? 'border-gold/40 bg-gold/5'
-                      : 'border-white/10 hover:border-white/20'
+                      : 'border-cream/10 hover:border-cream/20'
                   }`}
                 >
                   <div className="flex justify-between items-center">
                     <div>
                       <p className="font-sans text-xs text-cream">{opt.name}</p>
-                      <p className="font-sans text-[10px] text-cream/40">{opt.estimatedDays}</p>
+                      <p className="font-sans text-[10px] text-cream/55">{opt.estimatedDays}</p>
                     </div>
                     <p className="font-sans text-sm text-cream">
                       {subtotal >= FREE_SHIPPING_THRESHOLD ? 'Gratis' : formatPrice(opt.cost)}
@@ -205,7 +205,7 @@ export function CartPageClient() {
             <span>{formatPrice(subtotal)}</span>
           </div>
           {discount > 0 && (
-            <div className="flex justify-between font-sans text-sm text-emerald-400">
+            <div className="flex justify-between font-sans text-sm text-emerald-600">
               <span>Discount (CRUISER10)</span>
               <span>-{formatPrice(discount)}</span>
             </div>
@@ -220,7 +220,7 @@ export function CartPageClient() {
                 : formatPrice(shipping)}
             </span>
           </div>
-          <div className="pt-3 border-t border-white/10 flex justify-between">
+          <div className="pt-3 border-t border-cream/10 flex justify-between">
             <span className="font-display text-lg text-cream">Total</span>
             <span className="font-display text-lg text-cream">{formatPrice(total)}</span>
           </div>
@@ -236,7 +236,7 @@ export function CartPageClient() {
 
         {/* Trust */}
         <div className="text-center py-2">
-          <p className="font-sans text-[10px] text-cream/20 tracking-widest uppercase">
+          <p className="font-sans text-[10px] text-cream/55 tracking-widest uppercase">
             Secure Checkout · SSL Encrypted
           </p>
         </div>

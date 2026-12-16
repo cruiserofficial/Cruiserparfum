@@ -1,32 +1,38 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Heart, ShoppingBag, Star } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Heart, ShoppingBag, Star, Check } from 'lucide-react'
 import { useCartStore } from '@/features/cart/cartStore'
 import { useWishlistStore } from '@/features/wishlist/wishlistStore'
-import { formatPrice, calculateDiscount } from '@/lib/utils'
-import { cn } from '@/lib/utils'
+import { formatPrice, calculateDiscount, cn } from '@/lib/utils'
 import type { Product } from '@/types'
 import toast from 'react-hot-toast'
 
 interface Props {
   product: Product
   variant?: 'default' | 'compact'
+  index?: number
 }
 
-export function ProductCard({ product, variant = 'default' }: Props) {
+export function ProductCard({ product, variant = 'default', index = 0 }: Props) {
   const { addItem } = useCartStore()
   const { toggle, has } = useWishlistStore()
+  const [added, setAdded] = useState(false)
   const isWished = has(product.id)
-  const primaryImage = product.images?.[0]?.url ?? `/images/${product.slug}-splash.png`
-  const discount = product.comparePrice
-    ? calculateDiscount(product.price, product.comparePrice)
-    : 0
+  const images = product.images ?? []
+  const primaryImage = images[0]?.url ?? `/images/${product.slug}-splash.png`
+  const hoverImage = images[1]?.url
+  const discount = product.comparePrice ? calculateDiscount(product.price, product.comparePrice) : 0
+  const soldOut = product.stock <= 0
+  const lowStock = !soldOut && product.stock <= 5
 
   function handleAddToCart(e: React.MouseEvent) {
     e.preventDefault()
+    e.stopPropagation()
+    if (soldOut) return
     addItem({
       id: product.id,
       productId: product.id,
@@ -36,151 +42,159 @@ export function ProductCard({ product, variant = 'default' }: Props) {
       imageUrl: primaryImage,
       stock: product.stock,
     })
-    toast.success(`${product.name} added to cart`)
+    toast.success(`${product.name} masuk keranjang`)
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1600)
   }
 
   function handleWishlist(e: React.MouseEvent) {
     e.preventDefault()
+    e.stopPropagation()
     toggle(product.id)
-    toast.success(isWished ? 'Removed from wishlist' : 'Added to wishlist')
+    toast.success(isWished ? 'Dihapus dari wishlist' : 'Disimpan ke wishlist')
   }
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="group relative"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, delay: (index % 4) * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="group relative h-full"
     >
-      <Link href={`/products/${product.slug}`} className="block">
-        {/* Image container */}
+      <Link
+        href={`/products/${product.slug}`}
+        className="flex h-full flex-col card overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover"
+      >
+        {/* Image */}
         <div
           className={cn(
-            'relative overflow-hidden bg-obsidian-3 mb-4',
-            variant === 'compact' ? 'aspect-square' : 'aspect-[3/4]',
+            'relative overflow-hidden bg-obsidian-4',
+            variant === 'compact' ? 'aspect-square' : 'aspect-[4/5]',
           )}
         >
           <Image
             src={primaryImage}
             alt={`${product.name} by CRUISER`}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className={cn(
+              'object-cover transition-all duration-700 ease-out group-hover:scale-[1.05]',
+              hoverImage && 'group-hover:opacity-0',
+            )}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
-
-          {/* Overlay gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-transparent" />
-
-          {/* Color glow on hover */}
-          {product.colorAccent && (
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-              style={{
-                background: `radial-gradient(circle at center, ${product.colorAccent}20 0%, transparent 70%)`,
-              }}
+          {hoverImage && (
+            <Image
+              src={hoverImage}
+              alt=""
+              aria-hidden
+              fill
+              className="object-cover opacity-0 scale-[1.05] transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             />
           )}
 
           {/* Badges */}
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-            {product.isBestseller && (
-              <span className="font-sans text-[9px] tracking-[0.2em] uppercase bg-gold text-obsidian px-2.5 py-1 font-bold">
-                Bestseller
-              </span>
-            )}
-            {product.isNew && (
-              <span className="font-sans text-[9px] tracking-[0.2em] uppercase bg-cream/10 backdrop-blur-sm text-cream border border-white/20 px-2.5 py-1">
-                New
-              </span>
-            )}
+          <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
             {discount > 0 && (
-              <span className="font-sans text-[9px] tracking-[0.1em] bg-red-900/80 text-red-200 px-2.5 py-1">
+              <span className="font-sans text-[10px] font-bold tracking-wide bg-red-600 text-white px-2 py-1 rounded-full">
                 -{discount}%
               </span>
             )}
-          </div>
-
-          {/* Wishlist button */}
-          <button
-            onClick={handleWishlist}
-            className="absolute top-3 right-3 z-10 w-8 h-8 glass flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-            aria-label={isWished ? 'Remove from wishlist' : 'Add to wishlist'}
-          >
-            <Heart
-              size={14}
-              className={cn(
-                'transition-colors duration-300',
-                isWished ? 'text-red-400 fill-red-400' : 'text-cream/60',
-              )}
-            />
-          </button>
-
-          {/* Quick add */}
-          <div className="absolute inset-x-0 bottom-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-10">
-            {product.stock > 0 ? (
-              <button
-                onClick={handleAddToCart}
-                className="w-full btn-luxury py-3 text-[10px] flex items-center justify-center gap-2"
-              >
-                <ShoppingBag size={13} />
-                Quick Add
-              </button>
-            ) : (
-              <button
-                disabled
-                className="w-full font-sans text-[10px] tracking-[0.2em] uppercase py-3 bg-obsidian-4 text-cream/30 cursor-not-allowed border border-white/10"
-              >
-                Out of Stock
-              </button>
+            {product.isBestseller && (
+              <span className="font-sans text-[9px] font-semibold tracking-[0.15em] uppercase bg-gold-light text-ink px-2 py-1 rounded-full">
+                Terlaris
+              </span>
+            )}
+            {product.isNew && (
+              <span className="font-sans text-[9px] font-semibold tracking-[0.15em] uppercase bg-ink text-ivory px-2 py-1 rounded-full">
+                Baru
+              </span>
             )}
           </div>
+
+          {/* Wishlist */}
+          <button
+            onClick={handleWishlist}
+            className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ivory/90 backdrop-blur flex items-center justify-center shadow-sm transition-all duration-300 hover:scale-110 sm:opacity-0 sm:group-hover:opacity-100"
+            aria-label={isWished ? 'Hapus dari wishlist' : 'Simpan ke wishlist'}
+          >
+            <Heart size={15} className={cn('transition-colors', isWished ? 'text-red-600 fill-red-600' : 'text-ink/70')} />
+          </button>
+
+          {soldOut && (
+            <div className="absolute inset-0 bg-ivory/60 backdrop-blur-[2px] flex items-center justify-center z-10">
+              <span className="font-sans text-[11px] font-semibold tracking-[0.2em] uppercase bg-ink text-ivory px-4 py-2 rounded-full">
+                Stok Habis
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Product info */}
-        <div>
-          <p className="font-sans text-[9px] tracking-[0.3em] uppercase text-gold/60 mb-1.5">
-            {product.dna?.join(' · ')}
-          </p>
-          <h3 className="font-display text-lg text-cream group-hover:text-gold transition-colors duration-300 mb-0.5">
-            {product.name.toUpperCase()}
-          </h3>
-          {variant === 'default' && product.tagline && (
-            <p className="font-serif italic text-xs text-cream/40 mb-2">
-              &ldquo;{product.tagline}&rdquo;
+        {/* Info */}
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
+          {product.dna && product.dna.length > 0 && (
+            <p className="font-sans text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-gold mb-1.5 truncate">
+              {product.dna.join(' · ')}
             </p>
           )}
+          <h3 className="font-display text-lg sm:text-xl text-cream leading-tight mb-1 group-hover:text-gold transition-colors">
+            {product.name}
+          </h3>
+          {variant === 'default' && product.tagline && (
+            <p className="hidden sm:block font-serif italic text-sm text-cream/55 mb-2 truncate">{product.tagline}</p>
+          )}
 
-          {/* Rating */}
           {product.avgRating != null && product.reviewCount != null && product.reviewCount > 0 && (
             <div className="flex items-center gap-1.5 mb-2">
-              <div className="flex gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    size={10}
-                    className={
-                      i < Math.round(product.avgRating!)
-                        ? 'text-gold fill-gold'
-                        : 'text-gold/20'
-                    }
-                  />
-                ))}
-              </div>
-              <span className="font-sans text-[10px] text-cream/40">
-                ({product.reviewCount})
+              <Star size={12} className="text-gold fill-gold" />
+              <span className="font-sans text-xs text-cream/70">
+                {product.avgRating.toFixed(1)} <span className="text-cream/45">({product.reviewCount})</span>
               </span>
             </div>
           )}
 
-          <div className="flex items-center gap-2">
-            <span className="font-sans text-base text-cream">
-              {formatPrice(product.price)}
-            </span>
+          <div className="mt-auto pt-2 flex flex-wrap items-baseline gap-x-2">
+            <span className="font-sans text-base sm:text-lg font-semibold text-cream">{formatPrice(product.price)}</span>
             {product.comparePrice && product.comparePrice > product.price && (
-              <span className="font-sans text-sm text-cream/30 line-through">
+              <span className="font-sans text-xs sm:text-sm text-cream/45 line-through">
                 {formatPrice(product.comparePrice)}
               </span>
             )}
           </div>
+          {lowStock && (
+            <p className="font-sans text-[11px] text-amber-700 mt-1">Sisa {product.stock} lagi</p>
+          )}
+
+          <button
+            onClick={handleAddToCart}
+            disabled={soldOut}
+            className="btn-ink mt-4 w-full px-3 py-3 text-[10px] sm:text-[11px] tracking-[0.15em]"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {added ? (
+                <motion.span
+                  key="added"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="flex items-center gap-2"
+                >
+                  <Check size={14} /> Ditambahkan
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="add"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="flex items-center gap-2"
+                >
+                  <ShoppingBag size={14} /> {soldOut ? 'Stok Habis' : '+ Keranjang'}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
         </div>
       </Link>
     </motion.article>

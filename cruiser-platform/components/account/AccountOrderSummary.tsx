@@ -7,11 +7,11 @@ import { getTrackingUrl } from '@/lib/tracking'
 import { formatDate, formatPrice } from '@/lib/utils'
 
 const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
-  pending: { label: 'Pending', cls: 'text-cream/40 border-white/10' },
-  processing: { label: 'Diproses', cls: 'text-blue-400 border-blue-400/30 bg-blue-400/5' },
-  shipped: { label: 'Dikirim', cls: 'text-purple-400 border-purple-400/30 bg-purple-400/5' },
+  pending: { label: 'Pending', cls: 'text-cream/55 border-cream/10' },
+  processing: { label: 'Diproses', cls: 'text-blue-600 border-blue-400/30 bg-blue-400/5' },
+  shipped: { label: 'Dikirim', cls: 'text-purple-600 border-purple-400/30 bg-purple-400/5' },
   delivered: { label: 'Diterima', cls: 'text-gold border-gold/30 bg-gold/5' },
-  cancelled: { label: 'Dibatalkan', cls: 'text-red-400 border-red-400/30 bg-red-400/5' },
+  cancelled: { label: 'Dibatalkan', cls: 'text-red-600 border-red-400/30 bg-red-400/5' },
 }
 
 export function AccountOrderSummary() {
@@ -22,7 +22,7 @@ export function AccountOrderSummary() {
     return (
       <div className="glass p-10 text-center">
         <Package size={36} className="text-cream/10 mx-auto mb-4" />
-        <p className="font-sans text-sm text-cream/30">Belum ada pesanan</p>
+        <p className="font-sans text-sm text-cream/50">Belum ada pesanan</p>
         <Link href="/shop" className="btn-luxury inline-flex mt-5 text-xs px-6 py-2.5">
           Belanja Sekarang
         </Link>
@@ -34,7 +34,7 @@ export function AccountOrderSummary() {
     <div className="glass p-6">
       <div className="flex items-center justify-between mb-6">
         <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70">Pesanan Terakhir</h2>
-        <Link href="/account/orders" className="font-sans text-xs text-cream/40 hover:text-cream transition-colors">
+        <Link href="/account/orders" className="font-sans text-xs text-cream/55 hover:text-cream transition-colors">
           Lihat semua →
         </Link>
       </div>
@@ -46,10 +46,10 @@ export function AccountOrderSummary() {
             ? `${order.items[0].name} ×${order.items[0].quantity}`
             : `${order.items.length} produk`
           return (
-            <div key={order.number} className="flex items-center justify-between py-3 border-b border-white/[0.04] last:border-0 gap-4">
+            <div key={order.number} className="flex items-center justify-between py-3 border-b border-cream/[0.04] last:border-0 gap-4">
               <div className="min-w-0">
                 <p className="font-sans text-xs text-cream truncate">{order.number}</p>
-                <p className="font-sans text-[10px] text-cream/40">{itemLabel} · {formatDate(order.date)}</p>
+                <p className="font-sans text-[10px] text-cream/55">{itemLabel} · {formatDate(order.date)}</p>
                 {order.trackingNumber && (
                   <a
                     href={getTrackingUrl(order.trackingNumber, order.courier)}

@@ -58,12 +58,9 @@ function Header({ label, title, subtitle }: { label: string; title: string; subt
       transition={{ duration: 0.8, ease: EASE }}
       className="text-center mb-16"
     >
-      <p className="label-gold mx-auto w-fit mb-6">{label}</p>
+      <p className="eyebrow mb-4 justify-center">{label}</p>
       <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] text-cream mb-4">{title}</h2>
       <p className="font-serif text-cream/55 text-lg">{subtitle}</p>
-      <div className="ornament mt-8">
-        <span className="text-gold text-xs">◆</span>
-      </div>
     </motion.div>
   )
 }
@@ -146,7 +143,7 @@ export function Testimonials({ reviews, stats }: Props) {
                 <blockquote className="font-serif text-cream/70 text-base leading-relaxed flex-1">
                   &ldquo;{review.body}&rdquo;
                 </blockquote>
-                <figcaption className="flex items-center gap-3 pt-3 border-t border-white/[0.06]">
+                <figcaption className="flex items-center gap-3 pt-3 border-t border-cream/[0.06]">
                   <span
                     className="w-10 h-10 rounded-full flex items-center justify-center font-sans font-semibold text-sm text-cream"
                     style={{ backgroundColor: color }}
@@ -157,7 +154,7 @@ export function Testimonials({ reviews, stats }: Props) {
                     <span className="block font-sans text-xs font-semibold text-cream">
                       {displayName(review.customerName)}
                     </span>
-                    <span className="block font-sans text-[10px] text-cream/40 tracking-widest uppercase">
+                    <span className="block font-sans text-[10px] text-cream/55 tracking-widest uppercase">
                       {review.productName} · Pembeli terverifikasi
                     </span>
                   </span>
@@ -177,11 +174,11 @@ export function Testimonials({ reviews, stats }: Props) {
           >
             <div className="flex-1 min-w-[140px] text-center py-8 px-6">
               <p className="font-display text-3xl text-gold mb-1">{stats.average.toFixed(1)}★</p>
-              <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/40">Rata-rata Rating</p>
+              <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/55">Rata-rata Rating</p>
             </div>
             <div className="flex-1 min-w-[140px] text-center py-8 px-6">
               <p className="font-display text-3xl text-gold mb-1">{stats.count}</p>
-              <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/40">Ulasan Pembeli</p>
+              <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-cream/55">Ulasan Pembeli</p>
             </div>
           </motion.div>
         )}

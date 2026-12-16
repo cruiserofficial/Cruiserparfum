@@ -73,15 +73,15 @@ export default function InventoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl text-cream">Inventory</h1>
-        <p className="font-sans text-xs text-cream/40 mt-1">Total {totalStock} unit tersedia</p>
+        <h1 className="font-display text-3xl text-cream">Stok</h1>
+        <p className="font-sans text-xs text-cream/55 mt-1">Total {totalStock} unit tersedia</p>
       </div>
 
       {/* Low stock alert */}
       {lowStock.length > 0 && (
         <div className="flex items-center gap-3 p-4 border border-amber-400/20 bg-amber-400/5">
-          <AlertTriangle size={16} className="text-amber-400 flex-shrink-0" />
-          <p className="font-sans text-xs text-amber-400">
+          <AlertTriangle size={16} className="text-amber-600 flex-shrink-0" />
+          <p className="font-sans text-xs text-amber-600">
             <strong>{lowStock.map((p) => p.name).join(', ')}</strong> stok menipis — segera restock
           </p>
         </div>
@@ -100,10 +100,10 @@ export default function InventoryPage() {
                 </div>
                 <div>
                   <p className="font-display text-sm text-cream">{p.name}</p>
-                  <p className="font-sans text-[10px] text-cream/30">{p.sku}</p>
+                  <p className="font-sans text-[10px] text-cream/50">{p.sku}</p>
                 </div>
               </div>
-              <div className="h-1.5 bg-white/5 overflow-hidden mb-2">
+              <div className="h-1.5 bg-cream/5 overflow-hidden mb-2">
                 <div
                   className="h-full transition-all duration-700"
                   style={{
@@ -113,13 +113,13 @@ export default function InventoryPage() {
                 />
               </div>
               <div className="flex justify-between items-center">
-                <span className={`font-display text-2xl ${isLow ? 'text-amber-400' : 'text-cream'}`}>
+                <span className={`font-display text-2xl ${isLow ? 'text-amber-600' : 'text-cream'}`}>
                   {p.stock}
                 </span>
-                <span className="font-sans text-[10px] text-cream/30">/ 100 unit</span>
+                <span className="font-sans text-[10px] text-cream/50">/ 100 unit</span>
               </div>
               {isLow && (
-                <p className="font-sans text-[10px] text-amber-400 mt-1 flex items-center gap-1">
+                <p className="font-sans text-[10px] text-amber-600 mt-1 flex items-center gap-1">
                   <AlertTriangle size={10} /> Stok rendah
                 </p>
               )}
@@ -139,18 +139,18 @@ export default function InventoryPage() {
             const isDirty = edited[p.id] !== undefined
 
             return (
-              <div key={p.id} className="flex items-center gap-6 py-4 border-b border-white/[0.04] last:border-0">
+              <div key={p.id} className="flex items-center gap-6 py-4 border-b border-cream/[0.04] last:border-0">
                 <div className="flex items-center gap-3 w-40">
                   <div className="w-2 h-6 flex-shrink-0" style={{ backgroundColor: p.color }} />
                   <div>
                     <p className="font-sans text-sm text-cream">{p.name}</p>
-                    <p className="font-sans text-[10px] text-cream/30">{p.sku}</p>
+                    <p className="font-sans text-[10px] text-cream/50">{p.sku}</p>
                   </div>
                 </div>
 
                 <div className="flex-1 grid grid-cols-2 gap-4">
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/30 block mb-1.5">Stok Sekarang</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1.5">Stok Sekarang</label>
                     <input
                       type="number"
                       min={0}
@@ -160,7 +160,7 @@ export default function InventoryPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/30 block mb-1.5">Low Stock Alert</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1.5">Low Stock Alert</label>
                     <input
                       type="number"
                       min={0}

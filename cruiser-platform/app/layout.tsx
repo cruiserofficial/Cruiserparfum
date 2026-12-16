@@ -33,8 +33,8 @@ const montserrat = Montserrat({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#080808',
-  colorScheme: 'dark',
+  themeColor: '#FBF8F3',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 }
@@ -110,7 +110,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-obsidian text-cream font-serif antialiased">
         <Providers>
-        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light">
           <Navbar />
           <main>{children}</main>
           <Footer />
@@ -120,9 +120,11 @@ export default function RootLayout({
             position="bottom-right"
             toastOptions={{
               style: {
-                background: '#141414',
-                color: '#F5F0E8',
-                border: '1px solid rgba(201,168,76,0.2)',
+                background: '#15120E',
+                color: '#FBF8F3',
+                border: '1px solid rgba(201,168,76,0.35)',
+                borderRadius: '999px',
+                padding: '10px 18px',
                 fontFamily: 'var(--font-montserrat)',
                 fontSize: '13px',
               },

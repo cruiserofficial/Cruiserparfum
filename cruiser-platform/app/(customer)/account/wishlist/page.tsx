@@ -44,8 +44,8 @@ export default function WishlistPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-4xl mx-auto px-6">
-        <div className="flex items-center gap-4 mb-10 pb-6 border-b border-white/[0.06]">
-          <Link href="/account" className="font-sans text-xs text-cream/30 hover:text-cream transition-colors">
+        <div className="flex items-center gap-4 mb-10 pb-6 border-b border-cream/[0.06]">
+          <Link href="/account" className="font-sans text-xs text-cream/50 hover:text-cream transition-colors">
             ← Akun
           </Link>
           <span className="text-cream/10">/</span>
@@ -60,8 +60,8 @@ export default function WishlistPage() {
         {wished.length === 0 ? (
           <div className="text-center py-24">
             <Heart size={48} className="text-cream/10 mx-auto mb-6" />
-            <h2 className="font-display text-2xl text-cream/30 mb-2">Wishlist kamu masih kosong</h2>
-            <p className="font-serif italic text-cream/30 mb-8">Simpan wangi favoritmu di sini</p>
+            <h2 className="font-display text-2xl text-cream/50 mb-2">Wishlist kamu masih kosong</h2>
+            <p className="font-serif italic text-cream/50 mb-8">Simpan wangi favoritmu di sini</p>
             <Link href="/shop" className="btn-luxury">
               Jelajahi Koleksi
             </Link>
@@ -81,9 +81,9 @@ export default function WishlistPage() {
                   {/* Remove */}
                   <button
                     onClick={() => { toggle(id); toast.success('Dihapus dari wishlist') }}
-                    className="absolute top-3 right-3 z-10 w-7 h-7 bg-obsidian/80 border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:text-red-400"
+                    className="absolute top-3 right-3 z-10 w-7 h-7 bg-obsidian/80 border border-cream/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:text-red-600"
                   >
-                    <Trash2 size={12} className="text-cream/40" />
+                    <Trash2 size={12} className="text-cream/55" />
                   </button>
 
                   <Link href={`/products/${p.slug}`}>
@@ -95,7 +95,7 @@ export default function WishlistPage() {
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                         sizes="(max-width: 640px) 100vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     </div>
                   </Link>
 
@@ -104,18 +104,18 @@ export default function WishlistPage() {
                       <h3 className="font-display text-lg text-cream group-hover:text-gold transition-colors mb-0.5">
                         {p.name.toUpperCase()}
                       </h3>
-                      <p className="font-serif italic text-xs text-cream/40 mb-3">
+                      <p className="font-serif italic text-xs text-cream/55 mb-3">
                         &ldquo;{p.tagline}&rdquo;
                       </p>
                     </Link>
                     <div className="flex items-center justify-between">
                       <div>
                         <span className="font-sans text-base text-cream">{formatPrice(p.price)}</span>
-                        <span className="font-sans text-sm text-cream/30 line-through ml-2">{formatPrice(p.comparePrice)}</span>
+                        <span className="font-sans text-sm text-cream/50 line-through ml-2">{formatPrice(p.comparePrice)}</span>
                       </div>
                       <button
                         onClick={() => handleAddToCart(id)}
-                        className="w-9 h-9 bg-gold/10 border border-gold/20 flex items-center justify-center text-gold hover:bg-gold hover:text-obsidian transition-all duration-300"
+                        className="w-9 h-9 bg-gold/10 border border-gold/20 flex items-center justify-center text-gold hover:bg-gold hover:text-ink transition-all duration-300"
                         title="Tambah ke keranjang"
                       >
                         <ShoppingBag size={14} />

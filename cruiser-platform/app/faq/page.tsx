@@ -40,7 +40,7 @@ export default function FaqPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-3xl mx-auto px-6">
-        <div className="py-12 border-b border-white/[0.06] mb-10 text-center">
+        <div className="py-12 border-b border-cream/[0.06] mb-10 text-center">
           <p className="label-gold mx-auto w-fit mb-3">Bantuan</p>
           <h1 className="font-display text-4xl text-cream">Pertanyaan Umum</h1>
         </div>

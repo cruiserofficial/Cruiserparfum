@@ -241,8 +241,8 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="font-display text-3xl text-cream">Settings</h1>
-        <p className="font-sans text-xs text-cream/40 mt-1">Konfigurasi toko CRUISER</p>
+        <h1 className="font-display text-3xl text-cream">Pengaturan</h1>
+        <p className="font-sans text-xs text-cream/55 mt-1">Konfigurasi toko CRUISER</p>
       </div>
 
       {/* Informasi Toko */}
@@ -258,7 +258,7 @@ export default function SettingsPage() {
             { label: 'Gratis Ongkir Min. (Rp)', key: 'freeShippingThreshold', type: 'number' },
           ].map(({ label, key, type, placeholder }) => (
             <div key={key}>
-              <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">{label}</label>
+              <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">{label}</label>
               <input
                 type={type}
                 value={(general as Record<string, unknown>)[key] as string}
@@ -269,14 +269,14 @@ export default function SettingsPage() {
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between pt-2 border-t border-white/[0.06]">
+        <div className="flex items-center justify-between pt-2 border-t border-cream/[0.06]">
           <div>
             <p className="font-sans text-sm text-cream">Maintenance Mode</p>
-            <p className="font-sans text-[10px] text-cream/30">Tampilkan halaman under maintenance ke pengunjung</p>
+            <p className="font-sans text-[10px] text-cream/50">Tampilkan halaman under maintenance ke pengunjung</p>
           </div>
           <button
             onClick={() => setGeneral((p) => ({ ...p, maintenanceMode: !p.maintenanceMode }))}
-            className={`relative w-12 h-6 rounded-full transition-colors duration-300 ${general.maintenanceMode ? 'bg-amber-400' : 'bg-white/10'}`}
+            className={`relative w-12 h-6 rounded-full transition-colors duration-300 ${general.maintenanceMode ? 'bg-amber-400' : 'bg-cream/10'}`}
           >
             <span className={`absolute top-1 w-4 h-4 rounded-full bg-obsidian transition-all duration-300 ${general.maintenanceMode ? 'left-7' : 'left-1'}`} />
           </button>
@@ -292,12 +292,12 @@ export default function SettingsPage() {
           <Truck size={15} className="text-gold/70" />
           <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70">Alamat Pengirim (Pickup)</h2>
         </div>
-        <p className="font-sans text-xs text-cream/30">
+        <p className="font-sans text-xs text-cream/50">
           Alamat ini digunakan sebagai titik jemput saat order otomatis dikirim ke Biteship setelah pembayaran dikonfirmasi.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Nama Kontak</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Nama Kontak</label>
             <input
               type="text"
               value={shippingOrigin.contactName}
@@ -307,7 +307,7 @@ export default function SettingsPage() {
             />
           </div>
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Nomor Telepon</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Nomor Telepon</label>
             <input
               type="tel"
               value={shippingOrigin.phone}
@@ -318,7 +318,7 @@ export default function SettingsPage() {
           </div>
         </div>
         <div>
-          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Alamat Lengkap</label>
+          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Alamat Lengkap</label>
           <textarea
             value={shippingOrigin.address}
             onChange={(e) => setShippingOrigin((p) => ({ ...p, address: e.target.value }))}
@@ -328,7 +328,7 @@ export default function SettingsPage() {
           />
         </div>
         <div>
-          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Kecamatan Asal</label>
+          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Kecamatan Asal</label>
           {originArea ? (
             <div className="border border-gold/30 bg-gold/5 px-3 py-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -338,7 +338,7 @@ export default function SettingsPage() {
                   <p className="font-sans text-xs text-cream/35">{originArea.administrative_division_level_1_name} · {originArea.postal_code}</p>
                 </div>
               </div>
-              <button type="button" onClick={() => { setOriginArea(null); setAreaQuery('') }} className="text-cream/30 hover:text-cream flex-shrink-0">
+              <button type="button" onClick={() => { setOriginArea(null); setAreaQuery('') }} className="text-cream/50 hover:text-cream flex-shrink-0">
                 <X size={13} />
               </button>
             </div>
@@ -350,15 +350,15 @@ export default function SettingsPage() {
                 value={areaQuery}
                 onChange={(e) => handleAreaSearch(e.target.value)}
                 placeholder="Cari kecamatan atau kode pos..."
-                className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                className="w-full bg-cream/[0.04] border border-cream/10 focus:border-gold/50 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
               />
               {searchingArea && <Loader2 size={13} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cream/25 animate-spin" />}
               {areaResults.length > 0 && (
-                <div className="absolute top-full left-0 right-0 z-50 border border-white/10 border-t-0 bg-[#111] max-h-44 overflow-y-auto">
+                <div className="absolute top-full left-0 right-0 z-50 border border-cream/10 border-t-0 bg-[#111] max-h-44 overflow-y-auto">
                   {areaResults.map((area) => (
                     <button key={area.id} type="button" onClick={() => selectOriginArea(area)}
-                      className="w-full text-left px-3 py-2.5 hover:bg-white/5 border-b border-white/[0.04] last:border-0 flex items-start gap-2">
-                      <MapPin size={12} className="text-cream/20 mt-0.5 flex-shrink-0" />
+                      className="w-full text-left px-3 py-2.5 hover:bg-cream/5 border-b border-cream/[0.04] last:border-0 flex items-start gap-2">
+                      <MapPin size={12} className="text-cream/55 mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="font-sans text-sm text-cream">{area.administrative_division_level_3_name}</p>
                         <p className="font-sans text-xs text-cream/35">{area.administrative_division_level_2_name} · {area.postal_code}</p>
@@ -381,25 +381,25 @@ export default function SettingsPage() {
           <QrCode size={15} className="text-gold/70" />
           <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70">Gambar QRIS</h2>
         </div>
-        <p className="font-sans text-xs text-cream/30">
+        <p className="font-sans text-xs text-cream/50">
           Upload gambar QRIS kamu di sini. Gambar ini akan ditampilkan ke pelanggan saat memilih pembayaran QRIS.
         </p>
 
         {qrisImage ? (
           <div className="flex flex-col items-start gap-4">
-            <div className="relative border border-white/10 p-2 bg-white/[0.02]">
+            <div className="relative border border-cream/10 p-2 bg-cream/[0.02]">
               <img src={qrisImage} alt="QRIS" className="max-w-[220px] max-h-[220px] object-contain" />
             </div>
             <div className="flex gap-3">
               <button
                 onClick={() => qrisInputRef.current?.click()}
-                className="flex items-center gap-2 font-sans text-xs text-cream/50 hover:text-cream border border-white/10 hover:border-white/20 px-4 py-2 transition-all"
+                className="flex items-center gap-2 font-sans text-xs text-cream/50 hover:text-cream border border-cream/10 hover:border-cream/20 px-4 py-2 transition-all"
               >
                 <Upload size={13} /> Ganti Gambar
               </button>
               <button
                 onClick={removeQris}
-                className="flex items-center gap-2 font-sans text-xs text-red-400/60 hover:text-red-400 border border-red-400/10 hover:border-red-400/30 px-4 py-2 transition-all"
+                className="flex items-center gap-2 font-sans text-xs text-red-600/60 hover:text-red-600 border border-red-400/10 hover:border-red-400/30 px-4 py-2 transition-all"
               >
                 <X size={13} /> Hapus
               </button>
@@ -408,11 +408,11 @@ export default function SettingsPage() {
         ) : (
           <button
             onClick={() => qrisInputRef.current?.click()}
-            className="w-full border border-dashed border-white/15 hover:border-gold/30 py-10 flex flex-col items-center gap-3 transition-all group"
+            className="w-full border border-dashed border-cream/15 hover:border-gold/30 py-10 flex flex-col items-center gap-3 transition-all group"
           >
             <QrCode size={32} className="text-cream/15 group-hover:text-gold/30 transition-colors" />
             <div className="text-center">
-              <p className="font-sans text-sm text-cream/30 group-hover:text-cream/50 transition-colors">Klik untuk upload gambar QRIS</p>
+              <p className="font-sans text-sm text-cream/50 group-hover:text-cream/50 transition-colors">Klik untuk upload gambar QRIS</p>
               <p className="font-sans text-xs text-cream/15 mt-1">JPG, PNG, atau WebP · Maks. 3MB</p>
             </div>
           </button>
@@ -436,11 +436,11 @@ export default function SettingsPage() {
         </div>
 
         {showAddBank && (
-          <form onSubmit={addBankAccount} className="border border-white/10 p-4 space-y-3 bg-white/[0.02]">
-            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/40">Rekening Baru</p>
+          <form onSubmit={addBankAccount} className="border border-cream/10 p-4 space-y-3 bg-cream/[0.02]">
+            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/55">Rekening Baru</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="font-sans text-[10px] tracking-widest uppercase text-cream/30 block mb-1">Nama Bank</label>
+                <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1">Nama Bank</label>
                 <select
                   value={newBank.bankName}
                   onChange={(e) => setNewBank((p) => ({ ...p, bankName: e.target.value }))}
@@ -453,11 +453,11 @@ export default function SettingsPage() {
                 </select>
               </div>
               <div>
-                <label className="font-sans text-[10px] tracking-widest uppercase text-cream/30 block mb-1">Nomor Rekening</label>
+                <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1">Nomor Rekening</label>
                 <input type="text" value={newBank.accountNumber} onChange={(e) => setNewBank((p) => ({ ...p, accountNumber: e.target.value }))} placeholder="1234567890" className="input-luxury w-full text-sm font-mono" />
               </div>
               <div>
-                <label className="font-sans text-[10px] tracking-widest uppercase text-cream/30 block mb-1">Nama Pemilik</label>
+                <label className="font-sans text-[10px] tracking-widest uppercase text-cream/50 block mb-1">Nama Pemilik</label>
                 <input type="text" value={newBank.accountName} onChange={(e) => setNewBank((p) => ({ ...p, accountName: e.target.value }))} placeholder="Nama sesuai rekening" className="input-luxury w-full text-sm" />
               </div>
             </div>
@@ -477,7 +477,7 @@ export default function SettingsPage() {
         ) : (
           <div className="space-y-2">
             {bankAccounts.map((b) => (
-              <div key={b.id} className="flex items-center justify-between py-3 px-3 bg-white/[0.02] border border-white/[0.06] group">
+              <div key={b.id} className="flex items-center justify-between py-3 px-3 bg-cream/[0.02] border border-cream/[0.06] group">
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 bg-gold/10 border border-gold/15 flex items-center justify-center flex-shrink-0">
                     <span className="font-sans text-[9px] font-bold text-gold/70 text-center leading-tight">{b.bankName.slice(0, 4)}</span>
@@ -485,10 +485,10 @@ export default function SettingsPage() {
                   <div>
                     <p className="font-sans text-sm text-cream">{b.bankName}</p>
                     <p className="font-mono text-xs text-cream/50">{b.accountNumber}</p>
-                    <p className="font-sans text-[10px] text-cream/30">{b.accountName}</p>
+                    <p className="font-sans text-[10px] text-cream/50">{b.accountName}</p>
                   </div>
                 </div>
-                <button onClick={() => deleteBankAccount(b.id)} className="text-cream/15 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100">
+                <button onClick={() => deleteBankAccount(b.id)} className="text-cream/15 hover:text-red-600 transition-colors opacity-0 group-hover:opacity-100">
                   <Trash2 size={14} />
                 </button>
               </div>
@@ -507,14 +507,14 @@ export default function SettingsPage() {
             { key: 'bankTransferActive', label: 'Transfer Bank', desc: 'Tampilkan rekening bank yang ditambahkan di atas' },
             { key: 'codActive', label: 'COD (Bayar di Tempat)', desc: 'Cash on delivery' },
           ].map(({ key, label, desc }) => (
-            <div key={key} className="flex items-center justify-between py-3 border-b border-white/[0.04] last:border-0">
+            <div key={key} className="flex items-center justify-between py-3 border-b border-cream/[0.04] last:border-0">
               <div>
                 <p className="font-sans text-sm text-cream">{label}</p>
-                <p className="font-sans text-[10px] text-cream/30">{desc}</p>
+                <p className="font-sans text-[10px] text-cream/50">{desc}</p>
               </div>
               <button
                 onClick={() => setPayment((p) => ({ ...p, [key]: !p[key as keyof typeof p] }))}
-                className={`relative w-10 h-5 rounded-full transition-colors duration-300 ${payment[key as keyof typeof payment] ? 'bg-gold' : 'bg-white/10'}`}
+                className={`relative w-10 h-5 rounded-full transition-colors duration-300 ${payment[key as keyof typeof payment] ? 'bg-gold' : 'bg-cream/10'}`}
               >
                 <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-obsidian transition-all duration-300 ${payment[key as keyof typeof payment] ? 'left-5' : 'left-0.5'}`} />
               </button>
@@ -532,13 +532,13 @@ export default function SettingsPage() {
           <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70">API Keys</h2>
           <button
             onClick={() => setShowKey((v) => !v)}
-            className="flex items-center gap-1.5 font-sans text-[10px] text-cream/40 hover:text-cream transition-colors"
+            className="flex items-center gap-1.5 font-sans text-[10px] text-cream/55 hover:text-cream transition-colors"
           >
             {showKey ? <EyeOff size={12} /> : <Eye size={12} />}
             {showKey ? 'Sembunyikan' : 'Tampilkan'}
           </button>
         </div>
-        <p className="font-sans text-xs text-cream/30">
+        <p className="font-sans text-xs text-cream/50">
           API keys dikelola melalui environment variables di Cloudflare Dashboard atau file{' '}
           <code className="text-gold/60">.dev.vars</code>.
         </p>
@@ -548,9 +548,9 @@ export default function SettingsPage() {
             { label: 'Biteship API Key', env: 'BITESHIP_API_KEY' },
             { label: 'Resend API Key', env: 'RESEND_API_KEY' },
           ].map(({ label, env }) => (
-            <div key={env} className="flex items-center justify-between py-2 border-b border-white/[0.04] last:border-0">
+            <div key={env} className="flex items-center justify-between py-2 border-b border-cream/[0.04] last:border-0">
               <span className="font-sans text-xs text-cream/60">{label}</span>
-              <code className="font-mono text-[10px] text-cream/30">
+              <code className="font-mono text-[10px] text-cream/50">
                 {showKey ? `process.env.${env}` : '••••••••••••••••'}
               </code>
             </div>

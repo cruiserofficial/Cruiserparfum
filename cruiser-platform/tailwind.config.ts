@@ -49,26 +49,36 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        // Theme colors are CSS variables (see globals.css): light by default,
+        // dark inside any element with the `dark-section` class.
         gold: {
-          DEFAULT: '#C9A84C',
-          light: '#E8C96A',
-          dim: 'rgba(201,168,76,0.25)',
-          glow: 'rgba(201,168,76,0.12)',
+          DEFAULT: 'rgb(var(--c-gold) / <alpha-value>)',
+          light: 'rgb(var(--c-gold-light) / <alpha-value>)',
+          dim: 'rgb(var(--c-gold) / 0.25)',
+          glow: 'rgb(var(--c-gold) / 0.12)',
         },
+        // "cream" = main text/ink color, "obsidian" = surfaces.
         cream: {
-          DEFAULT: '#F5F0E8',
-          dim: 'rgba(245,240,232,0.65)',
-          faint: 'rgba(245,240,232,0.25)',
+          DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
+          dim: 'rgb(var(--c-ink) / 0.65)',
+          faint: 'rgb(var(--c-ink) / 0.25)',
         },
         obsidian: {
-          DEFAULT: '#080808',
-          '2': '#0e0e0e',
-          '3': '#141414',
-          '4': '#1c1c1c',
+          DEFAULT: 'rgb(var(--c-surface) / <alpha-value>)',
+          '2': 'rgb(var(--c-surface-2) / <alpha-value>)',
+          '3': 'rgb(var(--c-surface-3) / <alpha-value>)',
+          '4': 'rgb(var(--c-surface-4) / <alpha-value>)',
         },
+        // Fixed colors that never flip with the theme.
+        ink: '#15120E',
+        ivory: '#FBF8F3',
         eternity: '#8B9E6A',
         noctis: '#7A1A45',
         liberea: '#1A5F8A',
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(21,18,14,0.04), 0 8px 24px -12px rgba(21,18,14,0.12)',
+        'card-hover': '0 2px 4px rgba(21,18,14,0.05), 0 24px 48px -20px rgba(21,18,14,0.25)',
       },
       fontFamily: {
         display: ['var(--font-playfair)', 'Georgia', 'serif'],
@@ -81,6 +91,14 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
         'accordion-down': {
           from: { height: '0' },
           to: { height: 'var(--radix-accordion-content-height)' },
@@ -107,6 +125,8 @@ const config: Config = {
         },
       },
       animation: {
+        marquee: 'marquee 35s linear infinite',
+        'fade-in': 'fade-in 0.8s ease-out both',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         shimmer: 'shimmer 2s linear infinite',

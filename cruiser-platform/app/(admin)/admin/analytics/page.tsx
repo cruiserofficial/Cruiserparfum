@@ -61,16 +61,16 @@ export default async function AnalyticsPage() {
 
   const kpis = [
     { label: 'Revenue Bulan Ini', value: formatPrice(data.monthRevenue), icon: DollarSign, color: 'text-gold', bg: 'bg-gold/10' },
-    { label: 'Orders Bulan Ini', value: String(data.monthOrders), icon: ShoppingCart, color: 'text-emerald-400', bg: 'bg-emerald-400/10' },
-    { label: 'Total Revenue', value: formatPrice(data.totalRevenue), icon: TrendingUp, color: 'text-blue-400', bg: 'bg-blue-400/10' },
-    { label: 'Total Orders', value: String(data.totalOrders), icon: Package, color: 'text-purple-400', bg: 'bg-purple-400/10' },
+    { label: 'Orders Bulan Ini', value: String(data.monthOrders), icon: ShoppingCart, color: 'text-emerald-600', bg: 'bg-emerald-400/10' },
+    { label: 'Total Revenue', value: formatPrice(data.totalRevenue), icon: TrendingUp, color: 'text-blue-600', bg: 'bg-blue-400/10' },
+    { label: 'Total Orders', value: String(data.totalOrders), icon: Package, color: 'text-purple-600', bg: 'bg-purple-400/10' },
   ]
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl text-cream">Analytics</h1>
-        <p className="font-sans text-xs text-cream/40 mt-1">Performa penjualan toko CRUISER</p>
+        <h1 className="font-display text-3xl text-cream">Analitik</h1>
+        <p className="font-sans text-xs text-cream/55 mt-1">Performa penjualan toko CRUISER</p>
       </div>
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
@@ -82,7 +82,7 @@ export default async function AnalyticsPage() {
                 <Icon size={16} className={kpi.color} />
               </div>
               <p className="font-display text-xl text-cream">{kpi.value}</p>
-              <p className="font-sans text-[10px] tracking-widest uppercase text-cream/40 mt-1">{kpi.label}</p>
+              <p className="font-sans text-[10px] tracking-widest uppercase text-cream/55 mt-1">{kpi.label}</p>
             </div>
           )
         })}
@@ -90,7 +90,7 @@ export default async function AnalyticsPage() {
 
       <div className="glass p-6">
         <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70 mb-2">Catatan Revenue</h2>
-        <p className="font-sans text-xs text-cream/40">
+        <p className="font-sans text-xs text-cream/55">
           Revenue dihitung dari pesanan yang pembayarannya sudah dikonfirmasi admin (klik &quot;Proses&quot; di halaman Pesanan).
         </p>
       </div>
@@ -107,9 +107,9 @@ export default async function AnalyticsPage() {
                 <div key={p.name}>
                   <div className="flex justify-between mb-1.5">
                     <span className="font-sans text-xs text-cream/60">{p.name}</span>
-                    <span className="font-sans text-xs text-cream/30">{p.sold} terjual</span>
+                    <span className="font-sans text-xs text-cream/50">{p.sold} terjual</span>
                   </div>
-                  <div className="h-1.5 bg-white/[0.04] overflow-hidden">
+                  <div className="h-1.5 bg-cream/[0.04] overflow-hidden">
                     <div className="h-full bg-gold/40" style={{ width: `${(p.sold / maxSold) * 100}%` }} />
                   </div>
                 </div>
@@ -122,7 +122,7 @@ export default async function AnalyticsPage() {
         <div className="glass p-6">
           <h2 className="font-sans text-xs tracking-widest uppercase text-gold/70 mb-5">Sumber Traffic</h2>
           <div className="flex flex-col items-center justify-center h-28 text-center">
-            <p className="font-sans text-sm text-cream/20">Belum ada data traffic</p>
+            <p className="font-sans text-sm text-cream/55">Belum ada data traffic</p>
             <p className="font-sans text-xs text-cream/10 mt-1">
               Hubungkan Google Analytics untuk melacak pengunjung
             </p>

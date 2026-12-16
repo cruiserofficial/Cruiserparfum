@@ -48,11 +48,11 @@ const PAYMENT_ICONS: Record<string, React.ReactNode> = {
 }
 
 const SHIPPING_TYPE_ICONS: Record<string, React.ReactNode> = {
-  'Instan': <Zap size={14} className="text-amber-400" />,
-  'Same Day': <Clock size={14} className="text-emerald-400" />,
-  'Express': <Package size={14} className="text-blue-400" />,
-  'Reguler': <Package size={14} className="text-cream/40" />,
-  'Lainnya': <Package size={14} className="text-cream/40" />,
+  'Instan': <Zap size={14} className="text-amber-600" />,
+  'Same Day': <Clock size={14} className="text-emerald-600" />,
+  'Express': <Package size={14} className="text-blue-600" />,
+  'Reguler': <Package size={14} className="text-cream/55" />,
+  'Lainnya': <Package size={14} className="text-cream/55" />,
 }
 
 interface GroupedRates { [type: string]: ShippingRate[] }
@@ -68,15 +68,15 @@ function FieldLabel({ children, required }: { children: React.ReactNode; require
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null
-  return <p className="font-sans text-[11px] text-red-400 mt-1">{message}</p>
+  return <p className="font-sans text-[11px] text-red-600 mt-1">{message}</p>
 }
 
 function SectionCard({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div className="border border-white/[0.08] bg-white/[0.02]">
-      <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-white/[0.06] bg-white/[0.02]">
-        <span className="text-gold/60">{icon}</span>
-        <span className="font-sans text-xs tracking-[0.2em] uppercase text-cream/50">{title}</span>
+    <div className="card overflow-hidden">
+      <div className="flex items-center gap-3 px-5 py-4 border-b border-cream/[0.06]">
+        <span className="w-8 h-8 rounded-full bg-gold/10 text-gold flex items-center justify-center">{icon}</span>
+        <span className="font-sans text-sm font-medium text-cream">{title}</span>
       </div>
       <div className="p-5 space-y-4">
         {children}
@@ -321,8 +321,9 @@ export default function CheckoutPage() {
       <div className="container max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Header */}
-        <div className="text-center py-6 border-b border-white/[0.06] mb-8">
-          <Link href="/" className="font-display text-2xl tracking-[0.3em] text-gold">CRUISER</Link>
+        <div className="text-center pt-8 pb-6">
+          <h1 className="font-display text-3xl md:text-4xl text-cream">Checkout</h1>
+          <p className="font-sans text-xs text-cream/55 mt-2">Tinggal sedikit lagi — pesananmu segera kami proses.</p>
         </div>
 
         {/* Step indicator */}
@@ -338,19 +339,19 @@ export default function CheckoutPage() {
                   onClick={() => done && setStep(s)}
                   className={`flex items-center gap-2 ${done ? 'cursor-pointer' : 'cursor-default'}`}
                 >
-                  <span className={`w-6 h-6 flex items-center justify-center text-[11px] font-sans font-medium transition-all ${
-                    done ? 'bg-gold text-obsidian' : active ? 'border border-gold text-gold' : 'border border-white/10 text-cream/20'
+                  <span className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-sans font-medium transition-all ${
+                    done ? 'bg-gold text-ink' : active ? 'border border-gold text-gold' : 'border border-cream/10 text-cream/55'
                   }`}>
                     {done ? '✓' : i + 1}
                   </span>
                   <span className={`font-sans text-[11px] tracking-widest uppercase hidden sm:block transition-colors ${
-                    active ? 'text-cream' : done ? 'text-cream/50' : 'text-cream/20'
+                    active ? 'text-cream' : done ? 'text-cream/50' : 'text-cream/55'
                   }`}>
                     {label}
                   </span>
                 </button>
                 {i < STEPS.length - 1 && (
-                  <div className={`w-8 sm:w-16 h-px mx-2 sm:mx-3 transition-colors ${s < step ? 'bg-gold/40' : 'bg-white/10'}`} />
+                  <div className={`w-8 sm:w-16 h-px mx-2 sm:mx-3 transition-colors ${s < step ? 'bg-gold/40' : 'bg-cream/10'}`} />
                 )}
               </div>
             )
@@ -373,19 +374,19 @@ export default function CheckoutPage() {
                       <input
                         {...form.register('recipient')}
                         placeholder="Masukkan nama lengkap penerima"
-                        className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/25 transition-colors"
+                        className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/40 transition-colors"
                       />
                       <FieldError message={form.formState.errors.recipient?.message} />
                     </div>
                     <div>
                       <FieldLabel required>Nomor HP</FieldLabel>
                       <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 font-sans text-sm text-cream/40 select-none">+62</span>
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 font-sans text-sm text-cream/55 select-none">+62</span>
                         <input
                           {...form.register('phone')}
                           placeholder="8xxxxxxxxx"
                           type="tel"
-                          className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-12 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/25 transition-colors"
+                          className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-12 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/40 transition-colors"
                         />
                       </div>
                       <FieldError message={form.formState.errors.phone?.message} />
@@ -398,7 +399,7 @@ export default function CheckoutPage() {
                           {...form.register('email')}
                           placeholder="contoh@email.com"
                           type="email"
-                          className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-10 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/25 transition-colors"
+                          className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-10 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/40 transition-colors"
                         />
                       </div>
                       <FieldError message={form.formState.errors.email?.message} />
@@ -421,12 +422,12 @@ export default function CheckoutPage() {
                               <p className="font-sans text-sm text-cream truncate">
                                 {selectedArea.administrative_division_level_3_name}, {selectedArea.administrative_division_level_2_name}
                               </p>
-                              <p className="font-sans text-xs text-cream/40 truncate">
+                              <p className="font-sans text-xs text-cream/55 truncate">
                                 {selectedArea.administrative_division_level_1_name} · Kode Pos {selectedArea.postal_code}
                               </p>
                             </div>
                           </div>
-                          <button type="button" onClick={clearArea} className="text-cream/30 hover:text-cream transition-colors flex-shrink-0">
+                          <button type="button" onClick={clearArea} className="text-cream/50 hover:text-cream transition-colors flex-shrink-0">
                             <X size={14} />
                           </button>
                         </div>
@@ -441,7 +442,7 @@ export default function CheckoutPage() {
                               onChange={(e) => { setAreaOpen(true); handleAreaSearch(e.target.value) }}
                               onFocus={() => setAreaOpen(true)}
                               placeholder="Ketik nama kecamatan atau kode pos..."
-                              className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/25 transition-colors"
+                              className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/40 transition-colors"
                             />
                             {searchingArea
                               ? <Loader2 size={14} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cream/25 animate-spin" />
@@ -451,15 +452,15 @@ export default function CheckoutPage() {
 
                           {/* Dropdown */}
                           {areaOpen && areaResults.length > 0 && (
-                            <div className="absolute top-full left-0 right-0 z-50 border border-white/10 border-t-0 bg-[#111111] max-h-52 overflow-y-auto shadow-xl">
+                            <div className="absolute top-full left-0 right-0 z-50 border border-cream/10 border-t-0 bg-[#111111] max-h-52 overflow-y-auto shadow-xl">
                               {areaResults.map((area) => (
                                 <button
                                   key={area.id}
                                   type="button"
                                   onClick={() => selectArea(area)}
-                                  className="w-full text-left px-4 py-3 hover:bg-white/[0.05] transition-colors border-b border-white/[0.04] last:border-0 flex items-start gap-3"
+                                  className="w-full text-left px-4 py-3 hover:bg-cream/[0.05] transition-colors border-b border-cream/[0.04] last:border-0 flex items-start gap-3"
                                 >
-                                  <MapPin size={13} className="text-cream/20 mt-0.5 flex-shrink-0" />
+                                  <MapPin size={13} className="text-cream/55 mt-0.5 flex-shrink-0" />
                                   <div>
                                     <p className="font-sans text-sm text-cream leading-tight">
                                       {area.administrative_division_level_3_name}
@@ -474,8 +475,8 @@ export default function CheckoutPage() {
                           )}
 
                           {areaOpen && areaQuery.length >= 3 && !searchingArea && areaResults.length === 0 && (
-                            <div className="absolute top-full left-0 right-0 z-50 border border-white/10 border-t-0 bg-[#111111] px-4 py-4 text-center">
-                              <p className="font-sans text-xs text-cream/30">Tidak ditemukan. Coba kata kunci lain.</p>
+                            <div className="absolute top-full left-0 right-0 z-50 border border-cream/10 border-t-0 bg-[#111111] px-4 py-4 text-center">
+                              <p className="font-sans text-xs text-cream/50">Tidak ditemukan. Coba kata kunci lain.</p>
                             </div>
                           )}
                         </div>
@@ -493,13 +494,13 @@ export default function CheckoutPage() {
                       <div className="grid grid-cols-2 gap-3">
                         <div>
                           <FieldLabel>Kota / Kabupaten</FieldLabel>
-                          <div className="bg-white/[0.02] border border-white/[0.06] px-4 py-3 font-sans text-sm text-cream/50">
+                          <div className="bg-cream/[0.02] border border-cream/[0.06] px-4 py-3 font-sans text-sm text-cream/50">
                             {selectedArea.administrative_division_level_2_name}
                           </div>
                         </div>
                         <div>
                           <FieldLabel>Kode Pos</FieldLabel>
-                          <div className="bg-white/[0.02] border border-white/[0.06] px-4 py-3 font-sans text-sm text-cream/50">
+                          <div className="bg-cream/[0.02] border border-cream/[0.06] px-4 py-3 font-sans text-sm text-cream/50">
                             {selectedArea.postal_code}
                           </div>
                         </div>
@@ -513,7 +514,7 @@ export default function CheckoutPage() {
                         {...form.register('address')}
                         rows={3}
                         placeholder="Nama jalan, nomor rumah, RT/RW, nama gedung / blok / lantai"
-                        className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/25 transition-colors resize-none"
+                        className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/40 transition-colors resize-none"
                       />
                       <FieldError message={form.formState.errors.address?.message} />
                     </div>
@@ -530,7 +531,7 @@ export default function CheckoutPage() {
                             className={`flex items-center gap-1.5 px-3 py-2 border font-sans text-xs transition-all ${
                               addressLabel === id
                                 ? 'border-gold/50 bg-gold/10 text-gold'
-                                : 'border-white/10 text-cream/40 hover:border-white/20 hover:text-cream/60'
+                                : 'border-cream/10 text-cream/55 hover:border-cream/20 hover:text-cream/60'
                             }`}
                           >
                             <Icon size={12} />
@@ -548,7 +549,7 @@ export default function CheckoutPage() {
                       {...form.register('notes')}
                       rows={2}
                       placeholder="Contoh: tolong dibungkus rapi, hadiah untuk orang tersayang"
-                      className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/25 transition-colors resize-none"
+                      className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/40 transition-colors resize-none"
                     />
                   </div>
 
@@ -563,7 +564,7 @@ export default function CheckoutPage() {
                       : <><span>Pilih Pengiriman</span><ChevronRight size={15} /></>
                     }
                   </button>
-                  <Link href="/cart" className="flex items-center justify-center gap-1.5 font-sans text-xs text-cream/30 hover:text-cream/60 transition-colors">
+                  <Link href="/cart" className="flex items-center justify-center gap-1.5 font-sans text-xs text-cream/50 hover:text-cream/60 transition-colors">
                     <ArrowLeft size={12} /> Kembali ke keranjang
                   </Link>
                 </motion.div>
@@ -586,22 +587,22 @@ export default function CheckoutPage() {
                   {isFreeShipping && (
                     <div className="border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 flex items-center gap-2">
                       <span className="text-base">🎉</span>
-                      <p className="font-sans text-sm text-emerald-400">Gratis ongkir untuk pembelian ini!</p>
+                      <p className="font-sans text-sm text-emerald-600">Gratis ongkir untuk pembelian ini!</p>
                     </div>
                   )}
 
                   {rateSource === 'fallback' && (
                     <div className="border border-amber-400/20 bg-amber-400/5 px-4 py-3 flex items-start gap-2.5">
-                      <span className="text-amber-400 mt-0.5">⚠</span>
-                      <p className="font-sans text-xs text-amber-400/80 leading-relaxed">
+                      <span className="text-amber-600 mt-0.5">⚠</span>
+                      <p className="font-sans text-xs text-amber-600/80 leading-relaxed">
                         Menampilkan estimasi ongkir. Ongkir final dikonfirmasi setelah pesanan dibuat.
                       </p>
                     </div>
                   )}
 
                   {Object.keys(shippingRates).length === 0 ? (
-                    <div className="text-center py-12 border border-white/[0.06]">
-                      <Loader2 size={22} className="text-cream/20 animate-spin mx-auto mb-3" />
+                    <div className="text-center py-12 border border-cream/[0.06]">
+                      <Loader2 size={22} className="text-cream/55 animate-spin mx-auto mb-3" />
                       <p className="font-sans text-xs text-cream/25">Mencari kurir terbaik...</p>
                     </div>
                   ) : (
@@ -623,12 +624,12 @@ export default function CheckoutPage() {
                                   type="button"
                                   onClick={() => setSelectedRate(rate)}
                                   className={`w-full text-left px-4 py-3.5 border transition-all ${
-                                    isSelected ? 'border-gold/40 bg-gold/5' : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
+                                    isSelected ? 'border-gold/40 bg-gold/5' : 'border-cream/[0.1] bg-obsidian-3 hover:border-cream/25'
                                   }`}
                                 >
                                   <div className="flex items-center justify-between gap-4">
                                     <div className="flex items-center gap-3">
-                                      <div className={`w-4 h-4 border-2 flex-shrink-0 flex items-center justify-center transition-colors ${isSelected ? 'border-gold' : 'border-white/20'}`}>
+                                      <div className={`w-4 h-4 border-2 flex-shrink-0 flex items-center justify-center transition-colors ${isSelected ? 'border-gold' : 'border-cream/20'}`}>
                                         {isSelected && <div className="w-2 h-2 bg-gold" />}
                                       </div>
                                       <div>
@@ -641,7 +642,7 @@ export default function CheckoutPage() {
                                     </div>
                                     <p className="font-sans text-sm font-medium flex-shrink-0">
                                       {isFreeShipping
-                                        ? <span className="text-emerald-400">Gratis</span>
+                                        ? <span className="text-emerald-600">Gratis</span>
                                         : <span className="text-cream">{formatPrice(rate.price)}</span>
                                       }
                                     </p>
@@ -662,7 +663,7 @@ export default function CheckoutPage() {
                   >
                     Lanjut ke Pembayaran <ChevronRight size={15} />
                   </button>
-                  <button type="button" onClick={() => setStep(1)} className="flex items-center justify-center gap-1.5 w-full font-sans text-xs text-cream/30 hover:text-cream/60 transition-colors">
+                  <button type="button" onClick={() => setStep(1)} className="flex items-center justify-center gap-1.5 w-full font-sans text-xs text-cream/50 hover:text-cream/60 transition-colors">
                     <ArrowLeft size={12} /> Ubah alamat
                   </button>
                 </motion.div>
@@ -680,14 +681,14 @@ export default function CheckoutPage() {
                         type="button"
                         onClick={() => setSelectedPayment(method.id)}
                         className={`w-full text-left px-4 py-4 border transition-all ${
-                          selectedPayment === method.id ? 'border-gold/40 bg-gold/5' : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
+                          selectedPayment === method.id ? 'border-gold/40 bg-gold/5' : 'border-cream/[0.1] bg-obsidian-3 hover:border-cream/25'
                         }`}
                       >
                         <div className="flex items-center gap-4">
-                          <div className={`w-4 h-4 border-2 flex-shrink-0 flex items-center justify-center ${selectedPayment === method.id ? 'border-gold' : 'border-white/20'}`}>
+                          <div className={`w-4 h-4 border-2 flex-shrink-0 flex items-center justify-center ${selectedPayment === method.id ? 'border-gold' : 'border-cream/20'}`}>
                             {selectedPayment === method.id && <div className="w-2 h-2 bg-gold" />}
                           </div>
-                          <span className={selectedPayment === method.id ? 'text-gold' : 'text-cream/40'}>{PAYMENT_ICONS[method.id]}</span>
+                          <span className={selectedPayment === method.id ? 'text-gold' : 'text-cream/55'}>{PAYMENT_ICONS[method.id]}</span>
                           <div>
                             <p className="font-sans text-sm text-cream">{method.name}</p>
                             <p className="font-sans text-xs text-cream/35">{method.description}</p>
@@ -697,9 +698,9 @@ export default function CheckoutPage() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 px-4 py-3 bg-white/[0.02] border border-white/[0.06]">
+                  <div className="flex items-center gap-3 px-4 py-3 bg-cream/[0.02] border border-cream/[0.06]">
                     <Lock size={13} className="text-gold/50 flex-shrink-0" />
-                    <p className="font-sans text-xs text-cream/30">Transaksi dienkripsi SSL 256-bit. Data pribadi kamu aman.</p>
+                    <p className="font-sans text-xs text-cream/50">Transaksi dienkripsi SSL 256-bit. Data pribadi kamu aman.</p>
                   </div>
 
                   <button
@@ -712,7 +713,7 @@ export default function CheckoutPage() {
                       : <><Lock size={14} /> Buat Pesanan · {formatPrice(total)}</>
                     }
                   </button>
-                  <button type="button" onClick={() => setStep(2)} className="flex items-center justify-center gap-1.5 w-full font-sans text-xs text-cream/30 hover:text-cream/60 transition-colors">
+                  <button type="button" onClick={() => setStep(2)} className="flex items-center justify-center gap-1.5 w-full font-sans text-xs text-cream/50 hover:text-cream/60 transition-colors">
                     <ArrowLeft size={12} /> Kembali
                   </button>
                 </motion.div>
@@ -723,29 +724,29 @@ export default function CheckoutPage() {
 
           {/* Right: Ringkasan */}
           <div className="lg:sticky lg:top-24 h-fit space-y-3">
-            <div className="border border-white/[0.08] bg-white/[0.02]">
-              <div className="px-5 py-3.5 border-b border-white/[0.06]">
-                <p className="font-sans text-xs tracking-widest uppercase text-cream/40">Ringkasan Pesanan</p>
+            <div className="card overflow-hidden">
+              <div className="px-5 py-4 border-b border-cream/[0.06]">
+                <p className="font-sans text-sm font-medium text-cream">Ringkasan Pesanan</p>
               </div>
               <div className="p-5 space-y-4">
                 {items.map((item) => (
                   <div key={item.id} className="flex gap-3">
-                    <div className="relative w-14 h-14 bg-obsidian-3 flex-shrink-0">
-                      <Image src={item.imageUrl ?? '/images/placeholder-product.jpg'} alt={item.name} fill className="object-cover" sizes="56px" />
-                      <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-obsidian border border-white/10 text-cream text-[9px] font-sans flex items-center justify-center">
+                    <div className="relative w-14 h-14 rounded-lg overflow-visible bg-obsidian-2 flex-shrink-0">
+                      <Image src={item.imageUrl ?? '/images/placeholder-product.jpg'} alt={item.name} fill className="object-cover rounded-lg" sizes="56px" />
+                      <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-ink text-ivory text-[9px] font-sans flex items-center justify-center">
                         {item.quantity}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-sans text-xs text-cream truncate">{item.name}</p>
-                      <p className="font-sans text-[10px] text-cream/30 mt-0.5">50ml · Extrait De Parfum</p>
+                      <p className="font-sans text-[10px] text-cream/50 mt-0.5">50ml · Extrait De Parfum</p>
                     </div>
                     <p className="font-sans text-sm text-cream flex-shrink-0">{formatPrice(item.price * item.quantity)}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="px-5 pb-5 space-y-2 border-t border-white/[0.06] pt-4">
+              <div className="px-5 pb-5 space-y-2 border-t border-cream/[0.06] pt-4">
                 <div className="flex justify-between font-sans text-sm text-cream/50">
                   <span>Subtotal</span>
                   <span>{formatPrice(subtotal)}</span>
@@ -754,12 +755,12 @@ export default function CheckoutPage() {
                   <span>Ongkir{selectedRate ? ` (${selectedRate.courier_name})` : ''}</span>
                   <span>
                     {isFreeShipping
-                      ? <span className="text-emerald-400">Gratis</span>
+                      ? <span className="text-emerald-600">Gratis</span>
                       : selectedRate ? formatPrice(selectedRate.price) : <span className="text-cream/25">Belum dipilih</span>
                     }
                   </span>
                 </div>
-                <div className="flex justify-between font-display text-lg text-cream pt-3 border-t border-white/[0.06]">
+                <div className="flex justify-between font-display text-lg text-cream pt-3 border-t border-cream/[0.06]">
                   <span>Total</span>
                   <span>{formatPrice(total)}</span>
                 </div>

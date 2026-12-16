@@ -74,13 +74,13 @@ function SearchContent() {
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-5xl mx-auto px-6">
         {/* Header */}
-        <div className="py-12 text-center border-b border-white/[0.06] mb-10">
+        <div className="py-12 text-center border-b border-cream/[0.06] mb-10">
           <p className="font-sans text-xs tracking-[0.4em] uppercase text-gold/60 mb-4">Pencarian</p>
           <h1 className="font-display text-4xl text-cream mb-8">Cari Produk</h1>
 
           {/* Search input */}
           <form onSubmit={handleSubmit} className="relative max-w-lg mx-auto">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cream/30" />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cream/50" />
             <input
               type="text"
               value={input}
@@ -93,7 +93,7 @@ function SearchContent() {
               <button
                 type="button"
                 onClick={() => { setInput(''); router.push('/search') }}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-cream/30 hover:text-cream transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-cream/50 hover:text-cream transition-colors"
               >
                 <X size={14} />
               </button>
@@ -104,7 +104,7 @@ function SearchContent() {
         {/* Results */}
         <div>
           {query && (
-            <p className="font-sans text-xs text-cream/30 tracking-widest uppercase mb-6">
+            <p className="font-sans text-xs text-cream/50 tracking-widest uppercase mb-6">
               {results.length} hasil untuk &ldquo;{query}&rdquo;
             </p>
           )}
@@ -117,8 +117,8 @@ function SearchContent() {
                 animate={{ opacity: 1 }}
                 className="text-center py-20"
               >
-                <p className="font-display text-2xl text-cream/30 mb-4">Tidak ditemukan</p>
-                <p className="font-sans text-sm text-cream/20 mb-8">Coba kata kunci lain seperti "fresh", "vanilla", atau "musk"</p>
+                <p className="font-display text-2xl text-cream/50 mb-4">Tidak ditemukan</p>
+                <p className="font-sans text-sm text-cream/55 mb-8">Coba kata kunci lain seperti "fresh", "vanilla", atau "musk"</p>
                 <Link href="/shop" className="btn-luxury">Lihat Semua Produk</Link>
               </motion.div>
             ) : (
@@ -146,17 +146,17 @@ function SearchContent() {
                       <div className="p-5">
                         <p className="font-sans text-[9px] tracking-[0.4em] uppercase text-gold/50 mb-1">CRUISER</p>
                         <h2 className="font-display text-xl text-cream mb-1">{product.name.toUpperCase()}</h2>
-                        <p className="font-serif italic text-sm text-cream/40 mb-3">&ldquo;{product.tagline}&rdquo;</p>
+                        <p className="font-serif italic text-sm text-cream/55 mb-3">&ldquo;{product.tagline}&rdquo;</p>
                         <div className="flex gap-2 flex-wrap mb-4">
                           {product.dna.map((d) => (
-                            <span key={d} className="font-sans text-[9px] tracking-[0.2em] uppercase border border-white/10 text-cream/40 px-2 py-1">
+                            <span key={d} className="font-sans text-[9px] tracking-[0.2em] uppercase border border-cream/10 text-cream/55 px-2 py-1">
                               {d}
                             </span>
                           ))}
                         </div>
                         <div className="flex items-baseline gap-3">
                           <span className="font-display text-lg text-cream">{formatPrice(product.price)}</span>
-                          <span className="font-sans text-sm text-cream/30 line-through">{formatPrice(product.comparePrice)}</span>
+                          <span className="font-sans text-sm text-cream/50 line-through">{formatPrice(product.comparePrice)}</span>
                         </div>
                       </div>
                     </Link>

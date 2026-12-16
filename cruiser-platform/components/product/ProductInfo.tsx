@@ -80,7 +80,7 @@ export function ProductInfo({ product }: Props) {
       <div className="flex items-center gap-3">
         <p className="font-sans text-xs tracking-[0.4em] uppercase text-gold/60">CRUISER</p>
         {product.isBestseller && (
-          <span className="font-sans text-[9px] tracking-[0.2em] uppercase bg-gold text-obsidian px-3 py-1 font-bold">
+          <span className="font-sans text-[9px] tracking-[0.2em] uppercase bg-gold text-ink px-3 py-1 font-bold">
             Bestseller
           </span>
         )}
@@ -108,7 +108,7 @@ export function ProductInfo({ product }: Props) {
         {product.dna?.map((d) => (
           <span
             key={d}
-            className="font-sans text-[10px] tracking-[0.25em] uppercase border border-white/10 text-cream/50 px-3 py-1.5"
+            className="font-sans text-[10px] tracking-[0.25em] uppercase border border-cream/10 text-cream/50 px-3 py-1.5"
           >
             {d}
           </span>
@@ -138,7 +138,7 @@ export function ProductInfo({ product }: Props) {
       )}
 
       {/* Divider */}
-      <div className="h-px bg-white/[0.06]" />
+      <div className="h-px bg-cream/[0.06]" />
 
       {/* Price */}
       <div className="flex items-baseline gap-4">
@@ -147,7 +147,7 @@ export function ProductInfo({ product }: Props) {
         </span>
         {product.comparePrice && product.comparePrice > product.price && (
           <>
-            <span className="font-serif text-xl text-cream/30 line-through">
+            <span className="font-serif text-xl text-cream/50 line-through">
               {formatPrice(product.comparePrice)}
             </span>
             <span className="font-sans text-xs bg-gold/10 text-gold border border-gold/20 px-2 py-1">
@@ -160,11 +160,11 @@ export function ProductInfo({ product }: Props) {
       {/* Specs */}
       <div className="glass p-4 grid grid-cols-2 gap-4">
         <div>
-          <p className="font-sans text-[10px] tracking-widest uppercase text-cream/30 mb-1">Type</p>
+          <p className="font-sans text-[10px] tracking-widest uppercase text-cream/50 mb-1">Type</p>
           <p className="font-sans text-sm text-cream">{product.concentration}</p>
         </div>
         <div>
-          <p className="font-sans text-[10px] tracking-widest uppercase text-cream/30 mb-1">Volume</p>
+          <p className="font-sans text-[10px] tracking-widest uppercase text-cream/50 mb-1">Volume</p>
           <p className="font-sans text-sm text-cream">{product.volumeMl}ML / {(product.volumeMl * 0.034).toFixed(2)} Fl Oz</p>
         </div>
       </div>
@@ -190,8 +190,8 @@ export function ProductInfo({ product }: Props) {
 
       {/* Quantity */}
       <div className="flex items-center gap-4">
-        <p className="font-sans text-xs tracking-widest uppercase text-cream/40">Qty</p>
-        <div className="flex items-center border border-white/10">
+        <p className="font-sans text-xs tracking-widest uppercase text-cream/55">Qty</p>
+        <div className="flex items-center border border-cream/10">
           <button
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             className="w-10 h-10 flex items-center justify-center text-cream/50 hover:text-cream transition-colors"
@@ -236,14 +236,14 @@ export function ProductInfo({ product }: Props) {
       <div className="flex gap-4">
         <button
           onClick={() => { toggle(product.id); toast.success(isWished ? 'Removed from wishlist' : 'Saved to wishlist') }}
-          className="flex-1 flex items-center justify-center gap-2 py-3 border border-white/10 text-cream/50 hover:text-cream hover:border-white/20 transition-all font-sans text-xs tracking-widest uppercase"
+          className="flex-1 flex items-center justify-center gap-2 py-3 border border-cream/10 text-cream/50 hover:text-cream hover:border-cream/20 transition-all font-sans text-xs tracking-widest uppercase"
         >
-          <Heart size={14} className={isWished ? 'text-red-400 fill-red-400' : ''} />
+          <Heart size={14} className={isWished ? 'text-red-600 fill-red-400' : ''} />
           {isWished ? 'Saved' : 'Wishlist'}
         </button>
         <button
           onClick={handleShare}
-          className="flex-1 flex items-center justify-center gap-2 py-3 border border-white/10 text-cream/50 hover:text-cream hover:border-white/20 transition-all font-sans text-xs tracking-widest uppercase"
+          className="flex-1 flex items-center justify-center gap-2 py-3 border border-cream/10 text-cream/50 hover:text-cream hover:border-cream/20 transition-all font-sans text-xs tracking-widest uppercase"
         >
           <Share2 size={14} />
           Share
@@ -257,7 +257,7 @@ export function ProductInfo({ product }: Props) {
           { icon: Gift, label: 'Free Box' },
           { icon: Truck, label: 'Fast Shipping' },
         ].map(({ icon: Icon, label }) => (
-          <div key={label} className="flex flex-col items-center text-center gap-2 py-3 border border-white/[0.06]">
+          <div key={label} className="flex flex-col items-center text-center gap-2 py-3 border border-cream/[0.06]">
             <Icon size={18} className="text-gold" strokeWidth={1.5} />
             <p className="font-sans text-[10px] tracking-widest uppercase text-cream/50">{label}</p>
           </div>

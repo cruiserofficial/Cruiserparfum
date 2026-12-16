@@ -17,7 +17,7 @@ export function RelatedProducts({ products, currentSlug: _ }: Props) {
   if (!products.length) return null
 
   return (
-    <section ref={ref} className="py-16 border-t border-white/[0.06]">
+    <section ref={ref} className="py-16 border-t border-cream/[0.06]">
       <div className="text-center mb-12">
         <motion.p
           initial={{ opacity: 0, y: 20 }}

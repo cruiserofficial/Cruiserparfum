@@ -22,7 +22,7 @@ export default async function AccountPage() {
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-4xl mx-auto px-6">
         {/* Header */}
-        <div className="flex items-center gap-6 mb-12 pb-8 border-b border-white/[0.06]">
+        <div className="flex items-center gap-6 mb-12 pb-8 border-b border-cream/[0.06]">
           <div className="w-16 h-16 bg-gold/10 border border-gold/20 flex items-center justify-center">
             <span className="font-display text-2xl text-gold">
               {session.user.name?.[0]?.toUpperCase() ?? session.user.email[0].toUpperCase()}
@@ -33,7 +33,7 @@ export default async function AccountPage() {
             <h1 className="font-display text-2xl text-cream">
               {session.user.name ?? 'Cruiser Member'}
             </h1>
-            <p className="font-sans text-sm text-cream/40">{session.user.email}</p>
+            <p className="font-sans text-sm text-cream/55">{session.user.email}</p>
           </div>
         </div>
 
@@ -50,9 +50,9 @@ export default async function AccountPage() {
               </div>
               <div className="flex-1">
                 <p className="font-sans text-sm text-cream group-hover:text-gold transition-colors">{label}</p>
-                <p className="font-sans text-xs text-cream/40">{desc}</p>
+                <p className="font-sans text-xs text-cream/55">{desc}</p>
               </div>
-              <ChevronRight size={14} className="text-cream/20 group-hover:text-gold/60 transition-colors" />
+              <ChevronRight size={14} className="text-cream/55 group-hover:text-gold/60 transition-colors" />
             </Link>
           ))}
         </div>

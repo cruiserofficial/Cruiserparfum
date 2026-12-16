@@ -39,7 +39,7 @@ function FAQItem({ faq, index }: { faq: typeof FAQS[0]; index: number }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="border-b border-white/[0.06]">
+    <div className="border-b border-cream/[0.06]">
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between py-5 text-left group"
@@ -82,7 +82,7 @@ export function FAQ() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            className="label-gold mx-auto w-fit mb-6"
+            className="eyebrow mb-4 justify-center"
           >
             FAQ
           </motion.p>

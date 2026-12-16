@@ -9,11 +9,11 @@ import { useCustomerOrderStore } from '@/features/orders/orderStore'
 import toast from 'react-hot-toast'
 
 const STATUS_CONFIG: Record<string, { label: string; cls: string }> = {
-  pending: { label: 'Menunggu', cls: 'text-cream/40 border-white/10' },
-  processing: { label: 'Diproses', cls: 'text-blue-400 border-blue-400/30 bg-blue-400/5' },
-  shipped: { label: 'Dikirim', cls: 'text-purple-400 border-purple-400/30 bg-purple-400/5' },
+  pending: { label: 'Menunggu', cls: 'text-cream/55 border-cream/10' },
+  processing: { label: 'Diproses', cls: 'text-blue-600 border-blue-400/30 bg-blue-400/5' },
+  shipped: { label: 'Dikirim', cls: 'text-purple-600 border-purple-400/30 bg-purple-400/5' },
   delivered: { label: 'Diterima', cls: 'text-gold border-gold/30 bg-gold/5' },
-  cancelled: { label: 'Dibatalkan', cls: 'text-red-400 border-red-400/30 bg-red-400/5' },
+  cancelled: { label: 'Dibatalkan', cls: 'text-red-600 border-red-400/30 bg-red-400/5' },
 }
 
 interface OrderItem {
@@ -193,7 +193,7 @@ export default function OrdersPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-3xl mx-auto px-6">
-        <Link href="/account" className="flex items-center gap-2 font-sans text-xs text-cream/40 hover:text-cream transition-colors mb-8">
+        <Link href="/account" className="flex items-center gap-2 font-sans text-xs text-cream/55 hover:text-cream transition-colors mb-8">
           <ArrowLeft size={13} /> Kembali ke akun
         </Link>
 
@@ -202,8 +202,8 @@ export default function OrdersPage() {
         {allOrders.length === 0 ? (
           <div className="glass text-center py-16">
             <Package size={40} className="text-cream/10 mx-auto mb-4" />
-            <p className="font-display text-xl text-cream/30 mb-2">Belum ada pesanan</p>
-            <p className="font-sans text-xs text-cream/20 mb-6">Pesanan yang kamu buat akan muncul di sini</p>
+            <p className="font-display text-xl text-cream/50 mb-2">Belum ada pesanan</p>
+            <p className="font-sans text-xs text-cream/55 mb-6">Pesanan yang kamu buat akan muncul di sini</p>
             <Link href="/shop" className="btn-luxury inline-flex">Belanja Sekarang</Link>
           </div>
         ) : (
@@ -213,10 +213,10 @@ export default function OrdersPage() {
               const orderDate = order.createdAt ?? order.date ?? ''
               return (
                 <div key={order.id} className="glass p-5">
-                  <div className="flex items-center justify-between flex-wrap gap-4 mb-4 pb-4 border-b border-white/[0.06]">
+                  <div className="flex items-center justify-between flex-wrap gap-4 mb-4 pb-4 border-b border-cream/[0.06]">
                     <div>
                       <p className="font-sans text-sm text-cream">{order.number}</p>
-                      <p className="font-sans text-xs text-cream/40">{formatDate(orderDate)}</p>
+                      <p className="font-sans text-xs text-cream/55">{formatDate(orderDate)}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <span className={`font-sans text-[9px] tracking-widest uppercase px-2.5 py-1 border ${s.cls}`}>
@@ -230,30 +230,30 @@ export default function OrdersPage() {
                     <div key={i} className="flex justify-between items-center mb-3">
                       <div>
                         <p className="font-sans text-sm text-cream">{item.name} × {item.quantity}</p>
-                        <p className="font-sans text-xs text-cream/40">50ml Extrait De Parfum</p>
+                        <p className="font-sans text-xs text-cream/55">50ml Extrait De Parfum</p>
                       </div>
                       <p className="font-sans text-sm text-cream/70">{formatPrice(item.price * item.quantity)}</p>
                     </div>
                   ))}
 
-                  <div className="mt-3 pt-3 border-t border-white/[0.06] space-y-1">
-                    <p className="font-sans text-[10px] text-cream/30">
+                  <div className="mt-3 pt-3 border-t border-cream/[0.06] space-y-1">
+                    <p className="font-sans text-[10px] text-cream/50">
                       Pengiriman ke: <span className="text-cream/50">{order.city}, {order.province}</span>
                     </p>
                     {order.shippingMethod && (
-                      <p className="font-sans text-[10px] text-cream/30">
+                      <p className="font-sans text-[10px] text-cream/50">
                         Kurir: <span className="text-cream/50">{order.shippingMethod}</span>
                       </p>
                     )}
                   </div>
 
                   {order.trackingNumber ? (
-                    <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between">
+                    <div className="mt-3 pt-3 border-t border-cream/[0.06] flex items-center justify-between">
                       <div>
-                        <p className="font-sans text-xs text-cream/40">
+                        <p className="font-sans text-xs text-cream/55">
                           Kurir: <span className="text-cream/60">{order.courier ?? order.shippingMethod}</span>
                         </p>
-                        <p className="font-sans text-xs text-cream/40 mt-0.5">
+                        <p className="font-sans text-xs text-cream/55 mt-0.5">
                           Resi: <span className="font-mono text-cream/70">{order.trackingNumber}</span>
                         </p>
                       </div>
@@ -268,7 +268,7 @@ export default function OrdersPage() {
                       </a>
                     </div>
                   ) : (
-                    <div className="mt-3 pt-3 border-t border-white/[0.06]">
+                    <div className="mt-3 pt-3 border-t border-cream/[0.06]">
                       <p className="font-sans text-[10px] text-cream/25 italic">
                         Nomor resi belum tersedia — akan kami update segera setelah paket dikirim
                       </p>
@@ -277,8 +277,8 @@ export default function OrdersPage() {
 
                   {/* Bank transfer — upload proof */}
                   {order.paymentMethod === 'bank_transfer' && !order.paymentProofUrl && (
-                    <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                      <p className="font-sans text-[11px] text-amber-400/80">Belum bayar? Kirim bukti transfer di sini</p>
+                    <div className="mt-3 pt-3 border-t border-cream/[0.06] flex items-center justify-between gap-3">
+                      <p className="font-sans text-[11px] text-amber-600/80">Belum bayar? Kirim bukti transfer di sini</p>
                       <button
                         onClick={() => triggerProofUpload(order.number)}
                         disabled={uploadingProof === order.number}
@@ -290,15 +290,15 @@ export default function OrdersPage() {
                     </div>
                   )}
                   {order.paymentMethod === 'bank_transfer' && order.paymentProofUrl && (
-                    <p className="mt-3 pt-3 border-t border-white/[0.06] font-sans text-[11px] text-emerald-400/80">
+                    <p className="mt-3 pt-3 border-t border-cream/[0.06] font-sans text-[11px] text-emerald-600/80">
                       ✓ Bukti transfer terkirim, menunggu konfirmasi admin
                     </p>
                   )}
 
                   {/* Confirm received */}
                   {order.status === 'shipped' && !order.customerConfirmedAt && (
-                    <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                      <p className="font-sans text-[11px] text-cream/40">Sudah terima paketnya?</p>
+                    <div className="mt-3 pt-3 border-t border-cream/[0.06] flex items-center justify-between gap-3">
+                      <p className="font-sans text-[11px] text-cream/55">Sudah terima paketnya?</p>
                       <button
                         onClick={() => handleConfirmReceived(order.number)}
                         disabled={confirming === order.number}
@@ -312,16 +312,16 @@ export default function OrdersPage() {
 
                   {/* Write a review — only after customer confirmed receipt */}
                   {order.customerConfirmedAt && (
-                    <div className="mt-3 pt-3 border-t border-white/[0.06] space-y-2">
+                    <div className="mt-3 pt-3 border-t border-cream/[0.06] space-y-2">
                       {order.items.filter((item) => item.productId).map((item) => {
                         const key = `${order.number}:${item.productId}`
                         const alreadyReviewed = reviewSubmitted.has(key)
                         return (
                           <div key={key}>
                             {alreadyReviewed ? (
-                              <p className="font-sans text-[11px] text-emerald-400/70">✓ Review untuk {item.name} terkirim</p>
+                              <p className="font-sans text-[11px] text-emerald-600/70">✓ Review untuk {item.name} terkirim</p>
                             ) : reviewOpenKey === key ? (
-                              <div className="bg-white/[0.03] border border-white/[0.06] p-3 space-y-2">
+                              <div className="bg-cream/[0.03] border border-cream/[0.06] p-3 space-y-2">
                                 <p className="font-sans text-xs text-cream/60">Review untuk {item.name}</p>
                                 <div className="flex gap-1">
                                   {[1, 2, 3, 4, 5].map((r) => (
@@ -334,19 +334,19 @@ export default function OrdersPage() {
                                   value={reviewTitle}
                                   onChange={(e) => setReviewTitle(e.target.value)}
                                   placeholder="Judul review (opsional)"
-                                  className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 font-sans text-xs text-cream placeholder:text-cream/20"
+                                  className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-3 py-2 font-sans text-xs text-cream placeholder:text-cream/55"
                                 />
                                 <textarea
                                   value={reviewBody}
                                   onChange={(e) => setReviewBody(e.target.value)}
                                   rows={3}
                                   placeholder="Ceritakan pengalaman kamu..."
-                                  className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 font-sans text-xs text-cream placeholder:text-cream/20 resize-none"
+                                  className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-3 py-2 font-sans text-xs text-cream placeholder:text-cream/55 resize-none"
                                 />
                                 <div className="flex gap-2">
                                   <button
                                     onClick={() => setReviewOpenKey(null)}
-                                    className="flex-1 py-2 border border-white/10 text-cream/40 hover:text-cream font-sans text-xs"
+                                    className="flex-1 py-2 border border-cream/10 text-cream/55 hover:text-cream font-sans text-xs"
                                   >
                                     Batal
                                   </button>

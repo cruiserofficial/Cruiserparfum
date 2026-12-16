@@ -76,7 +76,7 @@ export function ShopClient({ products: allProducts }: Props) {
       <div className="flex flex-col sm:flex-row gap-4 mb-8">
         {/* Search */}
         <div className="relative flex-1 max-w-sm">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-cream/30" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-cream/50" />
           <input
             type="text"
             value={search}
@@ -107,7 +107,7 @@ export function ShopClient({ products: allProducts }: Props) {
           <SlidersHorizontal size={15} />
           <span>Filter</span>
           {selectedDna.length > 0 && (
-            <span className="w-5 h-5 bg-gold text-obsidian text-[10px] font-bold rounded-full flex items-center justify-center">
+            <span className="w-5 h-5 bg-gold text-ink text-[10px] font-bold rounded-full flex items-center justify-center">
               {selectedDna.length}
             </span>
           )}
@@ -131,7 +131,7 @@ export function ShopClient({ products: allProducts }: Props) {
                 {selectedDna.length > 0 && (
                   <button
                     onClick={() => setSelectedDna([])}
-                    className="font-sans text-xs text-cream/40 hover:text-cream flex items-center gap-1"
+                    className="font-sans text-xs text-cream/55 hover:text-cream flex items-center gap-1"
                   >
                     <X size={12} /> Clear
                   </button>
@@ -144,8 +144,8 @@ export function ShopClient({ products: allProducts }: Props) {
                     onClick={() => toggleDna(dna)}
                     className={`font-sans text-xs tracking-widest uppercase px-4 py-2 border transition-all duration-300 ${
                       selectedDna.includes(dna)
-                        ? 'bg-gold text-obsidian border-gold'
-                        : 'border-white/10 text-cream/50 hover:border-gold/40 hover:text-cream'
+                        ? 'bg-gold text-ink border-gold'
+                        : 'border-cream/10 text-cream/50 hover:border-gold/40 hover:text-cream'
                     }`}
                   >
                     {dna}
@@ -159,7 +159,7 @@ export function ShopClient({ products: allProducts }: Props) {
 
       {/* Results count */}
       <div className="flex items-center justify-between mb-6">
-        <p className="font-sans text-xs text-cream/40">
+        <p className="font-sans text-xs text-cream/55">
           {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
         </p>
       </div>
@@ -167,7 +167,7 @@ export function ShopClient({ products: allProducts }: Props) {
       {/* Product grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-24">
-          <p className="font-display text-2xl text-cream/30 mb-4">No products found</p>
+          <p className="font-display text-2xl text-cream/50 mb-4">No products found</p>
           <button onClick={() => { setSearch(''); setSelectedDna([]) }} className="btn-luxury-outline">
             Clear Filters
           </button>

@@ -53,7 +53,7 @@ export function PopupBanner() {
       >
         <button
           onClick={dismiss}
-          className="absolute -top-3 -right-3 w-8 h-8 bg-obsidian border border-white/20 rounded-full flex items-center justify-center text-cream/60 hover:text-cream hover:border-gold/40 transition-colors z-10"
+          className="absolute -top-3 -right-3 w-8 h-8 bg-obsidian border border-cream/20 rounded-full flex items-center justify-center text-cream/60 hover:text-cream hover:border-gold/40 transition-colors z-10"
           aria-label="Tutup"
         >
           <X size={16} />

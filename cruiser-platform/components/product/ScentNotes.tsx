@@ -28,7 +28,7 @@ export function ScentNotes({ notes, accent }: Props) {
   if (notes.length === 0) return null
 
   return (
-    <section ref={ref} className="py-16 border-t border-white/[0.06]">
+    <section ref={ref} className="py-16 border-t border-cream/[0.06]">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <motion.p
@@ -62,14 +62,14 @@ export function ScentNotes({ notes, accent }: Props) {
                 transition={{ delay: groupIndex * 0.15 }}
                 className="glass p-6"
               >
-                <div className="mb-4 pb-4 border-b border-white/[0.06]">
+                <div className="mb-4 pb-4 border-b border-cream/[0.06]">
                   <p
                     className="font-sans text-xs tracking-[0.3em] uppercase mb-1"
                     style={{ color: accent ?? '#C9A84C' }}
                   >
                     {info.label}
                   </p>
-                  <p className="font-serif text-xs text-cream/40">{info.desc}</p>
+                  <p className="font-serif text-xs text-cream/55">{info.desc}</p>
                 </div>
                 <div className="space-y-3">
                   {group.map((note, ni) => (

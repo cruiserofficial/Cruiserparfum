@@ -44,9 +44,9 @@ export function Footer() {
   if (pathname.startsWith('/admin')) return null
 
   return (
-    <footer className="bg-obsidian-2 border-t border-white/[0.06] mt-24">
+    <footer className="dark-section bg-obsidian-2 border-t border-cream/[0.06]">
       {/* CTA Band */}
-      <div className="border-b border-white/[0.06] py-16 text-center">
+      <div className="border-b border-cream/[0.06] py-16 text-center">
         <div className="ornament mb-8">
           <span className="text-gold text-xs">◆</span>
         </div>
@@ -85,7 +85,7 @@ export function Footer() {
             <p className="font-serif italic text-cream/50 text-sm mb-6">
               &ldquo;Luxury in Every Note.&rdquo;
             </p>
-            <p className="font-sans text-xs text-cream/40 leading-relaxed mb-6">
+            <p className="font-sans text-xs text-cream/55 leading-relaxed mb-6">
               Extrait De Parfum premium Indonesia. Crafted with the world&rsquo;s finest ingredients.
               Est. 2026.
             </p>
@@ -94,14 +94,14 @@ export function Footer() {
                 href={SITE.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 border border-white/10 flex items-center justify-center text-cream/40 hover:text-gold hover:border-gold/40 transition-all duration-300"
+                className="w-9 h-9 border border-cream/10 flex items-center justify-center text-cream/55 hover:text-gold hover:border-gold/40 transition-all duration-300"
                 aria-label="Instagram"
               >
                 <Instagram size={15} />
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="w-9 h-9 border border-white/10 flex items-center justify-center text-cream/40 hover:text-gold hover:border-gold/40 transition-all duration-300"
+                className="w-9 h-9 border border-cream/10 flex items-center justify-center text-cream/55 hover:text-gold hover:border-gold/40 transition-all duration-300"
                 aria-label="Email"
               >
                 <Mail size={15} />
@@ -110,7 +110,7 @@ export function Footer() {
                 href={SITE.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 border border-white/10 flex items-center justify-center text-cream/40 hover:text-gold hover:border-gold/40 transition-all duration-300"
+                className="w-9 h-9 border border-cream/10 flex items-center justify-center text-cream/55 hover:text-gold hover:border-gold/40 transition-all duration-300"
                 aria-label="WhatsApp"
               >
                 <MessageCircle size={15} />
@@ -163,7 +163,7 @@ export function Footer() {
             </h4>
             <div className="space-y-4 font-sans text-xs text-cream/50">
               <div>
-                <p className="text-cream/30 mb-1">Instagram</p>
+                <p className="text-cream/50 mb-1">Instagram</p>
                 <a
                   href={SITE.instagram}
                   target="_blank"
@@ -174,13 +174,13 @@ export function Footer() {
                 </a>
               </div>
               <div>
-                <p className="text-cream/30 mb-1">Email</p>
+                <p className="text-cream/50 mb-1">Email</p>
                 <a href={`mailto:${SITE.email}`} className="hover:text-cream transition-colors">
                   {SITE.email}
                 </a>
               </div>
               <div>
-                <p className="text-cream/30 mb-1">WhatsApp</p>
+                <p className="text-cream/50 mb-1">WhatsApp</p>
                 <a
                   href={SITE.whatsapp}
                   target="_blank"
@@ -191,7 +191,7 @@ export function Footer() {
                 </a>
               </div>
               <div className="pt-2">
-                <p className="text-cream/30 mb-1">Also available at</p>
+                <p className="text-cream/50 mb-1">Also available at</p>
                 <a
                   href={shopeeUrl}
                   target="_blank"
@@ -207,9 +207,9 @@ export function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/[0.06] py-6">
+      <div className="border-t border-cream/[0.06] py-6">
         <div className="container max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-sans text-xs text-cream/30">
+          <p className="font-sans text-xs text-cream/50">
             &copy; 2026 CRUISER. All rights reserved.
           </p>
           <div className="flex gap-6">
@@ -217,13 +217,13 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-sans text-xs text-cream/30 hover:text-cream/60 transition-colors duration-300"
+                className="font-sans text-xs text-cream/50 hover:text-cream/60 transition-colors duration-300"
               >
                 {link.label}
               </Link>
             ))}
           </div>
-          <p className="font-sans text-xs text-cream/20">
+          <p className="font-sans text-xs text-cream/55">
             Luxury in Every Note. ◆ est. 2026
           </p>
         </div>

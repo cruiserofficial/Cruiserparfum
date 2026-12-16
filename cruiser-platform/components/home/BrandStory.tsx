@@ -41,7 +41,7 @@ export function BrandStory() {
               initial={{ opacity: 0, x: -30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="label-gold w-fit mb-8"
+              className="eyebrow mb-6"
             >
               Our Story
             </motion.p>
@@ -110,7 +110,7 @@ export function BrandStory() {
             transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="relative"
           >
-            <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-card-hover">
               <Image
                 src="/images/eternity-packaging.png"
                 alt="Botol dan kemasan CRUISER Eternity"
@@ -118,18 +118,17 @@ export function BrandStory() {
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/40 to-transparent" />
             </div>
 
             {/* Badge */}
-            <div className="absolute -bottom-6 -left-6 w-28 h-28 glass-gold flex flex-col items-center justify-center">
+            <div className="dark-section absolute -bottom-6 -left-6 w-28 h-28 rounded-2xl bg-ink shadow-card-hover flex flex-col items-center justify-center">
               <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-gold/60">est.</span>
               <span className="font-display text-3xl text-gold leading-none">2026</span>
               <span className="font-sans text-[9px] tracking-[0.3em] uppercase text-gold/60">CRUISER</span>
             </div>
 
             {/* Decorative border */}
-            <div className="absolute -top-4 -right-4 w-full h-full border border-gold/15 pointer-events-none" />
+            <div className="absolute -top-4 -right-4 w-full h-full rounded-3xl border border-gold/30 pointer-events-none -z-10" />
           </motion.div>
         </div>
       </div>

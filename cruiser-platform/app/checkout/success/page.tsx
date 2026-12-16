@@ -127,7 +127,7 @@ function SuccessContent() {
       <div className="container max-w-2xl mx-auto px-4 sm:px-6 py-8">
 
         {/* CRUISER Logo */}
-        <div className="text-center mb-8 pb-6 border-b border-white/[0.06]">
+        <div className="text-center mb-8 pb-6 border-b border-cream/[0.06]">
           <Link href="/" className="font-display text-2xl tracking-[0.3em] text-gold">CRUISER</Link>
         </div>
 
@@ -149,19 +149,19 @@ function SuccessContent() {
             <p className="font-display text-2xl text-gold tracking-wider">{orderNumber}</p>
             <button
               onClick={copyOrderNumber}
-              className="text-cream/30 hover:text-gold transition-colors"
+              className="text-cream/50 hover:text-gold transition-colors"
               title="Salin nomor pesanan"
             >
               <Copy size={15} />
             </button>
           </div>
-          <p className="font-sans text-[10px] text-cream/30 mt-2">Simpan nomor ini untuk melacak pesanan kamu</p>
+          <p className="font-sans text-[10px] text-cream/50 mt-2">Simpan nomor ini untuk melacak pesanan kamu</p>
         </div>
 
         {/* Total to pay */}
         {method !== 'midtrans' && (
-          <div className="border border-white/[0.08] bg-white/[0.02] p-5 mb-6 text-center">
-            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/40 mb-2">Total yang Harus Dibayar</p>
+          <div className="border border-cream/[0.08] bg-cream/[0.02] p-5 mb-6 text-center">
+            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/55 mb-2">Total yang Harus Dibayar</p>
             <p className="font-display text-3xl text-cream">
               {orderTotal !== null ? formatPrice(orderTotal) : '...'}
             </p>
@@ -170,7 +170,7 @@ function SuccessContent() {
 
         {/* Payment Instructions */}
         {method !== 'midtrans' && (
-          <div className="border border-white/[0.08] bg-white/[0.02] p-5 mb-6">
+          <div className="border border-cream/[0.08] bg-cream/[0.02] p-5 mb-6">
             <div className="flex items-center gap-2.5 mb-4">
               <span className="text-gold/60">💳</span>
               <h2 className="font-sans text-xs tracking-widest uppercase text-cream/50">{instructions.title}</h2>
@@ -190,22 +190,22 @@ function SuccessContent() {
 
         {/* Bank accounts + upload proof */}
         {method === 'bank_transfer' && (
-          <div className="border border-white/[0.08] bg-white/[0.02] p-5 mb-6">
+          <div className="border border-cream/[0.08] bg-cream/[0.02] p-5 mb-6">
             <h2 className="font-sans text-xs tracking-widest uppercase text-cream/50 mb-4">Rekening Tujuan Transfer</h2>
             {bankAccounts.length === 0 ? (
-              <p className="font-sans text-xs text-cream/30">Belum ada rekening terdaftar. Hubungi kami via WhatsApp.</p>
+              <p className="font-sans text-xs text-cream/50">Belum ada rekening terdaftar. Hubungi kami via WhatsApp.</p>
             ) : (
               <div className="space-y-3 mb-5">
                 {bankAccounts.map((acc) => (
-                  <div key={acc.id} className="flex items-center justify-between bg-white/[0.03] border border-white/[0.06] px-4 py-3">
+                  <div key={acc.id} className="flex items-center justify-between bg-cream/[0.03] border border-cream/[0.06] px-4 py-3">
                     <div>
                       <p className="font-sans text-sm text-cream">{acc.bankName}</p>
                       <p className="font-mono text-sm text-gold/80">{acc.accountNumber}</p>
-                      <p className="font-sans text-xs text-cream/40">a.n. {acc.accountName}</p>
+                      <p className="font-sans text-xs text-cream/55">a.n. {acc.accountName}</p>
                     </div>
                     <button
                       onClick={() => copyAccountNumber(acc.accountNumber)}
-                      className="text-cream/30 hover:text-gold transition-colors"
+                      className="text-cream/50 hover:text-gold transition-colors"
                       title="Salin nomor rekening"
                     >
                       <Copy size={15} />
@@ -216,7 +216,7 @@ function SuccessContent() {
             )}
 
             {proofUploaded ? (
-              <p className="font-sans text-xs text-emerald-400/80 text-center">✓ Bukti transfer terkirim, menunggu konfirmasi admin</p>
+              <p className="font-sans text-xs text-emerald-600/80 text-center">✓ Bukti transfer terkirim, menunggu konfirmasi admin</p>
             ) : (
               <button
                 onClick={() => fileInputRef.current?.click()}
@@ -252,21 +252,21 @@ function SuccessContent() {
         <div className="grid grid-cols-2 gap-3">
           <Link
             href="/account/orders"
-            className="flex items-center justify-center gap-2 border border-white/10 hover:border-gold/30 transition-colors py-3 font-sans text-xs text-cream/60 hover:text-gold"
+            className="flex items-center justify-center gap-2 border border-cream/10 hover:border-gold/30 transition-colors py-3 font-sans text-xs text-cream/60 hover:text-gold"
           >
             <Package size={13} />
             Lacak Pesanan
           </Link>
           <Link
             href="/shop"
-            className="flex items-center justify-center gap-2 border border-white/10 hover:border-gold/30 transition-colors py-3 font-sans text-xs text-cream/60 hover:text-gold"
+            className="flex items-center justify-center gap-2 border border-cream/10 hover:border-gold/30 transition-colors py-3 font-sans text-xs text-cream/60 hover:text-gold"
           >
             Lanjut Belanja
             <ArrowRight size={13} />
           </Link>
         </div>
 
-        <p className="text-center font-sans text-[10px] text-cream/20 mt-8">
+        <p className="text-center font-sans text-[10px] text-cream/55 mt-8">
           Ada pertanyaan? Hubungi kami di{' '}
           <a href={`mailto:${SITE.email}`} className="text-gold/40 hover:text-gold/60 transition-colors">
             {SITE.email}
@@ -281,7 +281,7 @@ export default function CheckoutSuccessPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <div className="font-display text-cream/20">Memuat...</div>
+        <div className="font-display text-cream/55">Memuat...</div>
       </div>
     }>
       <SuccessContent />

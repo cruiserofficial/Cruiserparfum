@@ -50,7 +50,7 @@ function LoginForm() {
   return (
     <div className="min-h-screen flex">
       {/* Left visual */}
-      <div className="hidden lg:block flex-1 relative overflow-hidden">
+      <div className="dark-section hidden lg:block flex-1 relative overflow-hidden">
         <Image src="/images/hero-banner.png" alt="CRUISER" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian/20 to-obsidian/60" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-12">
@@ -71,7 +71,7 @@ function LoginForm() {
           {/* Logo */}
           <div className="text-center mb-10">
             <Link href="/" className="font-display text-3xl tracking-[0.3em] text-gold">CRUISER</Link>
-            <p className="font-sans text-xs tracking-widest uppercase text-cream/30 mt-2">Masuk ke akun kamu</p>
+            <p className="font-sans text-xs tracking-widest uppercase text-cream/50 mt-2">Masuk ke akun kamu</p>
           </div>
 
           <div className="space-y-4">
@@ -79,23 +79,23 @@ function LoginForm() {
             <button
               type="button"
               onClick={handleGoogleSignIn}
-              className="w-full flex items-center justify-center gap-3 py-3.5 border border-white/10 text-cream/70 hover:text-cream hover:border-white/20 transition-all font-sans text-sm"
+              className="w-full flex items-center justify-center gap-3 py-3.5 rounded-full bg-obsidian-3 border border-cream/15 shadow-card text-cream/80 hover:text-cream hover:border-cream/20 transition-all font-sans text-sm"
             >
               <Chrome size={17} />
               Masuk dengan Google
             </button>
 
             <div className="flex items-center gap-4">
-              <div className="flex-1 h-px bg-white/10" />
-              <span className="font-sans text-xs text-cream/20">atau</span>
-              <div className="flex-1 h-px bg-white/10" />
+              <div className="flex-1 h-px bg-cream/10" />
+              <span className="font-sans text-xs text-cream/55">atau</span>
+              <div className="flex-1 h-px bg-cream/10" />
             </div>
 
             {/* Email + Password form */}
             <form onSubmit={handleSubmit} className="space-y-3">
               {/* Email */}
               <div>
-                <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">
+                <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">
                   Email
                 </label>
                 <div className="relative">
@@ -107,7 +107,7 @@ function LoginForm() {
                     required
                     placeholder="contoh@email.com"
                     autoComplete="email"
-                    className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                    className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                   />
                 </div>
               </div>
@@ -115,7 +115,7 @@ function LoginForm() {
               {/* Password */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40">
+                  <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55">
                     Password
                   </label>
                 </div>
@@ -128,7 +128,7 @@ function LoginForm() {
                     required
                     placeholder="Password kamu"
                     autoComplete="current-password"
-                    className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-10 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                    className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-10 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                   />
                   <button
                     type="button"
@@ -153,7 +153,7 @@ function LoginForm() {
               </button>
             </form>
 
-            <p className="text-center font-sans text-xs text-cream/30 pt-2">
+            <p className="text-center font-sans text-xs text-cream/50 pt-2">
               Belum punya akun?{' '}
               <Link href="/register" className="text-gold/70 hover:text-gold transition-colors">
                 Daftar sekarang

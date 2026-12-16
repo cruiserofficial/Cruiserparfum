@@ -53,10 +53,10 @@ export function ProductReviews({ productId }: Props) {
 
   if (loaded && reviews.length === 0) {
     return (
-      <section ref={ref} className="py-16 border-t border-white/[0.06]">
+      <section ref={ref} className="py-16 border-t border-cream/[0.06]">
         <div className="max-w-4xl mx-auto text-center">
           <p className="label-gold mx-auto w-fit mb-6">Reviews</p>
-          <p className="font-serif text-cream/40 text-sm">
+          <p className="font-serif text-cream/55 text-sm">
             Belum ada review untuk produk ini. Sudah beli? Tulis review dari{' '}
             <Link href="/account/orders" className="text-gold/70 hover:text-gold underline">Pesanan Saya</Link>.
           </p>
@@ -68,7 +68,7 @@ export function ProductReviews({ productId }: Props) {
   if (reviews.length === 0) return null
 
   return (
-    <section ref={ref} className="py-16 border-t border-white/[0.06]">
+    <section ref={ref} className="py-16 border-t border-cream/[0.06]">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-start justify-between mb-12 flex-wrap gap-6">
           <div>
@@ -83,7 +83,7 @@ export function ProductReviews({ productId }: Props) {
               <span className="font-display text-5xl text-cream">{avgRating}</span>
               <div>
                 <StarRating rating={Math.round(avgRating)} size={18} />
-                <p className="font-sans text-xs text-cream/40 mt-1">
+                <p className="font-sans text-xs text-cream/55 mt-1">
                   {reviews.length} verified review{reviews.length > 1 ? 's' : ''}
                 </p>
               </div>
@@ -115,7 +115,7 @@ export function ProductReviews({ productId }: Props) {
                   </div>
                   <StarRating rating={review.rating} />
                 </div>
-                <p className="font-sans text-xs text-cream/30">
+                <p className="font-sans text-xs text-cream/50">
                   {new Date(review.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
               </div>

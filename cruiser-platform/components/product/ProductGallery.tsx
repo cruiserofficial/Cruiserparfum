@@ -81,7 +81,7 @@ export function ProductGallery({ images, product }: Props) {
                 className={`relative aspect-square overflow-hidden transition-all duration-300 ${
                   i === activeIndex
                     ? 'border border-gold/60 opacity-100'
-                    : 'border border-white/10 opacity-50 hover:opacity-80'
+                    : 'border border-cream/10 opacity-50 hover:opacity-80'
                 }`}
               >
                 <Image
@@ -116,7 +116,7 @@ export function ProductGallery({ images, product }: Props) {
                 sizes="80vw"
               />
             </div>
-            <p className="absolute bottom-6 font-sans text-xs text-cream/30 tracking-widest uppercase">
+            <p className="absolute bottom-6 font-sans text-xs text-cream/50 tracking-widest uppercase">
               Click to close
             </p>
           </motion.div>

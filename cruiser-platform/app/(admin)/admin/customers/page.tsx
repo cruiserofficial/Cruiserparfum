@@ -34,14 +34,14 @@ export default async function CustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl text-cream">Customers</h1>
-        <p className="font-sans text-xs text-cream/40 mt-1">Data pelanggan yang terdaftar</p>
+        <h1 className="font-display text-3xl text-cream">Pelanggan</h1>
+        <p className="font-sans text-xs text-cream/55 mt-1">Data pelanggan yang terdaftar</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map(({ label, value }) => (
           <div key={label} className="glass p-4">
-            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/40 mb-1">{label}</p>
+            <p className="font-sans text-[10px] tracking-widest uppercase text-cream/55 mb-1">{label}</p>
             <p className="font-display text-xl text-cream">{value}</p>
           </div>
         ))}
@@ -51,8 +51,8 @@ export default async function CustomersPage() {
         {customerList.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <Users size={40} className="text-cream/10 mb-4" />
-            <p className="font-sans text-sm text-cream/30">Belum ada pelanggan terdaftar</p>
-            <p className="font-sans text-xs text-cream/20 mt-2 max-w-xs">
+            <p className="font-sans text-sm text-cream/50">Belum ada pelanggan terdaftar</p>
+            <p className="font-sans text-xs text-cream/55 mt-2 max-w-xs">
               Data pelanggan akan muncul di sini saat ada yang mendaftar atau melakukan pembelian
             </p>
           </div>
@@ -60,27 +60,27 @@ export default async function CustomersPage() {
           <div className="overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-white/[0.06]">
+                <tr className="border-b border-cream/[0.06]">
                   {['Nama', 'Email', 'Role', 'Bergabung'].map((h) => (
-                    <th key={h} className="text-left py-3 px-4 font-sans text-[9px] tracking-widest uppercase text-cream/30">{h}</th>
+                    <th key={h} className="text-left py-3 px-4 font-sans text-[9px] tracking-widest uppercase text-cream/50">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {customerList.map((customer) => (
-                  <tr key={customer.id} className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors">
+                  <tr key={customer.id} className="border-b border-cream/[0.04] hover:bg-cream/[0.02] transition-colors">
                     <td className="py-3 px-4 font-sans text-sm text-cream">{customer.name}</td>
                     <td className="py-3 px-4 font-sans text-xs text-cream/60">{customer.email}</td>
                     <td className="py-3 px-4">
                       <span className={`font-sans text-[9px] tracking-widest uppercase px-2 py-0.5 border ${
                         customer.role === 'admin'
                           ? 'text-gold border-gold/30 bg-gold/5'
-                          : 'text-cream/40 border-white/10'
+                          : 'text-cream/55 border-cream/10'
                       }`}>
                         {customer.role}
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-sans text-xs text-cream/40">{formatDate(customer.createdAt)}</td>
+                    <td className="py-3 px-4 font-sans text-xs text-cream/55">{formatDate(customer.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>

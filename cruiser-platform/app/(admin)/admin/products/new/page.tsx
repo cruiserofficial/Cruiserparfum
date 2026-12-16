@@ -112,19 +112,19 @@ export default function NewProductPage() {
     update('scentNotes', form.scentNotes.filter((_, idx) => idx !== i))
   }
 
-  const NOTE_COLOR = { top: 'text-emerald-400', heart: 'text-pink-400', base: 'text-amber-400' }
+  const NOTE_COLOR = { top: 'text-emerald-600', heart: 'text-pink-400', base: 'text-amber-600' }
 
   return (
     <div className="space-y-6 max-w-2xl">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/admin/products" className="text-cream/30 hover:text-cream transition-colors">
+          <Link href="/admin/products" className="text-cream/50 hover:text-cream transition-colors">
             <ArrowLeft size={18} />
           </Link>
           <div>
             <h1 className="font-display text-2xl text-cream">Produk Baru</h1>
-            <p className="font-sans text-xs text-cream/40">Tambah produk ke katalog CRUISER</p>
+            <p className="font-sans text-xs text-cream/55">Tambah produk ke katalog CRUISER</p>
           </div>
         </div>
         <button
@@ -141,7 +141,7 @@ export default function NewProductPage() {
         <h2 className="font-sans text-[10px] tracking-widest uppercase text-gold/70">Informasi Dasar</h2>
         <div className="grid grid-cols-2 gap-4">
           <div className="col-span-2">
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Nama Produk *</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Nama Produk *</label>
             <input
               type="text"
               value={form.name}
@@ -155,7 +155,7 @@ export default function NewProductPage() {
             />
           </div>
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Slug (URL)</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Slug (URL)</label>
             <input
               type="text"
               value={form.slug}
@@ -163,10 +163,10 @@ export default function NewProductPage() {
               placeholder="aurora"
               className="input-luxury w-full text-sm font-mono"
             />
-            <p className="font-sans text-[9px] text-cream/20 mt-1">/products/{form.slug || 'nama-produk'}</p>
+            <p className="font-sans text-[9px] text-cream/55 mt-1">/products/{form.slug || 'nama-produk'}</p>
           </div>
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">SKU</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">SKU</label>
             <input
               type="text"
               value={form.sku}
@@ -176,15 +176,15 @@ export default function NewProductPage() {
             />
           </div>
           <div className="col-span-2">
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Tagline</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Tagline</label>
             <input type="text" value={form.tagline} onChange={(e) => update('tagline', e.target.value)} placeholder="mis. Beauty in Bloom." className="input-luxury w-full text-sm" />
           </div>
           <div className="col-span-2">
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Deskripsi</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Deskripsi</label>
             <textarea rows={3} value={form.description} onChange={(e) => update('description', e.target.value)} placeholder="Deskripsi aroma..." className="input-luxury w-full text-sm resize-none" />
           </div>
           <div className="col-span-2">
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Story (English)</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Story (English)</label>
             <textarea rows={3} value={form.story} onChange={(e) => update('story', e.target.value)} placeholder="The story behind this fragrance..." className="input-luxury w-full text-sm resize-none" />
           </div>
         </div>
@@ -195,23 +195,23 @@ export default function NewProductPage() {
         <h2 className="font-sans text-[10px] tracking-widest uppercase text-gold/70">Harga & Stok</h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Harga Jual (Rp) *</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Harga Jual (Rp) *</label>
             <input type="number" value={form.price} onChange={(e) => update('price', Number(e.target.value))} className="input-luxury w-full text-sm" />
           </div>
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Harga Coret (Rp)</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Harga Coret (Rp)</label>
             <input type="number" value={form.comparePrice} onChange={(e) => update('comparePrice', Number(e.target.value))} className="input-luxury w-full text-sm" />
           </div>
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Stok *</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Stok *</label>
             <input type="number" value={form.stock} onChange={(e) => update('stock', Number(e.target.value))} className="input-luxury w-full text-sm" />
           </div>
           <div>
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Volume (ml)</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Volume (ml)</label>
             <input type="number" value={form.volumeMl} onChange={(e) => update('volumeMl', Number(e.target.value))} className="input-luxury w-full text-sm" />
           </div>
           <div className="col-span-2">
-            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Konsentrasi</label>
+            <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Konsentrasi</label>
             <input type="text" value={form.concentration} onChange={(e) => update('concentration', e.target.value)} className="input-luxury w-full text-sm" />
           </div>
         </div>
@@ -222,12 +222,12 @@ export default function NewProductPage() {
         <h2 className="font-sans text-[10px] tracking-widest uppercase text-gold/70">DNA / Karakter Aroma</h2>
         <div className="flex flex-wrap gap-2">
           {form.dna.map((d, i) => (
-            <span key={i} className="flex items-center gap-1.5 font-sans text-xs text-cream bg-white/[0.04] border border-white/10 px-3 py-1.5">
+            <span key={i} className="flex items-center gap-1.5 font-sans text-xs text-cream bg-cream/[0.04] border border-cream/10 px-3 py-1.5">
               {d}
-              <button onClick={() => removeDna(i)} className="text-cream/30 hover:text-red-400 transition-colors"><X size={11} /></button>
+              <button onClick={() => removeDna(i)} className="text-cream/50 hover:text-red-600 transition-colors"><X size={11} /></button>
             </span>
           ))}
-          {form.dna.length === 0 && <span className="font-sans text-[10px] text-cream/20 italic">Belum ada karakter</span>}
+          {form.dna.length === 0 && <span className="font-sans text-[10px] text-cream/55 italic">Belum ada karakter</span>}
         </div>
         <div className="flex gap-2">
           <input type="text" value={newDna} onChange={(e) => setNewDna(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addDna()} placeholder="mis. Floral, Woody, Fresh..." className="input-luxury flex-1 text-sm" />
@@ -249,19 +249,19 @@ export default function NewProductPage() {
                   {notes.map((note) => {
                     const gi = form.scentNotes.indexOf(note)
                     return (
-                      <span key={gi} className="flex items-center gap-1.5 font-sans text-xs text-cream bg-white/[0.04] border border-white/10 px-3 py-1.5">
+                      <span key={gi} className="flex items-center gap-1.5 font-sans text-xs text-cream bg-cream/[0.04] border border-cream/10 px-3 py-1.5">
                         {note.icon} {note.name}
-                        <button onClick={() => removeNote(gi)} className="text-cream/30 hover:text-red-400"><X size={11} /></button>
+                        <button onClick={() => removeNote(gi)} className="text-cream/50 hover:text-red-600"><X size={11} /></button>
                       </span>
                     )
                   })}
-                  {notes.length === 0 && <span className="font-sans text-[10px] text-cream/20 italic">Kosong</span>}
+                  {notes.length === 0 && <span className="font-sans text-[10px] text-cream/55 italic">Kosong</span>}
                 </div>
               </div>
             )
           })}
         </div>
-        <div className="flex gap-2 pt-2 border-t border-white/[0.06]">
+        <div className="flex gap-2 pt-2 border-t border-cream/[0.06]">
           <input type="text" value={newNote.icon} onChange={(e) => setNewNote((p) => ({ ...p, icon: e.target.value }))} placeholder="🌸" className="input-luxury w-14 text-center text-sm" />
           <input type="text" value={newNote.name} onChange={(e) => setNewNote((p) => ({ ...p, name: e.target.value }))} onKeyDown={(e) => e.key === 'Enter' && addNote()} placeholder="Nama note (mis. Rose)" className="input-luxury flex-1 text-sm" />
           <select value={newNote.type} onChange={(e) => setNewNote((p) => ({ ...p, type: e.target.value as NoteType }))} className="input-luxury text-sm">
@@ -283,14 +283,14 @@ export default function NewProductPage() {
             { key: 'isBestseller', label: 'Bestseller', desc: 'Tampil badge bestseller' },
             { key: 'isNew', label: 'New Arrival', desc: 'Tampil badge "New"' },
           ].map(({ key, label, desc }) => (
-            <div key={key} className="flex items-center justify-between py-2.5 border-b border-white/[0.04] last:border-0">
+            <div key={key} className="flex items-center justify-between py-2.5 border-b border-cream/[0.04] last:border-0">
               <div>
                 <p className="font-sans text-sm text-cream">{label}</p>
-                <p className="font-sans text-[10px] text-cream/30">{desc}</p>
+                <p className="font-sans text-[10px] text-cream/50">{desc}</p>
               </div>
               <button
                 onClick={() => update(key as keyof NewProduct, !form[key as keyof NewProduct] as never)}
-                className={`relative w-10 h-5 rounded-full transition-colors duration-300 ${form[key as keyof NewProduct] ? 'bg-gold' : 'bg-white/10'}`}
+                className={`relative w-10 h-5 rounded-full transition-colors duration-300 ${form[key as keyof NewProduct] ? 'bg-gold' : 'bg-cream/10'}`}
               >
                 <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-obsidian transition-all duration-300 ${form[key as keyof NewProduct] ? 'left-5' : 'left-0.5'}`} />
               </button>
@@ -298,16 +298,16 @@ export default function NewProductPage() {
           ))}
         </div>
         <div>
-          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Warna Aksen (Hex)</label>
+          <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Warna Aksen (Hex)</label>
           <div className="flex items-center gap-3">
-            <input type="color" value={form.colorAccent} onChange={(e) => update('colorAccent', e.target.value)} className="w-10 h-10 bg-transparent border border-white/10 cursor-pointer" />
+            <input type="color" value={form.colorAccent} onChange={(e) => update('colorAccent', e.target.value)} className="w-10 h-10 bg-transparent border border-cream/10 cursor-pointer" />
             <input type="text" value={form.colorAccent} onChange={(e) => update('colorAccent', e.target.value)} className="input-luxury w-32 text-sm font-mono" />
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
-        <Link href="/admin/products" className="font-sans text-xs text-cream/30 hover:text-cream transition-colors">
+      <div className="flex items-center justify-between pt-4 border-t border-cream/[0.06]">
+        <Link href="/admin/products" className="font-sans text-xs text-cream/50 hover:text-cream transition-colors">
           ← Kembali
         </Link>
         <button onClick={handleSave} disabled={saving} className="btn-luxury flex items-center gap-2 px-6 py-3 text-xs disabled:opacity-60">

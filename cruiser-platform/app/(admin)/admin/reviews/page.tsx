@@ -69,8 +69,8 @@ export default function ReviewsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display text-3xl text-cream">Reviews</h1>
-          <p className="font-sans text-xs text-cream/40 mt-1">
+          <h1 className="font-display text-3xl text-cream">Ulasan</h1>
+          <p className="font-sans text-xs text-cream/55 mt-1">
             Ulasan otomatis terkirim dari pelanggan yang sudah konfirmasi pesanan diterima
           </p>
         </div>
@@ -80,12 +80,12 @@ export default function ReviewsPage() {
               key={f}
               onClick={() => setFilter(f)}
               className={`font-sans text-[10px] tracking-widest uppercase px-3 py-2 border transition-all ${
-                filter === f ? 'bg-gold text-obsidian border-gold' : 'border-white/10 text-cream/40 hover:border-white/20 hover:text-cream'
+                filter === f ? 'bg-gold text-ink border-gold' : 'border-cream/10 text-cream/55 hover:border-cream/20 hover:text-cream'
               }`}
             >
               {f === 'all' ? 'Semua' : f === 'visible' ? 'Tampil' : 'Disembunyikan'}
               {f === 'hidden' && hiddenCount > 0 && (
-                <span className="ml-1.5 w-4 h-4 bg-amber-400 text-obsidian text-[9px] rounded-full inline-flex items-center justify-center">
+                <span className="ml-1.5 w-4 h-4 bg-amber-400 text-ink text-[9px] rounded-full inline-flex items-center justify-center">
                   {hiddenCount}
                 </span>
               )}
@@ -107,15 +107,15 @@ export default function ReviewsPage() {
               <Star key={i} size={10} className="text-gold/30" />
             ))}
           </div>
-          <p className="font-sans text-[10px] text-cream/30">Rata-rata Rating</p>
+          <p className="font-sans text-[10px] text-cream/50">Rata-rata Rating</p>
         </div>
         <div className="glass p-4 text-center">
           <p className="font-display text-2xl text-cream">{reviews.filter((r) => r.isVisible).length}</p>
-          <p className="font-sans text-[10px] text-cream/30 mt-1">Ulasan Ditampilkan</p>
+          <p className="font-sans text-[10px] text-cream/50 mt-1">Ulasan Ditampilkan</p>
         </div>
         <div className="glass p-4 text-center">
           <p className="font-display text-2xl text-cream">{reviews.length}</p>
-          <p className="font-sans text-[10px] text-cream/30 mt-1">Total Ulasan</p>
+          <p className="font-sans text-[10px] text-cream/50 mt-1">Total Ulasan</p>
         </div>
       </div>
 
@@ -127,16 +127,16 @@ export default function ReviewsPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-2 flex-wrap">
                   <span className="font-sans text-sm font-medium text-cream">{r.customerName}</span>
-                  <span className="font-sans text-[9px] text-cream/30">·</span>
+                  <span className="font-sans text-[9px] text-cream/50">·</span>
                   <span className="font-sans text-xs text-gold/70">{r.productId}</span>
                   <div className="flex gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} size={11} className={i < r.rating ? 'text-gold fill-gold' : 'text-gold/20'} />
                     ))}
                   </div>
-                  <span className="font-sans text-[10px] text-cream/30">{formatDate(r.createdAt)}</span>
+                  <span className="font-sans text-[10px] text-cream/50">{formatDate(r.createdAt)}</span>
                   {!r.isVisible && (
-                    <span className="font-sans text-[9px] tracking-widest uppercase px-2 py-0.5 border text-red-400 bg-red-400/10 border-red-400/20">
+                    <span className="font-sans text-[9px] tracking-widest uppercase px-2 py-0.5 border text-red-600 bg-red-400/10 border-red-400/20">
                       Disembunyikan
                     </span>
                   )}
@@ -152,8 +152,8 @@ export default function ReviewsPage() {
                   onClick={() => toggleVisible(r)}
                   className={`w-8 h-8 border flex items-center justify-center transition-colors ${
                     r.isVisible
-                      ? 'border-white/10 text-cream/30 hover:text-amber-400'
-                      : 'bg-emerald-400/10 border-emerald-400/20 text-emerald-400 hover:bg-emerald-400/20'
+                      ? 'border-cream/10 text-cream/50 hover:text-amber-600'
+                      : 'bg-emerald-400/10 border-emerald-400/20 text-emerald-600 hover:bg-emerald-400/20'
                   }`}
                   title={r.isVisible ? 'Sembunyikan' : 'Tampilkan'}
                 >
@@ -161,7 +161,7 @@ export default function ReviewsPage() {
                 </button>
                 <button
                   onClick={() => deleteReview(r.id)}
-                  className="w-8 h-8 border border-white/10 flex items-center justify-center text-cream/20 hover:text-red-400 transition-colors"
+                  className="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/55 hover:text-red-600 transition-colors"
                   title="Hapus"
                 >
                   <Trash2 size={14} />
@@ -173,7 +173,7 @@ export default function ReviewsPage() {
 
         {filtered.length === 0 && (
           <div className="text-center py-16">
-            <p className="font-display text-2xl text-cream/20">Tidak ada ulasan</p>
+            <p className="font-display text-2xl text-cream/55">Tidak ada ulasan</p>
           </div>
         )}
       </div>

@@ -34,7 +34,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-3xl mx-auto px-6">
-        <div className="py-12 border-b border-white/[0.06] mb-10 text-center">
+        <div className="py-12 border-b border-cream/[0.06] mb-10 text-center">
           <p className="label-gold mx-auto w-fit mb-3">Kami Siap Membantu</p>
           <h1 className="font-display text-4xl text-cream mb-3">Hubungi Kami</h1>
           <p className="font-serif text-cream/50 max-w-md mx-auto">
@@ -55,7 +55,7 @@ export default function ContactPage() {
                 <Icon size={20} className="text-gold/60 group-hover:text-gold transition-colors" />
               </div>
               <div>
-                <p className="font-sans text-xs tracking-widest uppercase text-cream/40 mb-1">{label}</p>
+                <p className="font-sans text-xs tracking-widest uppercase text-cream/55 mb-1">{label}</p>
                 <p className="font-sans text-sm text-cream break-all">{value}</p>
               </div>
               <span className="font-sans text-[10px] tracking-widest uppercase text-gold/60 group-hover:text-gold transition-colors mt-1">
@@ -69,7 +69,7 @@ export default function ContactPage() {
           <Clock size={18} className="text-gold/60 flex-shrink-0" />
           <div>
             <p className="font-sans text-sm text-cream">Jam Operasional</p>
-            <p className="font-sans text-xs text-cream/40 mt-0.5">Senin – Sabtu, 09:00 – 18:00 WIB</p>
+            <p className="font-sans text-xs text-cream/55 mt-0.5">Senin – Sabtu, 09:00 – 18:00 WIB</p>
           </div>
         </div>
       </div>

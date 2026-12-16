@@ -100,9 +100,9 @@ export default function AddressesPage() {
   return (
     <div className="min-h-screen pt-24 pb-16">
       <div className="container max-w-3xl mx-auto px-6">
-        <div className="flex items-center justify-between mb-10 pb-6 border-b border-white/[0.06]">
+        <div className="flex items-center justify-between mb-10 pb-6 border-b border-cream/[0.06]">
           <div className="flex items-center gap-4">
-            <Link href="/account" className="font-sans text-xs text-cream/30 hover:text-cream transition-colors">
+            <Link href="/account" className="font-sans text-xs text-cream/50 hover:text-cream transition-colors">
               ← Akun
             </Link>
             <span className="text-cream/10">/</span>
@@ -129,7 +129,7 @@ export default function AddressesPage() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Label (mis. Rumah, Kantor)</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Label (mis. Rumah, Kantor)</label>
                     <input
                       type="text"
                       value={form.label}
@@ -139,7 +139,7 @@ export default function AddressesPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Nama Penerima</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Nama Penerima</label>
                     <input
                       type="text"
                       value={form.recipientName}
@@ -149,7 +149,7 @@ export default function AddressesPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">No. Telepon</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">No. Telepon</label>
                     <input
                       type="tel"
                       value={form.phone}
@@ -159,7 +159,7 @@ export default function AddressesPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Kode Pos</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Kode Pos</label>
                     <input
                       type="text"
                       value={form.postalCode}
@@ -169,7 +169,7 @@ export default function AddressesPage() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Alamat Lengkap</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Alamat Lengkap</label>
                     <input
                       type="text"
                       value={form.street}
@@ -179,7 +179,7 @@ export default function AddressesPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Kota / Kecamatan</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Kota / Kecamatan</label>
                     <input
                       type="text"
                       value={form.city}
@@ -189,7 +189,7 @@ export default function AddressesPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/40 block mb-1.5">Provinsi</label>
+                    <label className="font-sans text-[10px] tracking-widest uppercase text-cream/55 block mb-1.5">Provinsi</label>
                     <input
                       type="text"
                       value={form.province}
@@ -212,7 +212,7 @@ export default function AddressesPage() {
         {addresses.length === 0 ? (
           <div className="text-center py-20">
             <MapPin size={40} className="text-cream/10 mx-auto mb-4" />
-            <p className="font-display text-xl text-cream/30">Belum ada alamat tersimpan</p>
+            <p className="font-display text-xl text-cream/50">Belum ada alamat tersimpan</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -220,8 +220,8 @@ export default function AddressesPage() {
               <div key={addr.id} className={`glass p-5 ${addr.isDefault ? 'border-gold/20' : ''}`}>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className={`w-9 h-9 flex items-center justify-center flex-shrink-0 mt-0.5 ${addr.isDefault ? 'bg-gold/10 border-gold/20' : 'bg-white/5 border-white/10'} border`}>
-                      <MapPin size={14} className={addr.isDefault ? 'text-gold' : 'text-cream/30'} />
+                    <div className={`w-9 h-9 flex items-center justify-center flex-shrink-0 mt-0.5 ${addr.isDefault ? 'bg-gold/10 border-gold/20' : 'bg-cream/5 border-cream/10'} border`}>
+                      <MapPin size={14} className={addr.isDefault ? 'text-gold' : 'text-cream/50'} />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
@@ -233,7 +233,7 @@ export default function AddressesPage() {
                         )}
                       </div>
                       <p className="font-sans text-sm text-cream/70">{addr.recipientName}</p>
-                      <p className="font-sans text-xs text-cream/40 mt-0.5">{addr.phone}</p>
+                      <p className="font-sans text-xs text-cream/55 mt-0.5">{addr.phone}</p>
                       <p className="font-sans text-xs text-cream/50 mt-1 leading-relaxed">
                         {addr.street}, {addr.city}, {addr.province} {addr.postalCode}
                       </p>
@@ -244,7 +244,7 @@ export default function AddressesPage() {
                     {!addr.isDefault && (
                       <button
                         onClick={() => setDefault(addr.id)}
-                        className="font-sans text-[10px] text-cream/30 hover:text-gold transition-colors flex items-center gap-1"
+                        className="font-sans text-[10px] text-cream/50 hover:text-gold transition-colors flex items-center gap-1"
                         title="Jadikan alamat utama"
                       >
                         <Check size={12} />
@@ -253,13 +253,13 @@ export default function AddressesPage() {
                     )}
                     <button
                       onClick={() => openEdit(addr)}
-                      className="w-8 h-8 border border-white/10 flex items-center justify-center text-cream/30 hover:text-cream transition-colors"
+                      className="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/50 hover:text-cream transition-colors"
                     >
                       <Edit2 size={13} />
                     </button>
                     <button
                       onClick={() => deleteAddress(addr.id)}
-                      className="w-8 h-8 border border-white/10 flex items-center justify-center text-cream/20 hover:text-red-400 transition-colors"
+                      className="w-8 h-8 border border-cream/10 flex items-center justify-center text-cream/55 hover:text-red-600 transition-colors"
                     >
                       <Trash2 size={13} />
                     </button>

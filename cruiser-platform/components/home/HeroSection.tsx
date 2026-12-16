@@ -23,7 +23,7 @@ export function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section ref={ref} className="dark-section relative min-h-[92svh] pt-24 flex items-center justify-center overflow-hidden bg-obsidian">
       {/* Parallax background */}
       <motion.div style={{ y }} className="absolute inset-0">
         <Image
@@ -133,14 +133,14 @@ export function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
       >
-        <span className="font-sans text-[10px] tracking-[0.4em] uppercase text-cream/30">Scroll</span>
+        <span className="font-sans text-[10px] tracking-[0.4em] uppercase text-cream/50">Scroll</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ChevronDown size={16} className="text-cream/30" />
+          <ChevronDown size={16} className="text-cream/50" />
         </motion.div>
       </motion.div>
     </section>

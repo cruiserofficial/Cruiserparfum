@@ -84,7 +84,7 @@ function CompleteProfileForm() {
   return (
     <div className="min-h-screen flex">
       {/* Left visual */}
-      <div className="hidden lg:block flex-1 relative overflow-hidden">
+      <div className="dark-section hidden lg:block flex-1 relative overflow-hidden">
         <Image src="/images/eternity-splash.png" alt="CRUISER" fill className="object-cover" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian/30 to-obsidian/70" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-12">
@@ -104,7 +104,7 @@ function CompleteProfileForm() {
         >
           <div className="text-center mb-8">
             <Link href="/" className="font-display text-3xl tracking-[0.3em] text-gold">CRUISER</Link>
-            <p className="font-sans text-xs tracking-widest uppercase text-cream/30 mt-2">Lengkapi Profil Kamu</p>
+            <p className="font-sans text-xs tracking-widest uppercase text-cream/50 mt-2">Lengkapi Profil Kamu</p>
             <p className="font-sans text-sm text-cream/50 mt-3">
               Sebelum lanjut, lengkapi nomor HP dan alamat pengiriman supaya pesanan kamu bisa diproses dengan cepat.
             </p>
@@ -113,7 +113,7 @@ function CompleteProfileForm() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Phone */}
             <div>
-              <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Nomor HP *</label>
+              <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Nomor HP *</label>
               <div className="relative">
                 <Phone size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-cream/25 pointer-events-none" />
                 <input
@@ -121,7 +121,7 @@ function CompleteProfileForm() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="08xxxxxxxxxx"
-                  className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                  className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                   required
                 />
               </div>
@@ -129,20 +129,20 @@ function CompleteProfileForm() {
 
             {/* Address */}
             <div>
-              <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Alamat Lengkap *</label>
+              <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Alamat Lengkap *</label>
               <textarea
                 value={street}
                 onChange={(e) => setStreet(e.target.value)}
                 rows={2}
                 placeholder="Nama jalan, nomor rumah, RT/RW..."
-                className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors resize-none"
+                className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none px-4 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors resize-none"
                 required
               />
             </div>
 
             {/* Area search */}
             <div>
-              <label className="font-sans text-[11px] tracking-widest uppercase text-cream/40 block mb-1.5">Kota / Kecamatan *</label>
+              <label className="font-sans text-[11px] tracking-widest uppercase text-cream/55 block mb-1.5">Kota / Kecamatan *</label>
               {selectedArea ? (
                 <div className="border border-gold/30 bg-gold/5 px-3 py-2.5 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -152,7 +152,7 @@ function CompleteProfileForm() {
                       <p className="font-sans text-xs text-cream/35">{selectedArea.administrative_division_level_1_name} · {selectedArea.postal_code}</p>
                     </div>
                   </div>
-                  <button type="button" onClick={() => { setSelectedArea(null); setAreaQuery('') }} className="text-cream/30 hover:text-cream flex-shrink-0">
+                  <button type="button" onClick={() => { setSelectedArea(null); setAreaQuery('') }} className="text-cream/50 hover:text-cream flex-shrink-0">
                     <X size={13} />
                   </button>
                 </div>
@@ -164,15 +164,15 @@ function CompleteProfileForm() {
                     value={areaQuery}
                     onChange={(e) => handleAreaSearch(e.target.value)}
                     placeholder="Cari kecamatan atau kode pos..."
-                    className="w-full bg-white/[0.04] border border-white/10 focus:border-gold/50 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/20 transition-colors"
+                    className="w-full bg-obsidian-3 rounded-lg border border-cream/15 focus:border-gold focus:ring-2 focus:ring-gold/15 outline-none pl-9 pr-9 py-3 font-sans text-sm text-cream placeholder:text-cream/55 transition-colors"
                   />
                   {searchingArea && <Loader2 size={13} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cream/25 animate-spin" />}
                   {areaResults.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 z-50 border border-white/10 border-t-0 bg-[#111] max-h-44 overflow-y-auto">
+                    <div className="absolute top-full left-0 right-0 z-50 border border-cream/10 border-t-0 bg-[#111] max-h-44 overflow-y-auto">
                       {areaResults.map((area) => (
                         <button key={area.id} type="button" onClick={() => selectArea(area)}
-                          className="w-full text-left px-3 py-2.5 hover:bg-white/5 border-b border-white/[0.04] last:border-0 flex items-start gap-2">
-                          <MapPin size={12} className="text-cream/20 mt-0.5 flex-shrink-0" />
+                          className="w-full text-left px-3 py-2.5 hover:bg-cream/5 border-b border-cream/[0.04] last:border-0 flex items-start gap-2">
+                          <MapPin size={12} className="text-cream/55 mt-0.5 flex-shrink-0" />
                           <div>
                             <p className="font-sans text-sm text-cream">{area.administrative_division_level_3_name}</p>
                             <p className="font-sans text-xs text-cream/35">{area.administrative_division_level_2_name} · {area.postal_code}</p>
