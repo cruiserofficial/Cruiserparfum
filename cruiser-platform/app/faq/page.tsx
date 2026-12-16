@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     q: 'Metode pembayaran apa yang tersedia?',
-    a: 'Kami menerima QRIS, transfer bank, kartu kredit/debit (via Midtrans), dan COD (Bayar di Tempat) untuk area tertentu.',
+    a: 'Kami menerima pembayaran lewat QRIS (semua e-wallet & mobile banking) dan transfer bank.',
   },
   {
     q: 'Bagaimana cara melacak pesanan saya?',

@@ -16,7 +16,7 @@ const ITEMS = [
   {
     icon: Wallet,
     title: 'Bayar Mudah',
-    text: 'QRIS, transfer bank, atau COD',
+    text: 'QRIS atau transfer bank',
   },
   {
     icon: Gift,

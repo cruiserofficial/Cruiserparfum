@@ -23,7 +23,8 @@ const orderSchema = z.object({
   shippingService: z.string().optional(),
   shippingCode: z.string().optional(),
   serviceCode: z.string().optional(),
-  paymentMethod: z.string(),
+  // COD is not offered on the website
+  paymentMethod: z.enum(['qris', 'bank_transfer', 'midtrans']),
   area: z.object({
     id: z.string(),
     administrative_division_level_1_name: z.string().optional(),
@@ -117,8 +118,8 @@ export async function POST(req: NextRequest) {
 
     const itemsSummary = data.items.map((i) => `${i.name} ×${i.quantity}`).join(', ')
 
-    // For manual payment methods (QRIS, bank transfer, COD), no payment gateway needed
-    const manualMethods = ['qris', 'bank_transfer', 'cod']
+    // For manual payment methods (QRIS, bank transfer), no payment gateway needed
+    const manualMethods = ['qris', 'bank_transfer']
     const isManualPayment = manualMethods.includes(data.paymentMethod)
 
     if (isManualPayment) {

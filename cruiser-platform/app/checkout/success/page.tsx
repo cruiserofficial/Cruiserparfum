@@ -35,14 +35,6 @@ const PAYMENT_INSTRUCTIONS: Record<string, { title: string; steps: string[] }> =
       'Pesanan akan diproses setelah pembayaran dikonfirmasi admin',
     ],
   },
-  cod: {
-    title: 'Pembayaran di Tempat (COD)',
-    steps: [
-      'Pesanan kamu akan segera kami proses dan dikirimkan',
-      'Siapkan uang cash sesuai total pesanan saat paket tiba',
-      'Bayar ke kurir saat barang diterima',
-    ],
-  },
   midtrans: {
     title: 'Pembayaran Kartu Kredit/Debit',
     steps: [

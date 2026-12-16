@@ -67,7 +67,6 @@ export const PAYMENT_METHODS = [
   { id: 'qris', name: 'QRIS', description: 'Semua e-wallet & mobile banking', icon: 'qris' },
   { id: 'bank_transfer', name: 'Transfer Bank', description: 'BCA, BNI, BRI, Mandiri', icon: 'bank' },
   { id: 'midtrans', name: 'Kartu Kredit/Debit', description: 'Visa, Mastercard, JCB', icon: 'card' },
-  { id: 'cod', name: 'Bayar di Tempat (COD)', description: 'Tersedia untuk area tertentu', icon: 'cash' },
 ] as const
 
 export const FREE_SHIPPING_THRESHOLD = 500_000

@@ -119,7 +119,7 @@ export function HeroSection() {
           transition={{ delay: 1.8, duration: 0.8 }}
           className="mt-10 grid grid-cols-2 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-6 font-sans text-[10px] tracking-[0.12em] uppercase text-cream/70"
         >
-          {['Extrait De Parfum', '50 ML', 'COD Tersedia', '100% Original'].map((item, i) => (
+          {['Extrait De Parfum', '50 ML', 'Kemasan Premium', '100% Original'].map((item, i) => (
             <li key={item} className="flex items-center justify-center gap-6">
               {i > 0 && <span className="hidden sm:inline text-gold/50" aria-hidden>◆</span>}
               {item}

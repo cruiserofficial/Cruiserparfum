@@ -505,7 +505,6 @@ export default function SettingsPage() {
             { key: 'midtransActive', label: 'Midtrans (QRIS, VA, Kartu)', desc: 'Payment gateway — butuh API key' },
             { key: 'qrisActive', label: 'QRIS Static', desc: 'Tampilkan gambar QRIS yang diupload di atas' },
             { key: 'bankTransferActive', label: 'Transfer Bank', desc: 'Tampilkan rekening bank yang ditambahkan di atas' },
-            { key: 'codActive', label: 'COD (Bayar di Tempat)', desc: 'Cash on delivery' },
           ].map(({ key, label, desc }) => (
             <div key={key} className="flex items-center justify-between py-3 border-b border-cream/[0.04] last:border-0">
               <div>

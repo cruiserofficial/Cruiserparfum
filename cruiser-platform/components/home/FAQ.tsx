@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: 'Bagaimana cara memesan produk CRUISER?',
-    a: 'Kamu bisa memesan langsung di website ini dengan pilihan pembayaran QRIS, transfer bank, kartu kredit, atau COD. Kami juga tersedia di Shopee Official Store untuk kemudahan berbelanja.',
+    a: 'Kamu bisa memesan langsung di website ini dengan pilihan pembayaran QRIS atau transfer bank. Kami juga tersedia di Shopee Official Store untuk kemudahan berbelanja.',
   },
   {
     q: 'Berapa lama pengiriman ke seluruh Indonesia?',

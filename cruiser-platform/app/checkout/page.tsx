@@ -10,7 +10,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import {
-  CreditCard, Smartphone, Building2, DollarSign,
+  CreditCard, Smartphone, Building2,
   ChevronRight, Lock, ArrowLeft, MapPin, Loader2, Package, Zap, Clock,
   User, Mail, Phone, Home, Briefcase, MoreHorizontal, Search, X, CheckCircle2,
 } from 'lucide-react'
@@ -27,7 +27,7 @@ const schema = z.object({
   phone: z.string().min(9, 'Nomor HP tidak valid'),
   address: z.string().min(10, 'Alamat terlalu pendek'),
   notes: z.string().optional(),
-  paymentMethod: z.enum(['qris', 'bank_transfer', 'midtrans', 'cod', 'stripe']),
+  paymentMethod: z.enum(['qris', 'bank_transfer', 'midtrans', 'stripe']),
 })
 type FormData = z.infer<typeof schema>
 
@@ -44,7 +44,6 @@ const PAYMENT_ICONS: Record<string, React.ReactNode> = {
   qris: <Smartphone size={18} />,
   bank_transfer: <Building2 size={18} />,
   midtrans: <CreditCard size={18} />,
-  cod: <DollarSign size={18} />,
 }
 
 const SHIPPING_TYPE_ICONS: Record<string, React.ReactNode> = {

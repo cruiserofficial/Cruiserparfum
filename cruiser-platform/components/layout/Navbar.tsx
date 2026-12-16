@@ -31,7 +31,7 @@ const NAV_LINKS = [
 
 const ANNOUNCEMENTS = [
   'Harga spesial — hemat hingga 51% untuk semua parfum',
-  'Bayar pakai QRIS, transfer bank, atau COD',
+  'Bayar mudah pakai QRIS atau transfer bank',
   'Extrait De Parfum · wangi pekat & tahan lama',
   'Kemasan premium, siap jadi hadiah',
   '100% original langsung dari CRUISER',
