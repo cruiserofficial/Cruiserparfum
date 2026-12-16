@@ -12,8 +12,9 @@
     "db:migrate": "wrangler d1 migrations apply cruiser-db",
     "db:studio": "drizzle-kit studio",
     "build:cf": "opennextjs-cloudflare build",
-    "deploy:cf": "opennextjs-cloudflare build && wrangler pages deploy",
-    "deploy": "opennextjs-cloudflare build && wrangler pages deploy"
+    "deploy:cf": "opennextjs-cloudflare build && wrangler deploy",
+    "deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@auth/core": "^0.37.4",

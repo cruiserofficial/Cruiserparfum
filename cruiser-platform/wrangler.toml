@@ -1,17 +1,33 @@
-name = "cruiser-parfum"
-compatibility_date = "2024-12-01"
-compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".open-next/assets"
+# Cloudflare Workers config for the OpenNext build.
+# Build:  npx opennextjs-cloudflare build
+# Deploy: npx wrangler deploy
+name = "cruiserparfum"
+main = "custom-worker.ts"
+compatibility_date = "2025-05-05"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+# Daily safety net that cancels unpaid orders (03:00 UTC = 10:00 WIB).
+[triggers]
+crons = ["0 3 * * *"]
 
 [vars]
 ENVIRONMENT = "production"
-NEXT_PUBLIC_APP_URL = "https://cruiser-parfum.pages.dev"
-AUTH_SECRET = "cruiser-placeholder-secret-for-visual-check-only"
+NEXT_PUBLIC_APP_URL = "https://cruiserparfum.com"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "cruiser-db"
-database_id = "883c5256-76b3-4de2-96ed-986e02cebf6d"
+# Secrets (AUTH_SECRET, DATABASE_URL, DATABASE_AUTH_TOKEN, CRON_SECRET,
+# payment/shipping keys, ...) are set in the Cloudflare dashboard or with
+# `npx wrangler secret put NAME`, never in this file.
+#
+# The database is Turso (DATABASE_URL), the same one the site already uses.
+# No D1 binding is declared: when a `DB` binding exists, lib/db prefers it
+# over Turso, which would point the site at an empty database.
 
 [dev]
 local_protocol = "http"

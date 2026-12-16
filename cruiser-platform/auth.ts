@@ -21,6 +21,8 @@ async function hashPassword(password: string): Promise<string> {
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  // Needed outside Vercel (Cloudflare Workers) so Auth.js accepts the request host.
+  trustHost: true,
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID!,
